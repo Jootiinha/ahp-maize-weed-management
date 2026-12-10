@@ -15,6 +15,15 @@ suporte de publicação para múltiplos usuários.
 
 ## Cadastro e coleta guiada
 
+A tela inicial não carrega estudos, perguntas ou respostas de demonstração e não
+oferece importação automática da planilha do projeto. Use **Cadastrar estudo**
+para transcrever sua estrutura do Excel. As perguntas adicionais guardam o
+contexto; as comparações AHP são geradas a partir dos critérios/indicadores e
+recebem as respostas manuais de cada participante. O modo inicial mantém os
+julgamentos registrados: não calcula respostas no lugar dos usuários.
+A importação de arquivos existentes é apenas um acesso opcional recolhido.
+
+
 1. **Estudo → Cadastrar estudo:** informe nome, objetivo, descrição e responsável.
    Cadastre participantes/pesos, alternativas, critérios e indicadores. Para cada
    indicador, informe unidade, preferência (menor/maior) e escala positiva ou

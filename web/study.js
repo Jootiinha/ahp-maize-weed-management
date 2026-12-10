@@ -18,15 +18,18 @@ export function overview() {
     "Colete dados, compare alternativas e acompanhe suas versões.",
   );
   if (!state.snapshot) {
-    content += `<section class="hero"><div><h2>Começar um estudo</h2><p>Cadastre participantes, alternativas e critérios aqui mesmo, ou importe um estudo existente.</p></div><div class="actions">${button("Cadastrar estudo", "new", true)}${state.bootstrap?.workbook_available ? button("Importar planilha do projeto", "project") : ""}</div></section>`;
-    content += `<div class="grid two">${card("Seus arquivos", uploadBox())}${card(
-      "Como funciona",
+    content += `<section class="hero"><div><h2>Começar um estudo</h2><p>Cadastre suas perguntas e registre manualmente as respostas dos participantes. Nenhuma resposta vem preenchida.</p></div><div class="actions">${button("Cadastrar estudo", "new", true)}</div></section>`;
+    content += `<div>${card(
+      "Do cadastro à simulação",
       `<ol class="flow-list">${[
         [
           "Defina o estudo",
           "Participantes, alternativas e critérios pela tela.",
         ],
-        ["Registre a coleta", "Indicadores, escolhas e justificativas."],
+        [
+          "Registre a coleta",
+          "Valores dos indicadores e respostas de cada participante.",
+        ],
         ["Explore cenários", "Mude premissas e confira o ranking."],
         ["Continue quando quiser", "A coleta é salva automaticamente."],
       ]
@@ -48,7 +51,7 @@ export function overview() {
     content += warnings(r ? r.warnings : d.data.warnings || []);
     content += card(
       "Abrir outro estudo",
-      `<div class="actions spaced">${button("Cadastrar estudo", "new")}${state.bootstrap?.workbook_available ? button("Importar planilha do projeto", "project") : ""}</div>${uploadBox()}`,
+      `<div class="actions spaced">${button("Cadastrar estudo", "new")}</div>`,
     );
   }
   const studies = state.bootstrap?.studies || [];
@@ -67,6 +70,7 @@ export function overview() {
     .join("");
   return (
     content +
+    `<details class="secondary-section" data-section="study-import"><summary>Importar dados existentes (opcional)</summary>${uploadBox()}</details>` +
     card(
       "Estudos neste computador",
       libraryContent + setupsContent ||

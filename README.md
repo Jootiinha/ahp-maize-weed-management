@@ -80,6 +80,7 @@ make ui
 ```
 
 Abra http://127.0.0.1:8501. O fluxo é **Estudo → Coleta → Resultados**.
+A tela inicial começa sem exemplos e sem respostas preenchidas.
 Use **Cadastrar estudo** para definir participantes, alternativas, critérios,
 indicadores e perguntas diretamente pela tela. A coleta é guiada por pergunta,
 indicador e comparação, com salvamento automático e retomada após recarga.

@@ -275,3 +275,14 @@ def test_static_modules_and_three_primary_steps(client):
         response = client.get(f"/assets/{module}.js")
         assert response.status_code == 200
         assert "javascript" in response.content_type
+
+
+def test_default_start_is_empty_and_requires_manual_definition(client):
+    bootstrap = client.get("/api/bootstrap").json
+    assert bootstrap["definition"] is None
+    assert bootstrap["studies"] == []
+    assert bootstrap["saved"] == []
+    assert bootstrap["setups"] == []
+    response = client.post("/api/new", json={}, headers=HEADERS)
+    assert response.status_code == 400
+    assert client.get("/api/bootstrap").json["studies"] == []

@@ -14,7 +14,7 @@ from werkzeug.exceptions import HTTPException
 from openpyxl.utils.exceptions import InvalidFileException
 
 from .config import ROOT
-from .definition import load_definition, parse_definition, starter_definition, compile_definition
+from .definition import load_definition, parse_definition, compile_definition
 from .storage import StudyStore, ConflictError
 from .questionnaire import parse_questions, question_rows
 from . import scenarios
@@ -151,9 +151,7 @@ def create_app(
     def bootstrap():
         studies, saved = store.listing()
         return jsonify(
-            definition=load_definition(definition_path)
-            if definition_path
-            else starter_definition(),
+            definition=load_definition(definition_path) if definition_path else None,
             studies=studies,
             setups=store.setups(),
             saved=saved,
@@ -208,9 +206,11 @@ def create_app(
         body = request.get_json() or {}
         definition = body.get("definition")
         if definition is None:
-            definition = (
-                load_definition(definition_path) if definition_path else starter_definition()
-            )
+            if definition_path is None:
+                raise ValueError(
+                    "Cadastre o estudo e envie sua definição antes de iniciar a coleta"
+                )
+            definition = load_definition(definition_path)
         compile_definition(definition)
         doc = scenarios.new_study(definition, "cadastro-do-estudo.json")
         doc["reason"] = "Estudo cadastrado no sistema"

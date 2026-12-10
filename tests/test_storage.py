@@ -6,7 +6,7 @@ import sqlite3
 import pytest
 
 from ahp_maize import scenarios
-from ahp_maize.definition import starter_definition
+from study_factory import study_definition
 from ahp_maize.storage import StudyStore, ConflictError
 from ahp_maize.web import create_app
 
@@ -14,7 +14,7 @@ HEADERS = {"X-AHP-Client": "web"}
 
 
 def definition():
-    d = starter_definition()
+    d = study_definition()
     d["title"] = "Seleção de equipamento"
     d["objective"] = "Comparar opções para o laboratório"
     d["responsible"] = "Pesquisadora"

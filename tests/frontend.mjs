@@ -52,3 +52,23 @@ assert.match(questionnaires(), /Edição independente/);
 console.log(
   "All views rendered; questions, sources, history and draft isolation preserved.",
 );
+
+// Even when the repository workbook exists, the UI starts from manual entry.
+assert.doesNotMatch(
+  pages.study,
+  /Importar planilha do projeto|data-action="project"/,
+);
+const { newBuilder, builderDefinition } = await import("../web/builder.js");
+newBuilder();
+const blank = builderDefinition();
+assert.equal(blank.title, "");
+assert.ok(blank.participants.every((p) => p.label === ""));
+assert.ok(blank.alternatives.every((a) => a.label === ""));
+assert.ok(
+  blank.criteria.every(
+    (c) =>
+      c.label === "" &&
+      c.indicators.every((i) => i.label === "" && i.unit === ""),
+  ),
+);
+assert.deepEqual(blank.questions, []);

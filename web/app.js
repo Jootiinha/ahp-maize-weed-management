@@ -265,14 +265,9 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (
-    [
-      "new",
-      "project",
-      "open",
-      "open-study",
-      "open-setup",
-      "duplicate-study",
-    ].includes(name) &&
+    ["new", "open", "open-study", "open-setup", "duplicate-study"].includes(
+      name,
+    ) &&
     !(await allowReplacement())
   )
     return;
@@ -420,11 +415,6 @@ document.addEventListener("click", async (event) => {
       state.autoStatus = "saved";
       state.autoError = "";
       go("cadastro");
-    }
-    if (name === "project") {
-      load(await api("import", { project: true }));
-      go("inicio");
-      notify("Planilha importada. Os dados originais foram preservados.");
     }
     if (name === "open") {
       load(await api(`scenarios/${btn.dataset.id}`), true, true);

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from ahp_maize.web import create_app
+from study_factory import study_definition
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +20,9 @@ def test_frontend_views_with_real_http_snapshot(tmp_path, source):
         pytest.skip("Fonte primária não distribuída")
     client = create_app(data_directory=tmp_path).test_client()
     response = client.post(
-        f"/api/{source}", json={"project": True}, headers={"X-AHP-Client": "web"}
+        f"/api/{source}",
+        json={"definition": study_definition()} if source == "new" else {"project": True},
+        headers={"X-AHP-Client": "web"},
     )
     assert response.status_code == 200, response.json
     process = subprocess.run(
