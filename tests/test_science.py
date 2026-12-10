@@ -2,7 +2,6 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import numpy as np
 import pytest
 from openpyxl import load_workbook
@@ -16,12 +15,12 @@ from ahp_maize.pipeline import run
 from ahp_maize.validation import number, saaty
 from ahp_maize.sensitivity import criteria_sensitivity
 from ahp_maize.latex_export import semantic_checks
-from create_demo import create
+from workbook_factory import create
 
 
 @pytest.fixture
 def workbook(tmp_path):
-    p = tmp_path / "demo.xlsx"
+    p = tmp_path / "synthetic.xlsx"
     create(p)
     return p
 
@@ -187,9 +186,12 @@ def test_bad_unit(workbook):
 
 
 def test_article_original_preserved():
-    assert (ROOT / "artigo_cientifico.tex").read_bytes() == (
-        ROOT / "paper/original/artigo_original.tex"
-    ).read_bytes()
+    import hashlib
+
+    original = ROOT / "paper/original/artigo_original.tex"
+    assert hashlib.sha256(original.read_bytes()).hexdigest() == (
+        "17af511bbf63628661906fe19e3f33d5013f235e71013af080f799636b2f7dd7"
+    )
 
 
 def test_bibliography_and_dynamic_tables():

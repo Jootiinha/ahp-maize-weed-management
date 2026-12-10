@@ -89,7 +89,7 @@ def test_invalid_agronomic_rules_are_rejected(change):
 
 
 def test_generic_without_filters_does_not_claim_agronomic_validation():
-    doc = new_study(load_definition(ROOT / "examples/questionario_equipamentos.yaml"))
+    doc = new_study(load_definition(ROOT / "tests/fixtures/equipment_study.yaml"))
     doc["draft"] = False
     doc["data"]["performance"] = [[10.0, 20.0, 30.0]] * 4
     doc["data"]["judgments"] = [[1.0] * 16] * 2

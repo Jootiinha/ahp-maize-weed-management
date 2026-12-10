@@ -14,7 +14,6 @@ Requer Python >=3.12,<4, Poetry 2.2 e, para o artigo, latexmk/TeX Live ou Tecton
 make install
 make test
 make lint
-make demo  # cria e processa somente reconstrução explicitamente marcada
 poetry run python scripts/build_paper.py --draft
 ```
 
@@ -25,7 +24,7 @@ poetry run python main.py --input "Coleta AHP.xlsm" --output outputs --mode reco
 make reproduce
 ```
 
-`make reproduce` valida o lock, executa Ruff e pytest, processa dados e compila `paper/build/artigo_cientifico.pdf` e `paper/build/overleaf_artigo_cientifico.zip`. Ausência da planilha ou inconsistência crítica impede a reprodução. `make demo` e `--draft` não substituem esse aceite.
+`make reproduce` valida o lock, executa Ruff e pytest, processa dados e compila `paper/build/artigo_cientifico.pdf` e `paper/build/overleaf_artigo_cientifico.zip`. Ausência da planilha ou inconsistência crítica impede a reprodução. `--draft` não substitui esse aceite.
 
 CLI: `poetry run python main.py --help`. Pesos: `--weights 1 1 1`; idioma: `pt-BR` ou `en`; formatos: `--formats csv json xlsx`; `--config` permite outros parâmetros de sensibilidade e limite RC. `--build-paper` compila após análise com `--latex paper/generated`. `make figures` regenera a análise; `make clean` remove apenas auxiliares, preserva fontes e resultados.
 
@@ -45,10 +44,10 @@ Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os
 - `config/study.yaml`: limite RC e cenários de sensibilidade; `questionario.yaml`: coleta e hierarquia; `config/excel.yaml`: adaptador legado; `paper/claims.yaml`: expectativas do texto em revisão.
 - `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
 - `data/processed/`: reconstrução explícita para demonstração.
-- `outputs/` (dados reais) e `outputs/demo/` (reconstrução): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
+- `outputs/` (resultados da análise solicitada): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
 - `paper/original/`: original preservado; `paper/main.tex`: versão em revisão com resultados dinâmicos; `paper/generated/`: tabelas, figuras e macros; `paper/build/`: PDF e ZIP.
 - `tests/`: testes sintéticos e regressão do legado; `.github/workflows/`: checks e reprodução primária (falha se os insumos estiverem ausentes).
-- `analise.py`, `dados/`, `saidas/`, `artigo_cientifico.tex`: referência legada preservada.
+- `tests/fixtures/`: entradas sintéticas exclusivas dos testes; não há fluxo de demonstração no produto.
 
 O manifesto registra Python, dependências, hashes SHA-256 de entrada/configuração, commit, estado Git, modo, pesos, avisos, resultados e arquivos. Timestamp, metadados PDF e ZIP podem variar; a exigência determinística é numérica. As versões estão em `poetry.lock`. `poetry export` requer plugin separado, por isso não há `requirements.txt` concorrente.
 

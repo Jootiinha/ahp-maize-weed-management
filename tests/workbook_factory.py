@@ -1,11 +1,9 @@
-"""Reconstrução explícita dos arquivos legados; NÃO produz coleta primária."""
+"""Planilha sintética exclusiva dos testes; nunca é apresentada como coleta primária."""
 
 import csv
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from openpyxl import Workbook
 from ahp_maize.config import ROOT, load_config
 from ahp_maize.pairwise import convert
@@ -15,7 +13,7 @@ def create(path):
     config = load_config()
     from ahp_maize.config import read_yaml
 
-    metadata = read_yaml(ROOT / "tests/fixtures/demo_metadata.yaml")
+    metadata = read_yaml(ROOT / "tests/fixtures/workbook_metadata.yaml")
     config.update(metadata)
     book = Workbook()
     ws = book.active
@@ -23,7 +21,7 @@ def create(path):
     ws.append(["campo", "valor"])
     ws.append(["provenance", "reconstructed"])
     ws.append(["study_metadata", json.dumps(metadata, ensure_ascii=False)])
-    ws.append(["source", "analise.py e manuscrito; planilha original ausente"])
+    ws.append(["source", "Fixture sintética de regressão; não representa coleta primária"])
     d = [
         [450, 450, 376.43, 153.93],
         [0.125, 0.3333, 1, 0.1667],
@@ -41,11 +39,11 @@ def create(path):
                 s["id"],
                 s["unit"],
                 *row,
-                "Legado analise.py/manuscrito",
+                "Fixture sintética dos testes",
                 "Reconstruído; não coleta primária",
             ]
         )
-    with (ROOT / "dados/criterios.csv").open() as stream:
+    with (ROOT / "tests/fixtures/preference_ratios.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     for i, name in enumerate(config["schema"]["sheets"]["participants"]):
         ws = book.create_sheet(name)
@@ -59,13 +57,9 @@ def create(path):
                 [
                     f"Q{k + 1:02d}",
                     v,
-                    "Reconstrução: Q01–Q09 CSV legado; demais calculados, não transcrição",
+                    "Fixture: Q01–Q09 de regressão; demais calculados, não transcrição",
                 ]
             )
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     book.save(path)
-
-
-if __name__ == "__main__":
-    create(ROOT / "data/processed/demo_reconstructed.xlsx")

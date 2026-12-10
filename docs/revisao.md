@@ -3,7 +3,7 @@
 **Atualização após recebimento da fonte:** `Coleta AHP.xlsm` foi disponibilizada durante a implementação. O adaptador `native_excel.py` lê o formulário real sem alterá-lo: 28 indicadores, 153 comparações com escolha/intensidade/justificativa, limites em Fazenda!B34:B35. Há divergências de proveniência: abas de participantes B3 e Dados!D32:D33. A fotografia permanece ausente. Os trechos abaixo sobre ausência inicial descrevem a primeira inspeção, não o estado final. O comando de análise padrão agora lê esse arquivo da raiz.
 ## Inventário confirmado
 
-O artigo original foi lido integralmente e copiado sem edição para `paper/original/artigo_original.tex`. SHA-256: `17af511bbf63628661906fe19e3f33d5013f235e71013af080f799636b2f7dd7`. O arquivo da raiz também foi preservado. O repositório tinha o script legado, 27 registros CSV (Q01–Q09), dois CSVs derivados e seis PNGs. Matrizes e CSVs foram lidos numericamente nos testes; os gráficos legados são preservados como artefatos, não como fonte de dados. Não havia planilha Excel, fotografia ou registros agronômicos brutos.
+O artigo original foi lido integralmente e copiado sem edição para `paper/original/artigo_original.tex`. SHA-256: `17af511bbf63628661906fe19e3f33d5013f235e71013af080f799636b2f7dd7`. A cópia duplicada da raiz foi removida na limpeza do legado; a fonte original permanece em `paper/original/`. O repositório tinha o script legado, 27 registros CSV (Q01–Q09), dois CSVs derivados e seis PNGs. Matrizes e CSVs foram lidos numericamente nos testes; os gráficos legados foram tratados como artefatos, não como fonte de dados, e removidos na limpeza posterior. Não havia planilha Excel, fotografia ou registros agronômicos brutos.
 
 ## Divergências e correções
 

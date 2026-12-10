@@ -13,7 +13,10 @@ Q01–Q06: pares lexicográficos C1/C2, C1/C3, C1/C4, C2/C3, C2/C4, C3/C4. Q07: 
 
 Vírgulas decimais são aceitas, mas separadores de milhares ambíguos não. Fórmulas requerem valores armazenados; openpyxl não executa fórmulas. Ausência, duplicação, valor não finito, escala inválida e unidade incompatível interrompem a leitura.
 
-`data/processed/demo_reconstructed.xlsx` é criado por `scripts/create_demo.py` exclusivamente a partir dos 27 julgamentos CSV e dos indicadores fixos do script antigo. Marca `Fazenda/provenance=reconstructed`; o pipeline rejeita esse arquivo sem `--allow-reconstructed`. Não contém as justificativas originais. Nunca movê-lo para `data/raw/` nem apresentá-lo como coleta.
+Planilhas sintéticas são criadas somente durante os testes, em diretórios temporários,
+por `tests/workbook_factory.py`. São identificadas como reconstrução e continuam
+sujeitas ao bloqueio de coleta primária. O produto não oferece gerador ou comando
+de demonstração.
 
 ## Mapeamento efetivo do formulário 1.1
 

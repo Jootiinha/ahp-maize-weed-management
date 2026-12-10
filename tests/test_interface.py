@@ -147,7 +147,7 @@ def test_invalid_scenarios_fail_explicitly(client, imported, invalid):
 def test_generic_yaml_draft_and_complete_without_excel(tmp_path):
     app = create_app(
         tmp_path / "saved",
-        ROOT / "examples/questionario_equipamentos.yaml",
+        ROOT / "tests/fixtures/equipment_study.yaml",
         tmp_path / "no-source.xlsx",
     )
     client = app.test_client()
@@ -201,7 +201,7 @@ def test_participants_apply_yaml_and_keep_pending_answers(tmp_path, imported):
 @pytest.mark.parametrize("suffix", ["yaml", "json", "xlsm"])
 def test_upload_supported_formats(client, imported, suffix):
     content = {
-        "yaml": (ROOT / "examples/questionario_equipamentos.yaml").read_bytes(),
+        "yaml": (ROOT / "tests/fixtures/equipment_study.yaml").read_bytes(),
         "json": json.dumps(imported["document"]).encode(),
         "xlsm": (ROOT / "Coleta AHP.xlsm").read_bytes(),
     }[suffix]

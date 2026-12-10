@@ -1,4 +1,4 @@
-.PHONY: install test lint validate analysis figures paper reproduce demo clean ui
+.PHONY: install test lint validate analysis figures paper reproduce clean ui
 install:
 	poetry install
 lint:
@@ -13,9 +13,6 @@ figures: analysis
 paper:
 	poetry run python scripts/build_paper.py
 reproduce: validate lint test analysis paper
-demo:
-	poetry run python scripts/create_demo.py
-	poetry run python main.py --input data/processed/demo_reconstructed.xlsx --output outputs/demo --allow-reconstructed --latex paper/generated
 clean:
 	poetry run python scripts/clean.py
 

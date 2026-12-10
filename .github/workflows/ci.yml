@@ -18,8 +18,3 @@ jobs:
           node-version: '22'
       - run: node --check web/app.js
       - run: make validate lint test
-      - run: make demo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: reconstructed-demonstration-not-primary-data
-          path: outputs/demo
