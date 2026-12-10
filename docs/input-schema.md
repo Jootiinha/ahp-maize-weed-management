@@ -3,7 +3,7 @@
 **Atualização após recebimento da fonte:** `Coleta AHP.xlsm` foi disponibilizada durante a implementação. O adaptador `native_excel.py` lê o formulário real sem alterá-lo: 28 indicadores, 153 comparações com escolha/intensidade/justificativa, limites em Fazenda!B34:B35. Há divergências de proveniência: abas de participantes B3 e Dados!D32:D33. A fotografia permanece ausente. Os trechos abaixo sobre ausência inicial descrevem a primeira inspeção, não o estado final. O comando de análise padrão agora lê esse arquivo da raiz.
 O leitor usa o formulário real fornecido em `Coleta AHP.xlsm`. O mapeamento efetivo está ao fim deste documento. O contrato tabular abaixo é uma interface adicional usada por fixtures e reconstruções, não uma exigência de modificar a planilha original. A entrada é sempre aberta somente para leitura.
 
-Abas requeridas (nomes configuráveis em `config/study.yaml`):
+Abas requeridas (contrato definido em `config/model.yaml`):
 
 - `Fazenda`: cabeçalhos `campo`, `valor`. Somente informações da propriedade necessárias ao estudo; evitar endereços, documentos e contatos pessoais.
 - `Dados`: `indicador`, `unidade`, `A1`, `A2`, `A3`, `A4`, `fonte`, `observacao`. Uma linha por S11, S21, S22, S31, S32, S41, S42. Unidades exatas do YAML; conversões não são presumidas.
@@ -18,3 +18,9 @@ Vírgulas decimais são aceitas, mas separadores de milhares ambíguos não. Fó
 ## Mapeamento efetivo do formulário 1.1
 
 Dados!A8:F35: alternativa, indicador/unidade, valor, classificação, fonte e observação. Fazenda!B34:B35: limites. Participantes: linhas identificadas por Q01–Q51 em A; B e C são os elementos comparados, D a escolha, E a força e F a justificativa. Se D=Igual exige E=1; se D=B usa força direta; se D=C usa recíproco. Ordem e rótulos são validados. Fontes exportadas conservam os endereços. Fazenda!B6 contém identificação fiscal e não é exportada. A aba Registro revisao documenta alterações computacionais anteriores; não se confunde com consentimento de validação. A informação posterior do pesquisador sobre validação é preservada como relato, separada da classificação existente na planilha.
+
+## Fonte única após simplificação da configuração
+
+`study.yaml` controla RC e sensibilidade. O leitor nativo obtém participantes em B2 de suas abas; alternativas e nomes de indicadores em Dados!A8:B35; nomes dos critérios em Q01–Q06; sentidos de preferência em Dados!B39:B45; limites em Fazenda!B34:B35; e confirmação de pesos iguais em Fazenda!B38. Os valores monetários da composição do robô são extraídos da nota explícita de Dados!F29 (Energia/trabalho/depreciação/manutenção R$ valor). Uma alteração incompatível nessa nota falha explicitamente; não se infere um valor ausente nem se escreve o total sobre Dados!C29. Uma futura aba estruturada de componentes evitaria depender do formato dessa nota, mas o pipeline não modifica a planilha original.
+
+O modelo mantém a ordem da hierarquia, regra ordinal e unidades/rótulos esperados para validar a entrada; não deve aceitar automaticamente uma unidade desconhecida apenas porque veio do Excel. Premissas sem campo na fonte (por exemplo, vida econômica e especificações adicionais) são dados complementares do pesquisador, separados da configuração de execução. Expectativas de líder/custo do texto pertencem a `paper/claims.yaml`, não são parâmetros do algoritmo.

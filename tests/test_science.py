@@ -228,3 +228,47 @@ def test_native_invalid_choice(tmp_path):
     book.save(target)
     with pytest.raises(ValueError, match="Escolha incompatível"):
         read_excel(target, load_config())
+
+
+def test_settings_do_not_duplicate_study():
+    from ahp_maize.config import read_yaml
+
+    settings = read_yaml(ROOT / "config/study.yaml")
+    assert set(settings) == {"consistency_limit", "sensitivity"}
+
+
+def test_native_metadata_and_cost_follow_excel(tmp_path):
+    from ahp_maize.sensitivity import robot_cost
+
+    path = ROOT / "Coleta AHP.xlsm"
+    if not path.exists():
+        pytest.skip("Fonte não distribuída")
+    book = load_workbook(path)
+    cached = load_workbook(path, data_only=True)
+    for sheet in book:
+        for row in sheet:
+            for cell in row:
+                if cell.data_type == "f":
+                    cell.value = cached[sheet.title][cell.coordinate].value
+    book["Fazenda"]["B34"] = 85
+    book["Dados"]["F29"] = (
+        "Energia R$ 2,50 + trabalho R$ 180 + depreciação R$ 3 + manutenção R$ 1,00 por ha."
+    )
+    book["Joao"]["B2"] = "João teste. Avaliação individual"
+    target = tmp_path / "changed.xlsx"
+    book.save(target)
+    data = read_excel(target, load_config())
+    study = data["study"]
+    assert study["participants"][0] == "João teste"
+    assert study["eligibility"]["min_control"] == 85
+    assert study["criteria"][0] == "Custos"
+    assert study["alternatives"] == ["Manual", "Mecânica", "Química", "Robô"]
+    assert robot_cost(study) == {
+        "labor": 180.0,
+        "electricity": 2.5,
+        "depreciation": 3.0,
+        "maintenance": 1.0,
+    }
+    assert study["indicators"][1]["benefit"]
+    # Não reescrever o indicador de custo automaticamente a partir da nota.
+    assert data["performance"][0, 3] == 153.93

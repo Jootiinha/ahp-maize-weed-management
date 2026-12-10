@@ -1,6 +1,7 @@
 """Reconstrução explícita dos arquivos legados; NÃO produz coleta primária."""
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -14,12 +15,14 @@ def create(path):
     config = load_config()
     from ahp_maize.config import read_yaml
 
-    config.update(read_yaml(ROOT / "tests/fixtures/demo_metadata.yaml"))
+    metadata = read_yaml(ROOT / "tests/fixtures/demo_metadata.yaml")
+    config.update(metadata)
     book = Workbook()
     ws = book.active
     ws.title = "Fazenda"
     ws.append(["campo", "valor"])
     ws.append(["provenance", "reconstructed"])
+    ws.append(["study_metadata", json.dumps(metadata, ensure_ascii=False)])
     ws.append(["source", "analise.py e manuscrito; planilha original ausente"])
     d = [
         [450, 450, 376.43, 153.93],

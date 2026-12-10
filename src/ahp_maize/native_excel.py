@@ -177,7 +177,7 @@ def read_native(book, config, mode):
         "depreciation": "depreciação",
         "maintenance": "manutenção",
     }.items():
-        match = re.search(label + r"\s+R\$\s*([0-9]+(?:[.,][0-9]+)?)", note, re.I)
+        match = re.search(label + r"\s+R\$\s*([0-9]+(?:[.,][0-9]+)?)(?![0-9.,])", note, re.I)
         if not match:
             raise ValueError(f"Componente de custo {label} ausente/incompatível em Dados!F29")
         components[key] = number(match.group(1), "Dados!F29")

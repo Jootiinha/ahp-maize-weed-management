@@ -1,5 +1,6 @@
 """Leitor de contrato explícito. Planilhas desconhecidas exigem mapeamento revisado."""
 
+import json
 from pathlib import Path
 from openpyxl import load_workbook
 from .validation import number, saaty, validate_performance
@@ -71,7 +72,6 @@ def read_excel(path, config, mode="recorded"):
             if any(f"Q{i:02d}" not in by_question for i in range(1, count + 1)):
                 raise ValueError(f"Comparação ausente em {sheet}; esperado Q01–Q{count:02d}")
             judgments.append([by_question[f"Q{i:02d}"] for i in range(1, count + 1)])
-        from .config import ROOT, read_yaml
 
         demo = any(
             r.get("campo") == "provenance" and r.get("valor") == "reconstructed" for r in metadata
@@ -81,7 +81,9 @@ def read_excel(path, config, mode="recorded"):
                 "Contrato normalizado reservado às fixtures reconstruídas; use a planilha do estudo"
             )
         return {
-            "study": read_yaml(ROOT / "tests/fixtures/demo_metadata.yaml"),
+            "study": json.loads(
+                next(r["valor"] for r in metadata if r["campo"] == "study_metadata")
+            ),
             "performance": validate_performance(data, config),
             "judgments": judgments,
             "farm": metadata,

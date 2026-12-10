@@ -31,7 +31,7 @@ CLI: `poetry run python main.py --help`. Pesos: `--weights 1 1 1`; idioma: `pt-B
 
 ## Metodologia
 
-C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Ordem de alternativas e participantes e todas as premissas são centralizadas em `config/study.yaml`.
+C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Nomes, indicadores, preferências, limites, confirmação de pesos iguais e composição monetária vêm da planilha. `config/study.yaml` contém somente controles de análise; `config/model.yaml` define a hierarquia, traduções e o contrato de validação. Informações adicionais do pesquisador sem campos próprios na fonte estão em `data/supplementary/prototype.yaml`.
 
 Cada participante: 51 comparações, 11 matrizes (8 de ordem quatro, 3 de ordem dois). Três participantes e agregação: 44 matrizes. Prioridades pelo autovetor principal; CI=(lambda−n)/(n−1); RC=CI/RI, RI4=0,90. Ordem dois é consistente por construção. RC<=0,10 não comprova qualidade dos dados. Agregação de julgamentos por média geométrica ponderada, pesos iguais na referência. Síntese por soma ponderada das prioridades locais.
 
@@ -42,7 +42,7 @@ Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os
 ## Arquitetura e artefatos
 
 - `src/ahp_maize/`: configuração, leitura Excel, validação, matemática AHP, sensibilidade, gráficos, exportação e pipeline.
-- `config/study.yaml`: hierarquia, unidades, preferências, limites e premissas do protótipo.
+- `config/study.yaml`: limite RC e cenários de sensibilidade; `config/model.yaml`: definição do método e contrato; `paper/claims.yaml`: expectativas do texto em revisão.
 - `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
 - `data/processed/`: reconstrução explícita para demonstração.
 - `outputs/` (dados reais) e `outputs/demo/` (reconstrução): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
