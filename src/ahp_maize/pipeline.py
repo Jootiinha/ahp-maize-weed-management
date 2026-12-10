@@ -15,7 +15,7 @@ from .sensitivity import (
 )
 from .reporting import export_tables
 from .visualization import figures
-from .latex_export import export_latex, semantic_checks
+from .latex_export import export_latex, semantic_checks, editorial_context_hash
 
 
 def digest(path):
@@ -76,6 +76,10 @@ def run(
     if data["reconstructed"] and not allow_reconstructed:
         raise ValueError("Entrada reconstruída; use --allow-reconstructed apenas para demonstração")
     config.update(data["study"])
+    if "collection_answers" in data:
+        from .definition import validate_answers
+
+        validate_answers(config["definition"], data["collection_answers"])
     if "eligibility_limits" in data:
         config["eligibility"] = data["eligibility_limits"]
     from .validation import validate_performance
@@ -86,6 +90,7 @@ def run(
     calculation = evaluate(data, config, mode, weights)
     performance = data["performance"]
     weights = weights or config["participant_weights"]
+    config["effective_weights"] = weights
     results = calculation["results"]
     all_matrices = calculation["matrices"]
     comparison = calculation["comparison"]
@@ -160,7 +165,7 @@ def run(
         "indicator_scenarios": sensitivities["indicators"],
         "robot_cost": [{"component": k, "BRL_ha": v} for k, v in robot_cost(config).items()],
         "eligibility": [
-            {"alternative": a, "eligible": e}
+            {"alternative": a, "eligible": e, "evaluated": bool(config.get("eligibility"))}
             for a, e in zip(config["alternatives"], eligible, strict=True)
         ],
         "mode_comparison": [
@@ -187,7 +192,14 @@ def run(
     ]
     if data.get("judgment_records"):
         tables["judgments"] = data["judgment_records"]
-    tables["sources"] = data["sources"]
+    from .provenance import source_entries, review_rows
+
+    tables["sources"] = data["sources"] if data["reconstructed"] else source_entries(data, config)
+    tables["original_sources"] = data.get("sources", [])
+    tables["collection_answers"] = [
+        {"question": k, "answer": v} for k, v in data.get("collection_answers", {}).items()
+    ]
+    tables["documentary_review"] = review_rows(data)
     export_tables(tables, output / "tables", formats)
     for folder in ["reports", "metadata"]:
         (output / folder).mkdir(parents=True, exist_ok=True)
@@ -198,6 +210,9 @@ def run(
         "eligible": eligible,
         "mode_comparison": tables["mode_comparison"],
         "sources": data["sources"],
+        "effective_sources": tables["sources"],
+        "documentary_review": tables["documentary_review"],
+        "collection_answers": data.get("collection_answers", {}),
         "farm": data["farm"],
         "judgment_records": data.get("judgment_records", []),
     }
@@ -224,13 +239,30 @@ def run(
         (latex / "figures").mkdir(exist_ok=True)
         for fig in (output / "figures").glob("*.pdf"):
             shutil.copyfile(fig, latex / "figures" / fig.name)
+        semantic_alerts = semantic_checks(results, performance, config, all_matrices)
+        reference_hash = config["semantic_expectations"].get("reference_input_sha256")
+        context_hash = editorial_context_hash(config)
+        if config["semantic_expectations"].get("reference_context_sha256") not in {
+            None,
+            context_hash,
+        }:
+            semantic_alerts.append(
+                "Premissas/configuração diferentes da referência editorial: revisar metodologia, prosa e conclusões"
+            )
+        if reference_hash and digest(input_path) != reference_hash:
+            semantic_alerts.append(
+                "Fonte diferente da versão textual de referência: revisar prosa, premissas e conclusões antes de compilar o artigo regular"
+            )
         (latex / "review.json").write_text(
             json.dumps(
                 {
                     "blocked": bool(warnings),
-                    "semantic_blocked": bool(semantic_checks(results, performance, config)),
+                    "semantic_blocked": bool(semantic_alerts),
+                    "semantic_alerts": semantic_alerts,
+                    "documentary_review": tables["documentary_review"],
                     "warnings": warnings,
                     "input_hash": digest(input_path),
+                    "context_hash": context_hash,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -294,6 +326,12 @@ def run(
         + "\n\n## Alertas e limitações\n\n"
         + "\n".join("- " + w for w in warnings)
         + "\n\nAHP expressa prioridades condicionais; RC baixa não valida indicadores. Cenários de parâmetros substituem apenas a matriz afetada; são extensões complementares. Elegibilidade não exclui silenciosamente alternativas: resultados inelegíveis são diagnósticos.\n"
+        + "\n## Reconciliação documental\n\n"
+        + "\n".join(
+            f"- {r['topic']}: {r['status']}. Responsável: {r['reviewer'] or 'não informado'}. Data: {r['date'] or 'não informada'}. Decisão: {r['decision'] or 'pendente'}. Evidência declarada: {r['evidence'] or 'não disponibilizada'}."
+            for r in tables["documentary_review"]
+        )
+        + "\n\nRegistros de reconciliação são declarações rastreáveis, não validação experimental automática.\n"
     )
     (output / "reports/report.md").write_text(report, encoding="utf-8")
     return payload

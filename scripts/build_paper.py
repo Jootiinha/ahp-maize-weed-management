@@ -17,7 +17,7 @@ def build(draft=False):
     review = json.loads((generated / "review.json").read_text())
     if not draft and review.get("semantic_blocked", False):
         raise ValueError(
-            "Conclusões incompatíveis com os dados: revisão humana necessária. Gere --draft para inspecionar."
+            "Texto ou fonte incompatível com a referência editorial: revisão humana necessária. Consulte paper/generated/review.json; gere --draft para inspecionar."
         )
     text = (paper / "main.tex").read_text()
     for item in re.findall(r"\\(?:input|includegraphics)(?:\[[^]]*\])?\{([^}]+)\}", text):

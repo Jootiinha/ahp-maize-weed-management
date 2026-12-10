@@ -3,6 +3,18 @@ version: 1
 id: milho-lorena
 title: Manejo de plantas daninhas no milho
 profile: maize
+# Valores iniciais para novas coletas; a importação mantém os limites do Excel.
+eligibility:
+  min_control: 80
+  max_damage: 10
+provenance:
+  required: true
+  classifications:
+  - Medição local
+  - Observação de campo informada
+  - Estimativa técnica
+  - Hipótese de simulação
+  - Caracterização da alternativa
 # Adicione/remova participantes nesta lista; mantenha o id de cada pessoa estável.
 # Exemplo: - {id: nova_pessoa, label: Nome da pessoa, weight: 1}
 participants:
@@ -109,3 +121,145 @@ questions:
   excel:
     sheet: Fazenda
     cell: B12
+- id: safra
+  label: Safra ou ciclo de produção
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B8
+- id: espacamento
+  label: Distância entre linhas
+  type: number
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B10
+  unit: m
+  min: 0.001
+- id: estadio
+  label: Estádio do milho no manejo
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B11
+- id: condicoes
+  label: Terreno, acesso e limitações operacionais
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B13
+- id: equipe
+  label: Pessoas disponíveis e jornada de trabalho
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B14
+- id: manual_descricao
+  label: Descrição do manejo manual e repasses
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B18
+- id: mecanica_descricao
+  label: Descrição do manejo mecânico e complementos
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B19
+- id: quimica_descricao
+  label: Descrição do cenário químico e aplicações
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B20
+- id: robo_descricao
+  label: Descrição do protótipo e condições de uso
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B21
+- id: janela_inicio
+  label: Início da janela de manejo (data ou proposta)
+  type: text
+  required: true
+  excel:
+    sheet: Fazenda
+    cell: B31
+- id: janela_fim
+  label: Fim da janela de manejo (data ou proposta)
+  type: text
+  required: true
+  excel:
+    sheet: Fazenda
+    cell: B32
+- id: avaliacao
+  label: Data e método de avaliação de controle e danos
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B33
+- id: viabilidade
+  label: Viabilidade das alternativas e justificativa
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B36
+- id: estrutura_aceita
+  label: Participantes aceitaram alternativas e critérios?
+  type: boolean
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B37
+- id: pesos_aceitos
+  label: Participantes aceitaram pesos iguais?
+  type: boolean
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B38
+- id: precos_data
+  label: Data-base comum dos preços e limitações
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B39
+- id: registrado_por
+  label: Responsável pelo registro da coleta
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B40
+- id: confirmacao
+  label: Data e condição de confirmação do cenário
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B41
+- id: protocolo
+  label: Observações, premissas e mudanças de protocolo
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B42
+- id: unidade_funcional
+  label: Unidade de comparação, repasses e complementos
+  type: text
+  required: true
+  excel:
+    sheet: Fazenda
+    cell: B44

@@ -95,3 +95,31 @@ Não reutilize o `id` de uma pessoa para outra. Para nomes iguais, use rótulos 
 A nova composição fica como rascunho enquanto faltarem respostas ou indicadores. No modo registrado, são necessárias todas as comparações; no recálculo pelos indicadores, são necessárias as comparações de critérios/subcritérios, e as de alternativas são calculadas sem inventar respostas registradas.
 
 Ao importar o Excel legado, a interface lê as pessoas presentes no formulário e aplica a lista desejada do YAML por ID. Pessoas adicionais ficam pendentes até a coleta. A execução direta do Excel pela CLI recusa uma composição divergente, para não omitir silenciosamente pessoas do YAML: nesse caso, conclua a coleta na interface e execute o JSON salvo. O artigo original permanece associado à composição científica original.
+
+## Regras agronômicas e proveniência
+
+```yaml
+eligibility:
+  min_control: 80
+  max_damage: 10
+provenance:
+  required: true
+  classifications:
+    - Medição local
+    - Observação de campo informada
+    - Estimativa técnica
+    - Hipótese de simulação
+    - Caracterização da alternativa
+```
+
+O filtro agronômico exige os indicadores S31 e S32 em porcentagem, maximizando
+controle e minimizando danos, com ambos os limites entre 0 e 100. Omitir o bloco
+significa que a elegibilidade não foi avaliada; não significa aprovação técnica.
+Novas coletas preservam as regras declaradas no YAML, mas ficam separadas da
+vinculação editorial ao artigo original. Os valores de referência não são
+preenchidos automaticamente em novos estudos.
+
+Com `provenance.required: true`, cada combinação alternativa/indicador exige
+classificação, fonte e premissas para concluir o cálculo; não impede salvar
+rascunhos. Referência temporal e identificador de evidência podem ser registrados
+separadamente. A fonte primária importada não é sobrescrita por essas declarações.

@@ -281,3 +281,8 @@ dialog p { color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
 }
+
+.source-editor { margin-top: 16px; }
+.source-record { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.source-record[open] > summary { margin-bottom: 18px; }
+.source-record .field { margin-top: 14px; }

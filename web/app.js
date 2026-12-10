@@ -8,7 +8,7 @@ const num = (value, digits = 2) => Number(value).toLocaleString('pt-BR', {maximu
 const pct = value => `${num(value * 100)}%`;
 const colors = ['#267453', '#4b85b2', '#cc8538', '#986ca5', '#498e93', '#ad675c', '#768f3b', '#7776ab', '#8a7760', '#687f92'];
 const titles = {inicio:'Visão geral', coleta:'Coleta de dados', questionarios:'Questionários', simulacao:'Simulação', resultados:'Resultados', versoes:'Versões e arquivos'};
-const state = {bootstrap:null, snapshot:null, edit:null, dirty:false, unsaved:false, participant:0, group:'', criterion:0, indicator:'', reference:null, comparison:null, error:''};
+const state = {bootstrap:null, snapshot:null, edit:null, dirty:false, unsaved:false, participant:0, group:'', criterion:0, indicator:'', reference:null, comparison:null, sourceAlternative:0, error:''};
 let noticeTimer;
 
 async function api(path, body, multipart = false) {
@@ -37,8 +37,8 @@ function notify(message, error = false) {
 function load(snapshot, resetReference = true, saved = false) {
   state.snapshot = snapshot;
   const doc = snapshot.document;
-  state.edit = {questions:clone(snapshot.questions), performance:clone(doc.data.performance), answers:clone(doc.data.collection_answers || {}), weights:clone(doc.weights), limits:clone(snapshot.config.eligibility), mode:doc.mode, name:doc.name, reason:''};
-  state.dirty = false; state.unsaved = !saved; state.participant = 0; state.group = ''; state.criterion = 0; state.indicator = ''; state.error = '';
+  state.edit = {questions:clone(snapshot.questions), performance:clone(doc.data.performance), answers:clone(doc.data.collection_answers || {}), weights:clone(doc.weights), limits:clone(snapshot.config.eligibility), mode:doc.mode, name:doc.name, reason:'', provenance:Object.fromEntries((snapshot.sources||[]).map(r=>[r.key,Object.fromEntries(['classification','source','notes','reference_date','evidence'].map(f=>[f,r[f]||'']))])), documentary_reviews:clone(doc.data.documentary_reviews||{})};
+  state.dirty = false; state.unsaved = !saved; state.participant = 0; state.group = ''; state.criterion = 0; state.indicator = ''; state.sourceAlternative=0; state.error = '';
   if (resetReference) {state.reference = snapshot; state.comparison = null;}
   render();
 }
@@ -82,6 +82,19 @@ function performance(editable) {
   const c = state.snapshot.config;
   return table(['Indicador / unidade', ...c.alternatives], c.indicators.map((s,i) => [`<strong>${esc(s.name)}</strong><small>${esc(s.unit)} · ${s.benefit ? 'Maior é melhor' : 'Menor é melhor'}</small>`, ...c.alternatives.map((a,j) => editable ? `<input type="number" step="any" min="0" ${s.unit==='%' ? 'max="100"' : ''} aria-label="${esc(s.name)} — ${esc(a)}" data-perf="${i},${j}" value="${esc(state.edit.performance[i][j])}">` : (state.edit.performance[i][j] == null ? '<span class="muted">Pendente</span>' : num(state.edit.performance[i][j],4)))]));
 }
+function provenanceForm() {
+  const {config:c, sources=[]} = state.snapshot;
+  const fields=[['classification','Classificação'],['source','Fonte e data de obtenção'],['notes','Premissas, método e limitações'],['reference_date','Data-base / referência temporal'],['evidence','Arquivo, documento ou registro de evidência']];
+  return card('Origem dos indicadores', `<p class="hint spaced">${c.provenance?.required ? 'Classificação, fonte e premissas são obrigatórias para concluir a coleta.' : 'Registre como cada valor foi obtido.'} Os registros importados permanecem preservados; alterações ficam nesta versão.</p><label for="source-alternative">Alternativa</label><select id="source-alternative">${c.alternatives.map((a,i)=>`<option value="${i}" ${i===state.sourceAlternative?'selected':''}>${esc(a)}</option>`).join('')}</select><div class="source-editor">${sources.filter(r=>r.alternative===state.sourceAlternative).map(r=>`<details class="source-record"><summary>${esc(c.indicators.find(i=>i.id===r.indicator)?.name || r.indicator)} · ${r.value_status==='scenario'?'Valor simulado · ':''}${esc(state.edit.provenance[r.key]?.classification||'Origem pendente')}</summary>${r.value_status==='scenario'?`<p class="alert info">Valor alterado no cenário. O valor da fonte (${esc(r.original_value)}) e sua classificação permanecem preservados nos registros originais.</p>`:''}${fields.map(([field,label])=>{const value=state.edit.provenance[r.key]?.[field]||'';const attrs=`data-sourcekey="${esc(r.key)}" data-sourcefield="${field}" aria-label="${esc(label)} · ${esc(r.key)}"`;return `<div class="field"><label>${esc(label)}</label>${field==='classification'&&c.provenance?.classifications?.length?`<select ${attrs}><option value="">Selecione…</option>${c.provenance.classifications.map(v=>`<option ${value===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`:`<textarea ${attrs} rows="2">${esc(value)}</textarea>`}</div>`;}).join('')}</details>`).join('')}</div>`);
+}
+function documentaryForm() {
+  const rows=state.snapshot.documentary_reviews||[];
+  if(!rows.length)return '';
+  return card('Reconciliação documental', `<p class="hint spaced">As declarações abaixo divergem entre a fonte e o relato do pesquisador. Registrar uma reconciliação não comprova validade experimental nem altera a planilha.</p>${rows.map(r=>{const review=state.edit.documentary_reviews[r.id]||{};return `<details class="source-record"><summary>${esc(r.topic)} · ${review.status==='documented'?'Reconciliação registrada':'Pendente'}</summary><p class="hint">Fonte (${esc(r.source_location)}): ${esc(r.source_statement)}</p><p class="hint spaced">Relato do pesquisador: ${esc(r.researcher_statement)}</p><div class="field"><label>Estado</label><select data-reviewkey="${esc(r.id)}" data-reviewfield="status" aria-label="Estado · ${esc(r.topic)}"><option value="pending">Pendente</option><option value="documented" ${review.status==='documented'?'selected':''}>Reconciliação documentada (declaração do responsável)</option></select></div>${[['decision','Decisão e classificação adotada'],['reviewer','Responsável pela reconciliação'],['date','Data (AAAA-MM-DD)'],['evidence','Documento ou evidência que fundamenta a decisão'],['notes','Ressalvas e limitações']].map(([field,label])=>`<div class="field"><label>${label}</label><${field==='date'?'input type="date"':'textarea rows="2"'} data-reviewkey="${esc(r.id)}" data-reviewfield="${field}" aria-label="${esc(label)} · ${esc(r.topic)}" ${field==='date'?`value="${esc(review[field])}">`:`>${esc(review[field])}</textarea>`}</div>`).join('')}</details>`;}).join('')}`);
+}
+function eligibilityFields() {
+  return Object.entries(state.edit.limits).map(([k,v])=>`<div class="field"><label for="limit-${esc(k)}">${esc(k==='min_control'?'Controle mínimo (%)':k==='max_damage'?'Dano máximo à cultura (%)':k)}</label><input id="limit-${esc(k)}" data-limit="${esc(k)}" type="number" min="0" max="100" step="any" value="${esc(v)}"></div>`).join('') || '<p class="hint">Sem filtro agronômico configurado. A elegibilidade não será avaliada.</p>';
+}
 function collect() {
   const {config:c,document:d} = state.snapshot;
   const answers = state.edit.answers;
@@ -96,9 +109,12 @@ function collect() {
     return `<div class="field"><label for="answer-${esc(q.id)}">${esc(q.label)} ${q.unit ? `<span class="optional">(${esc(q.unit)})</span>` : ''}${q.required ? ' *' : ''}</label>${input}</div>`;
   }).join('');
   return heading('Coleta de dados', 'Preencha os dados do estudo e confira os indicadores. As alterações são mantidas ao navegar entre as telas.', button('Ir para questionários','questions',true))
+    + card('Definição da coleta', '<details><summary>Atualizar perguntas e regras pelo YAML</summary><p class="hint spaced">Cria uma nova versão, mantendo as respostas existentes. Adota perguntas, exigências de fonte e limites iniciais quando ausentes. Hierarquia e participantes são preservados.</p><label for="collection-reason">Motivo</label><input id="collection-reason" placeholder="Ex.: completar a coleta do estudo original"><div class="actions spaced"></div>'+button('Aplicar definição de coleta','collection')+'</details>')
     + card('Perguntas de caracterização', fields || '<p class="muted">Este YAML não define perguntas de caracterização.</p>')
     + card('Indicadores de desempenho', performance(d.draft || state.edit.mode === 'computed'), `<span class="badge">${d.draft ? 'Coleta inicial' : state.edit.mode === 'computed' ? 'Editável no cenário' : 'Fonte de referência'}</span>`)
     + (!d.draft && state.edit.mode === 'recorded' ? '<p class="hint spaced">Para simular mudanças nos indicadores, selecione “Recalcular pelos indicadores” na tela de simulação.</p>' : '')
+    + card('Regras agronômicas', eligibilityFields())
+    + provenanceForm() + documentaryForm()
     + card('Participantes do estudo', table(['ID estável','Participante','Peso'], c.participant_ids.map((id,i) => [esc(id),esc(c.participants[i]),num(state.edit.weights[i])])) + '<details class="spaced"><summary>Atualizar participantes pelo questionario.yaml</summary><p class="hint spaced">As respostas existentes são associadas pelo ID. Novos participantes começam sem respostas; remoções são preservadas no histórico.</p><label for="roster-reason">Motivo da mudança</label><input id="roster-reason" placeholder="Ex.: inclusão de uma nova participante"><div class="actions spaced"></div>' + button('Aplicar participantes do YAML','roster') + '</details>')
     + (d.data.farm?.length ? card('Caracterização importada', table(['Campo','Valor','Origem'],d.data.farm.map(r=>[esc(r.campo),esc(r.valor),esc(r.cell)]))) : '')
     + (d.data.sources?.length ? card('Fontes e premissas dos indicadores', `<details><summary>Consultar ${d.data.sources.length} registros de origem</summary>${table(['Alternativa','Indicador','Classificação','Fonte / observação'],d.data.sources.map(r=>[esc(c.alternatives[r.alternative]),esc(r.indicator),esc(r.classification),`${esc(r.source)}<small>${esc(r.notes)}</small>`]))}</details>`) : '');
@@ -138,7 +154,7 @@ function simulation() {
   return heading('Simule uma nova decisão', 'Mude uma premissa por vez, registre o motivo e compare com a referência aberta.',button('Calcular cenário','calculate',true))
     + card('Como calcular as comparações', `<label for="mode">Base do cálculo</label><select id="mode"><option value="recorded" ${e.mode==='recorded'?'selected':''}>Manter julgamentos registrados</option><option value="computed" ${e.mode==='computed'?'selected':''}>Recalcular pelos indicadores</option></select><p class="hint">${e.mode==='computed' ? 'Mantém as preferências dos critérios e subcritérios; recalcula as alternativas com a regra do estudo. Julgamentos originais são preservados.' : 'Usa as escolhas registradas no questionário. Indicadores completos são necessários para validação e elegibilidade.'}</p>`)
     + card('Indicadores do cenário', performance(state.snapshot.document.draft || e.mode === 'computed'))
-    + `<div class="grid two">${card('Pesos dos participantes', c.participants.map((p,i)=>`<div class="field"><label for="weight-${i}">${esc(p)}</label><input id="weight-${i}" data-weight="${i}" type="number" min="0" step="0.1" value="${esc(e.weights[i])}"></div>`).join('')+'<p class="hint">Os pesos são normalizados no cálculo. Peso zero exclui a contribuição do participante.</p>')}${card('Identificação do cenário', `<div class="field"><label for="scenario-name">Nome</label><input id="scenario-name" data-edit="name" value="${esc(e.name)}"></div><div class="field"><label for="scenario-reason">Motivo e premissas</label><textarea id="scenario-reason" data-edit="reason" placeholder="Descreva o que deseja avaliar…">${esc(e.reason)}</textarea></div>${Object.entries(e.limits).map(([k,v])=>`<div class="field"><label for="limit-${esc(k)}">${esc(k==='min_control'?'Controle mínimo (%)':k==='max_damage'?'Dano máximo à cultura (%)':k)}</label><input id="limit-${esc(k)}" data-limit="${esc(k)}" type="number" min="0" max="100" step="any" value="${esc(v)}"></div>`).join('')}`)}</div>`
+    + `<div class="grid two">${card('Pesos dos participantes', c.participants.map((p,i)=>`<div class="field"><label for="weight-${i}">${esc(p)}</label><input id="weight-${i}" data-weight="${i}" type="number" min="0" step="0.1" value="${esc(e.weights[i])}"></div>`).join('')+'<p class="hint">Os pesos são normalizados no cálculo. Peso zero exclui a contribuição do participante.</p>')}${card('Identificação do cenário', `<div class="field"><label for="scenario-name">Nome</label><input id="scenario-name" data-edit="name" value="${esc(e.name)}"></div><div class="field"><label for="scenario-reason">Motivo e premissas</label><textarea id="scenario-reason" data-edit="reason" placeholder="Descreva o que deseja avaliar…">${esc(e.reason)}</textarea></div>${eligibilityFields()}`)}</div>`
     + `<div class="actions">${button('Calcular cenário','calculate',true)}${button('Salvar como rascunho','draft')}</div><p class="hint">Simulações não representam novas medições nem validações dos participantes. O cálculo não modifica o artigo científico.</p>`;
 }
 function bars(values, labels) {
@@ -159,10 +175,10 @@ function results() {
   const sorted = collective.priorities.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]);
   const maxCR = Math.max(...r.results.flatMap(p=>p.matrices.map(m=>m.cr)));
   let html = heading('Resultados e sensibilidade','Prioridades relativas do AHP, calculadas com os dados desta versão.',button('Salvar versão','save',true));
-  html += `<div class="grid three spaced">${metric('Maior prioridade',esc(c.alternatives[sorted[0][1]]),pct(sorted[0][0]))}${metric('Maior razão de consistência',pct(maxCR),maxCR<=c.consistency_limit?'Dentro do limite configurado':'Revisão dos julgamentos necessária')}${metric('Alternativas elegíveis',`${r.eligible.filter(Boolean).length} / ${c.alternatives.length}`,'Verificação dos limites da versão')}</div>`;
+  html += `<div class="grid three spaced">${metric('Maior prioridade',esc(c.alternatives[sorted[0][1]]),pct(sorted[0][0]))}${metric('Maior razão de consistência',pct(maxCR),maxCR<=c.consistency_limit?'Dentro do limite configurado':'Revisão dos julgamentos necessária')}${metric('Elegibilidade',Object.keys(c.eligibility).length?`${r.eligible.filter(Boolean).length} / ${c.alternatives.length}`:'Não avaliada',Object.keys(c.eligibility).length?'Verificação dos limites da versão':'Sem filtro configurado')}</div>`;
   html += warnings(r.warnings);
   html += `<div class="grid two">${card('Ranking coletivo',bars(collective.priorities,c.alternatives))}${card('Comparação com a referência',table(['Alternativa','Atual','Referência','Diferença'], sorted.map(([p,i])=>[esc(c.alternatives[i]),pct(p),previous&&baseline.config.alternatives.join('|')===c.alternatives.join('|')?pct(previous[i]):'—',previous&&baseline.config.alternatives.join('|')===c.alternatives.join('|')?`${p-previous[i]>=0?'+':''}${num((p-previous[i])*100)} p.p.`:'—']))+`<p class="hint">${esc(baseline?.document?.name || 'Sem referência')}</p><label for="compare-version" class="hint">Comparar com versão salva</label><select id="compare-version"><option value="">Referência aberta ao iniciar</option>${(state.bootstrap?.saved||[]).filter(d=>!d.draft).map(d=>`<option value="${esc(d.id)}" ${state.comparison?.document.id===d.id?'selected':''}>${esc(d.name)} · ${new Date(d.created_utc).toLocaleString('pt-BR')}</option>`).join('')}</select>`)}</div>`;
-  html += card('Rankings individuais e elegibilidade',table(['Alternativa',...c.participants,'Coletivo','Elegível'],sorted.map(([p,i])=>[esc(c.alternatives[i]),...r.results.slice(0,-1).map(x=>pct(x.priorities[i])),pct(p),r.eligible[i]?'<span class="check">Sim</span>':'<span class="fail">Não</span>'])));
+  html += card('Rankings individuais e elegibilidade',table(['Alternativa',...c.participants,'Coletivo','Elegível'],sorted.map(([p,i])=>[esc(c.alternatives[i]),...r.results.slice(0,-1).map(x=>pct(x.priorities[i])),pct(p),!Object.keys(c.eligibility).length?'Sem filtro':r.eligible[i]?'<span class="check">Sim</span>':'<span class="fail">Não</span>'])));
   html += `<div class="grid two">${card('Pesos dos critérios', bars(collective.criteria,c.criteria))}${card('Pesos globais dos subcritérios',bars(collective.global,c.indicators.map(s=>s.name)))}</div>`;
   const sensitivity = r.sensitivity.criteria[state.criterion];
   if (sensitivity) {
@@ -227,6 +243,10 @@ $('#main').addEventListener('click', async event => {
       if(state.dirty) throw new Error('Recalcule o cenário ou salve um rascunho para incluir as alterações.');
       await api('save',{document:state.snapshot.document});state.unsaved=false;await refreshLibrary();render();notify('Versão salva na biblioteca local.');
     }
+    if(name==='collection'){
+      const reason=$('#collection-reason').value;
+      load(await api('collection-definition',{...payload(),collection_reason:reason}),false,true);await refreshLibrary();render();notify('Definição atualizada. Confira os campos pendentes e as regras agronômicas.');
+    }
     if(name==='roster'){
       const reason = $('#roster-reason').value;
       load(await api('participants',{...payload(),roster_reason:reason}),false,true);await refreshLibrary();render();notify('Participantes atualizados. Novos questionários estão disponíveis.');
@@ -244,6 +264,8 @@ $('#main').addEventListener('click', async event => {
 });
 $('#main').addEventListener('input', event => {
   const el=event.target;
+  if(el.dataset.sourcekey){state.edit.provenance[el.dataset.sourcekey][el.dataset.sourcefield]=el.value;dirty();}
+  if(el.dataset.reviewkey){const review=state.edit.documentary_reviews[el.dataset.reviewkey] ||= {};review[el.dataset.reviewfield]=el.value;dirty();}
   if(el.dataset.edit){state.edit[el.dataset.edit]=el.value;dirty();}
   if(el.dataset.weight!==undefined){state.edit.weights[+el.dataset.weight]=el.value===''?null:Number(el.value);dirty();}
   if(el.dataset.limit){state.edit.limits[el.dataset.limit]=el.value===''?null:Number(el.value);dirty();}
@@ -267,6 +289,7 @@ $('#main').addEventListener('input', event => {
 });
 $('#main').addEventListener('change', async event=>{
   const el=event.target;
+  if(el.id==='source-alternative'){state.sourceAlternative=Number(el.value);render();}
   if(el.id==='mode'){state.edit.mode=el.value;dirty();render();}
   if(el.id==='question-group'){state.group=el.value;render();}
   if(el.id==='criterion'){state.criterion=Number(el.value);render();}

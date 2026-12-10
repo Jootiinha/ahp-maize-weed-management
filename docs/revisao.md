@@ -31,3 +31,29 @@ Pendências: planilha primária, seu mapeamento real, justificativas individuais
 ## Política de compilação atualizada
 
 A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
+
+## Correções de alinhamento entre aplicação e manuscrito
+
+- Novas coletas pelo YAML mantêm os limites agronômicos declarados; estudos livres
+  sem filtro indicam elegibilidade não avaliada. A vinculação ao artigo original
+  permanece separada da criação de uma nova coleta.
+- A caracterização foi ampliada de três para 23 perguntas a partir dos campos
+  não fiscais do formulário. Foram acrescentados registro e validação da origem
+  por indicador/alternativa e reconciliações documentais versionadas.
+- Os bloqueios semânticos agora incluem a ordem dos critérios, indicador dominante,
+  lideranças individuais, pesos iguais, matrizes de alternativas comuns,
+  elegibilidade e as afirmações de sensibilidade de eficácia, capacidade e custo.
+  A regressão em que o operacional passa a 53,33% agora gera alerta explícito.
+- O SHA-256 da fonte do manuscrito é registrado em `paper/claims.yaml`. Outra
+  entrada não reutiliza silenciosamente a interpretação científica do texto:
+  o relatório identifica a mudança e a compilação regular exige revisão.
+  Não se trata de aprovação científica automática ou de alteração do original.
+- O artigo passa a consumir uma tabela gerada com os estados de reconciliação.
+  As cinco divergências detectadas permanecem pendentes nesta entrega. Não foram
+  criados comprovantes, datas de validação ou registros experimentais.
+
+Essas mudanças corrigem mecanismos de coleta e controle; a conciliação factual
+entre o conteúdo original do Excel e os relatos do pesquisador continua dependendo
+de documentação fornecida pelos responsáveis.
+
+A caracterização declarativa é lida por um único adaptador compartilhado pela CLI e pela interface. Campos obrigatórios ausentes impedem resultados completos; a importação pela interface permite continuar como rascunho.

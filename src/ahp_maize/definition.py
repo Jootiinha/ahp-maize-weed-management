@@ -132,6 +132,30 @@ def compile_definition(definition):
             and number(q["min"]) > number(q["max"])
         ):
             raise ValueError("Limites da pergunta invertidos")
+    limits = definition.get("eligibility", {})
+    if not isinstance(limits, dict) or set(limits) - {"min_control", "max_damage"}:
+        raise ValueError("Regras agronômicas desconhecidas")
+    if limits:
+        if set(limits) != {"min_control", "max_damage"}:
+            raise ValueError("Defina controle mínimo e dano máximo juntos")
+        indexed = {s["id"]: s for s in indicators}
+        if any(k not in indexed or indexed[k]["unit"] != "%" for k in ["S31", "S32"]):
+            raise ValueError("Elegibilidade exige S31 e S32 em porcentagem")
+        if not indexed["S31"]["benefit"] or indexed["S32"]["benefit"]:
+            raise ValueError("Elegibilidade exige maximizar controle e minimizar danos")
+        limits = {k: number(v, k) for k, v in limits.items()}
+        if any(not 0 <= v <= 100 for v in limits.values()):
+            raise ValueError("Limites agronômicos devem estar entre 0 e 100")
+    provenance = definition.get("provenance", {})
+    if not isinstance(provenance, dict) or not isinstance(provenance.get("required", False), bool):
+        raise ValueError("Configuração de fontes inválida")
+    options = provenance.get("classifications", [])
+    if (
+        not isinstance(options, list)
+        or any(not isinstance(v, str) or not v.strip() for v in options)
+        or len(set(options)) != len(options)
+    ):
+        raise ValueError("Classificações de fonte inválidas")
     specs = []
     layout = []
 
@@ -175,6 +199,8 @@ def compile_definition(definition):
         "definition": copy.deepcopy(definition),
         "definition_hash": definition_hash(definition),
         "profile": definition.get("profile", "generic"),
+        "eligibility": limits,
+        "provenance": copy.deepcopy(provenance),
         "participants": [p["label"] for p in people],
         "participant_ids": [p["id"] for p in people],
         "participant_weights": weights,

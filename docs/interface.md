@@ -86,3 +86,42 @@ não é necessário para executar a aplicação.
 Documentação do framework:
 [Flask Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) e
 [Flask Testing](https://flask.palletsprojects.com/en/stable/testing/).
+
+## Coleta completa e fontes
+
+A definição do milho contém 23 perguntas de caracterização, além dos 28 valores
+indicadores × alternativas e das 51 comparações por participante. Ela inclui
+janela de manejo, unidade funcional, condições de trabalho, descrições das
+alternativas e premissas. Não coleta o identificador fiscal da propriedade.
+Os limites iniciais de controle e dano estão em `questionario.yaml`; a importação
+continua priorizando os valores da planilha. Em estudos livres sem filtro, a
+interface informa **Elegibilidade não avaliada**.
+
+Em **Coleta de dados → Origem dos indicadores**, registre classificação, fonte,
+método/premissas, referência temporal e evidência. Na definição do milho,
+classificação, fonte e premissas são necessárias para concluir a coleta;
+rascunhos permitem pendências. Os registros importados permanecem separados das
+declarações atuais. Valores alterados em cenários são identificados nas
+exportações, com o valor original preservado.
+
+Cenários antigos continuam usando seu snapshot. Para adotar os novos campos e
+regras, use **Atualizar perguntas e regras pelo YAML**, informe o motivo e clique
+em **Aplicar definição de coleta**. Isso cria uma nova versão e recupera somente
+campos já presentes na caracterização importada. Não migra uma hierarquia diferente.
+
+Em **Reconciliação documental**, cada divergência mostra a declaração da fonte e
+o relato do pesquisador. Para marcar como documentada, informe decisão,
+responsável, data e evidência. Nenhuma pendência é resolvida automaticamente, e
+esse registro não atesta validade experimental. Os registros seguem no JSON,
+nos relatórios e nas tabelas exportadas.
+
+## Vinculação ao artigo
+
+Uma nova coleta não recebe autorização automática para reescrever o artigo de
+referência. Os bloqueios verificam ordem dos critérios, indicador de maior peso,
+lideranças individuais/coletiva, igualdade dos pesos, matrizes de alternativas
+comuns, elegibilidade, consistência e as três afirmações de sensibilidade da
+prosa. A fonte do manuscrito é identificada por SHA-256 em `paper/claims.yaml`.
+Uma entrada diferente exige revisão da prosa; a compilação regular é bloqueada,
+mas resultados e a compilação explícita `--draft` continuam disponíveis.
+Os hashes da fonte e do contexto (hierarquia, controles e premissas) não são aprovação científica e não são atualizados automaticamente.

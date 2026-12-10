@@ -6,6 +6,7 @@ from .aggregation import aggregate_hierarchy
 from .priorities import synthesize
 from .sensitivity import criteria_sensitivity, indicator_sensitivity, participant_sensitivity
 from .latex_export import semantic_checks
+from .provenance import documentary_warnings, validate_provenance, validate_reviews
 
 
 def evaluate(data, config, mode="recorded", weights=None):
@@ -13,6 +14,9 @@ def evaluate(data, config, mode="recorded", weights=None):
         raise ValueError("Modo inválido")
     data = dict(data)
     data["performance"] = validate_performance(data["performance"], config)
+    if not data.get("reconstructed"):
+        validate_provenance(data, config, complete=True)
+    validate_reviews(data)
     if len(data["judgments"]) != len(config["participants"]):
         raise ValueError("Quantidade de participantes incompatível")
     from .definition import matrix_plan
@@ -33,6 +37,7 @@ def evaluate(data, config, mode="recorded", weights=None):
                     saaty(value)
     performance = data["performance"]
     weights = weights or config["participant_weights"]
+    config = dict(config, effective_weights=weights)
     computed = [
         convert(v, s["benefit"], s["ordinal"])
         for v, s in zip(performance, config["indicators"], strict=True)
@@ -57,10 +62,14 @@ def evaluate(data, config, mode="recorded", weights=None):
         for ms in matrices
     ]
     warnings = (
-        semantic_checks(results, performance, config)
-        if config.get("profile", "maize") == "maize"
-        else []
-    ) + data.get("warnings", [])
+        (
+            semantic_checks(results, performance, config, all_matrices)
+            if config.get("profile", "maize") == "maize"
+            else []
+        )
+        + data.get("warnings", [])
+        + documentary_warnings(data)
+    )
     if data["reconstructed"]:
         warnings.append(
             "DEMONSTRAÇÃO RECONSTRUÍDA: não é planilha primária; Q10–Q51 computacionais, sem comprovação documental da validação individual"
@@ -70,6 +79,10 @@ def evaluate(data, config, mode="recorded", weights=None):
             if m["cr"] > config["consistency_limit"]:
                 warnings.append(f"RC excedida: perfil {p}, matriz {k}; revisar tríades no JSON")
     eligible = eligibility(performance, config.get("eligibility", {}), config["indicators"])
+    if not config.get("eligibility"):
+        warnings.append(
+            "Elegibilidade não avaliada: este estudo não possui filtros agronômicos configurados"
+        )
     if not all(eligible):
         warnings.append(
             "Alternativa inelegível: ranking AHP é diagnóstico; nenhuma recomendação automática"

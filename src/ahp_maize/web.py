@@ -16,6 +16,7 @@ from .definition import load_definition, parse_definition
 from .questionnaire import parse_questions, question_rows
 from . import scenarios
 from .validation import number
+from .provenance import source_entries, review_rows
 
 
 def present(document):
@@ -40,6 +41,7 @@ def present(document):
                         "consistency_limit",
                         "eligibility",
                         "matrix_layout",
+                        "provenance",
                     ]
                 },
                 "questions": [
@@ -49,6 +51,8 @@ def present(document):
                     for i in range(len(config["participants"]))
                 ],
                 "result": result,
+                "sources": source_entries(document["data"], config),
+                "documentary_reviews": review_rows(document["data"]),
             }
         )
     )
@@ -202,6 +206,8 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
             body["reason"],
             reasons,
             body["answers"],
+            body.get("provenance"),
+            body.get("documentary_reviews"),
         )
         return jsonify(present(doc))
 
@@ -227,7 +233,13 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
         weights, limits = validate_controls(body, base)
         judgments, reasons = submitted(body, base)
         doc = scenarios.draft_revision(
-            base, judgments, body["answers"], reasons, body["performance"]
+            base,
+            judgments,
+            body["answers"],
+            reasons,
+            body["performance"],
+            body.get("provenance"),
+            body.get("documentary_reviews"),
         )
         doc.update(weights=weights, mode=body["mode"], name=body["name"].strip())
         doc["data"]["study"]["eligibility"] = limits
@@ -254,6 +266,21 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
         )
         if body.get("dirty"):
             scenarios.save(base, library)
+        scenarios.save(doc, library)
+        return jsonify(present(doc))
+
+    @app.post("/api/collection-definition")
+    def collection_definition():
+        body = request.get_json()
+        base = (
+            draft(body)
+            if body.get("dirty")
+            else scenarios.decode(scenarios.encode(body["document"]))
+        )
+        doc = scenarios.update_collection_definition(
+            base, load_definition(definition_path), body["collection_reason"]
+        )
+        scenarios.save(base, library)
         scenarios.save(doc, library)
         return jsonify(present(doc))
 

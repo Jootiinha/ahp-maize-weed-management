@@ -11,6 +11,7 @@ from .config import ROOT, load_config
 from .excel_reader import read_excel
 from .analysis import evaluate
 from .validation import validate_performance, number
+from .provenance import validate_provenance, validate_reviews
 
 SCHEMA_VERSION = 1
 
@@ -43,22 +44,7 @@ def import_workbook(path):
             for i, pid in enumerate(source_ids)
         ]
     data["definition"] = imported_definition
-    from openpyxl import load_workbook
-
-    book = load_workbook(path, data_only=True, read_only=True)
-    answers = {}
-    try:
-        for question in config["definition"].get("questions", []):
-            source = question.get("excel")
-            if source:
-                value = book[source["sheet"]][source["cell"]].value
-                if value is not None and question["type"] == "text":
-                    value = str(value)
-                elif value is not None and question["type"] == "number":
-                    value = number(value, question["id"])
-                answers[question["id"]] = value
-    finally:
-        book.close()
+    answers = data.get("collection_answers", {})
     from .definition import validate_answers
 
     validate_answers(config["definition"], answers, complete=False)
@@ -84,6 +70,11 @@ def import_workbook(path):
             }
         )
     )
+
+    try:
+        validate_answers(imported_definition, answers)
+    except ValueError:
+        document["draft"] = True
 
     def roster(definition):
         return [(p["id"], p["label"], p.get("weight", 1)) for p in definition["participants"]]
@@ -123,6 +114,11 @@ def calculate(document):
     if document.get("draft", False):
         raise ValueError("Rascunho: conclua a coleta e calcule uma versão antes de usar resultados")
     config = configuration(document)
+    from .definition import validate_answers
+
+    validate_answers(config["definition"], document["data"].get("collection_answers", {}))
+    validate_provenance(document["data"], config, complete=True)
+    validate_reviews(document["data"])
     return evaluate(document["data"], config, document["mode"], document["weights"])
 
 
@@ -149,6 +145,8 @@ def decode(text):
         if not isinstance(doc["changes"], list) or not isinstance(doc.get("history", []), list):
             raise ValueError("Histórico de cenário inválido")
         config = configuration(doc)
+        validate_provenance(doc["data"], config, complete=not doc.get("draft", False))
+        validate_reviews(doc["data"])
         for field, count in [
             ("participants", len(config["definition"]["participants"])),
             ("alternatives", len(config["definition"]["alternatives"])),
@@ -214,6 +212,8 @@ def revise(
     reason,
     question_reasons=None,
     collection_answers=None,
+    provenance=None,
+    documentary_reviews=None,
 ):
     config = configuration(base)
     performance = validate_performance(performance, config).tolist()
@@ -294,6 +294,16 @@ def revise(
             )
         doc["data"]["collection_answers"] = copy.deepcopy(collection_answers)
     doc["changes"] = changes
+    for field, supplied in [
+        ("indicator_provenance", provenance),
+        ("documentary_reviews", documentary_reviews),
+    ]:
+        if supplied is not None:
+            if base["data"].get(field, {}) != supplied:
+                changes.append(
+                    {"field": field, "before": base["data"].get(field, {}), "after": supplied}
+                )
+            doc["data"][field] = copy.deepcopy(supplied)
     doc["data"]["performance"] = performance
     doc["data"]["judgments"] = judgments
     doc["data"]["study"]["eligibility"] = limits
@@ -323,7 +333,7 @@ def save(document, directory=ROOT / "data/scenarios"):
         with path.open("x", encoding="utf-8") as stream:
             stream.write(content)
     except FileExistsError:
-        if path.read_text(encoding="utf-8") != content:
+        if json.loads(path.read_text(encoding="utf-8")) != doc:
             raise ValueError(
                 "Revisão já existe com conteúdo diferente; crie outra versão"
             ) from None
@@ -340,7 +350,6 @@ def new_study(definition, source_name="questionario.yaml"):
 
     model = compile_definition(definition)
     model["profile"] = "generic"
-    model["eligibility"] = {}
     count = len(model["question_specs"])
     data = {
         "definition": copy.deepcopy(definition),
@@ -394,7 +403,9 @@ def calculation_ready(document):
         return False
 
 
-def draft_revision(base, judgments, answers, reasons, performance=None):
+def draft_revision(
+    base, judgments, answers, reasons, performance=None, provenance=None, documentary_reviews=None
+):
     """Registra coleta parcial sem apresentar resultados científicos incompletos."""
     from .definition import validate_answers
 
@@ -413,15 +424,96 @@ def draft_revision(base, judgments, answers, reasons, performance=None):
         doc["data"]["performance"] = copy.deepcopy(performance)
     doc["data"]["collection_answers"] = copy.deepcopy(answers)
     doc["question_reasons"] = copy.deepcopy(reasons)
+    for field, supplied in [
+        ("indicator_provenance", provenance),
+        ("documentary_reviews", documentary_reviews),
+    ]:
+        if supplied is not None:
+            doc["data"][field] = copy.deepcopy(supplied)
     doc["changes"] = [
         {"field": "collection_draft", "before": base["id"], "after": "coleta parcial"}
     ]
+    for field in ["indicator_provenance", "documentary_reviews"]:
+        if doc["data"].get(field, {}) != base["data"].get(field, {}):
+            doc["changes"].append(
+                {
+                    "field": field,
+                    "before": copy.deepcopy(base["data"].get(field, {})),
+                    "after": copy.deepcopy(doc["data"].get(field, {})),
+                }
+            )
     doc["history"] = copy.deepcopy(base.get("history", [])) + [
         {
             key: copy.deepcopy(base[key])
             for key in ["id", "parent_id", "name", "created_utc", "reason", "changes"]
         }
     ]
+    return decode(encode(doc))
+
+
+def update_collection_definition(base, definition, reason):
+    """Adota perguntas/fontes/regras explicitamente, sem reinterpretar comparações antigas."""
+    from .definition import compile_definition, validate_answers, definition_hash
+
+    if not reason.strip():
+        raise ValueError("Informe o motivo da atualização da coleta")
+    previous = configuration(base)
+    target = compile_definition(definition)
+    if [s["key"] for s in previous["question_specs"]] != [
+        s["key"] for s in target["question_specs"]
+    ] or previous["indicators"] != target["indicators"]:
+        # Rótulos importados podem diferir; comparar contratos quantitativos abaixo.
+        for old, new in zip(previous["indicators"], target["indicators"], strict=True):
+            if any(old[k] != new[k] for k in ["id", "unit", "benefit", "ordinal", "parent"]):
+                raise ValueError("Hierarquia diferente; inicie outro estudo")
+        if [s["key"] for s in previous["question_specs"]] != [
+            s["key"] for s in target["question_specs"]
+        ]:
+            raise ValueError("Comparações diferentes; inicie outro estudo")
+    updated = copy.deepcopy(previous["definition"])
+    for field in ["questions", "eligibility", "provenance"]:
+        if field in definition:
+            updated[field] = copy.deepcopy(definition[field])
+        else:
+            updated.pop(field, None)
+    doc = draft_revision(
+        base,
+        base["data"]["judgments"],
+        base["data"].get("collection_answers", {}),
+        base.get("question_reasons", {}),
+    )
+    doc["data"]["definition"] = updated
+    limits = previous.get("eligibility") or target["eligibility"]
+    doc["data"]["study"]["eligibility"] = copy.deepcopy(limits)
+    doc["data"]["eligibility_limits"] = copy.deepcopy(limits)
+    # Recupera campos já importados; nenhum valor ausente recebe preenchimento fictício.
+    farm = {r["cell"]: r["valor"] for r in doc["data"].get("farm", [])}
+    answers = doc["data"].setdefault("collection_answers", {})
+    for q in updated.get("questions", []):
+        origin = q.get("excel", {})
+        value = farm.get(f"{origin.get('sheet')}!{origin.get('cell')}")
+        if q["id"] not in answers and value not in (None, "None", ""):
+            if q["type"] == "number":
+                value = number(value, q["id"])
+            elif q["type"] == "boolean":
+                if str(value).casefold() not in {"sim", "não", "nao"}:
+                    continue
+                value = str(value).casefold() == "sim"
+            answers[q["id"]] = value
+    doc["reason"] = reason.strip()
+    doc["changes"] = [
+        {
+            "field": "collection_definition",
+            "before": definition_hash(previous["definition"]),
+            "after": definition_hash(updated),
+        }
+    ]
+    doc["draft"] = False
+    try:
+        validate_answers(updated, answers)
+        calculate(doc)
+    except (ValueError, TypeError):
+        doc["draft"] = True
     return decode(encode(doc))
 
 

@@ -6,6 +6,29 @@ from openpyxl import load_workbook
 from .validation import number, saaty, validate_performance
 
 
+def read_collection_answers(book, definition):
+    """Mapeamento declarativo da caracterização, compartilhado entre CLI e interface."""
+    from .definition import validate_answers
+
+    answers = {}
+    for question in definition.get("questions", []):
+        source = question.get("excel")
+        if not source:
+            continue
+        value = book[source["sheet"]][source["cell"]].value
+        if value is not None and question["type"] == "text":
+            value = str(value)
+        elif value is not None and question["type"] == "number":
+            value = number(value, question["id"])
+        elif value is not None and question["type"] == "boolean" and not isinstance(value, bool):
+            if str(value).strip().casefold() not in {"sim", "não", "nao"}:
+                raise ValueError(f"Resposta sim/não inválida: {question['id']}")
+            value = str(value).strip().casefold() == "sim"
+        answers[question["id"]] = value
+    validate_answers(definition, answers, complete=False)
+    return answers
+
+
 def read_excel(path, config, mode="recorded"):
     path = Path(path)
     if path.suffix.lower() not in {".xlsx", ".xlsm"}:

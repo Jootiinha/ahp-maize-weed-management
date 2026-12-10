@@ -165,6 +165,7 @@ def test_single_criterion_and_participant(custom):
     custom["participants"] = custom["participants"][:1]
     custom["alternatives"] = custom["alternatives"][:2]
     doc = new_study(custom)
+    doc["data"]["collection_answers"] = {"cidade": "Local sintético"}
     doc["draft"] = False
     doc["data"]["performance"] = [[10, 20]]
     doc["data"]["judgments"] = [[3.0]]

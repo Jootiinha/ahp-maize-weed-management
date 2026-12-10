@@ -147,7 +147,12 @@ def read_native(book, config, mode):
         ]
     ]
     # Não exportar B6 (identificação fiscal) nem a ficha completa de participantes.
-    if data[3, 3] == 95 and data[4, 3] == 3:
+    if any(
+        s["alternative"] == 3
+        and s["indicator"] in {"S31", "S32"}
+        and "hipótese" in str(s["classification"]).casefold()
+        for s in sources
+    ):
         warnings.append(
             "Dados!D32:D33 classificam controle/danos do robô como hipóteses; pesquisador informa observações de campo. Preservadas ambas as proveniências; requer reconciliação editorial."
         )
@@ -199,6 +204,8 @@ def read_native(book, config, mode):
         "robot": prototype,
         "robot_cost_components": components,
     }
+    from .excel_reader import read_collection_answers
+
     return {
         "performance": data,
         "study": study,
@@ -209,4 +216,5 @@ def read_native(book, config, mode):
         "warnings": warnings,
         "judgment_records": records,
         "eligibility_limits": limits,
+        "collection_answers": read_collection_answers(book, config["definition"]),
     }
