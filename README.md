@@ -1,21 +1,100 @@
-# AHP Maize Weed Management
+# AHP aplicado ao manejo de plantas daninhas no milho
 
-Código de reprodução reconstruído a partir do procedimento do artigo e das nove comparações iniciais de cada perfil da planilha original. Não é uma cópia byte a byte do script anterior. Os perfis são pseudonimizados. As comparações das alternativas são geradas por regra computacional, não por entrevistas independentes. Os indicadores incluem observações relatadas e estimativas.
+Projeto computacional do estudo de caso quantitativo exploratório em Lorena/SP, Universidade Federal Fluminense (UFF). Compara manejo manual, mecânico convencional, químico e robotizado por AHP, preservando a distinção entre observações relatadas, estimativas econômicas e julgamentos.
 
-## Execução
+Autor correspondente: João Carlos Romero Monteiro — joaocrm@id.uff.br; joaocrmonteiro@gmail.com. Orientação e coautoria proposta: Cecilia Toledo Hernandez — ctoledo@id.uff.br; participação na autoria sujeita à aprovação da docente.
+
+**Estado atual:** a planilha `Coleta AHP.xlsm` foi processada diretamente, com 153 comparações e 44 matrizes. O fluxo integral e a compilação funcionam. O PDF é uma versão para revisão: faltam fotografia, reconciliação de classificações da fonte, confirmação bibliográfica completa e aprovação científica dos autores. Veja [revisão](docs/revisao.md) e [mapeamento](docs/input-schema.md).
+
+## Instalação e execução
+
+Requer Python >=3.12,<4, Poetry 2.2 e, para o artigo, latexmk/TeX Live ou Tectonic.
 
 ```sh
-poetry install
-poetry run python analise.py
+make install
+make test
+make lint
+make demo  # cria e processa somente reconstrução explicitamente marcada
+poetry run python scripts/build_paper.py --draft
 ```
 
-Requer Python 3.12 ou superior e Poetry 2. Use `poetry env use python3.12` se o Poetry selecionar outra versão do Python. As versões das dependências ficam registradas em `poetry.lock`.
+Reprodução da planilha fornecida:
 
-## Estrutura
+```sh
+poetry run python main.py --input "Coleta AHP.xlsm" --output outputs --mode recorded --language pt-BR --latex paper/generated
+make reproduce
+```
 
-- `analise.py`: executa a análise AHP e a sensibilidade.
-- `pyproject.toml` e `poetry.lock`: configuração e versões das dependências.
-- `dados/criterios.csv`: comparações de entrada dos perfis pseudonimizados.
-- `saidas/`: matrizes e resultados CSV, gráficos de ranking, pesos e sensibilidade.
+`make reproduce` valida o lock, executa Ruff e pytest, processa dados e compila `paper/build/artigo_cientifico.pdf` e `paper/build/overleaf_artigo_cientifico.zip`. Ausência da planilha ou inconsistência crítica impede a reprodução. `make demo` e `--draft` não substituem esse aceite.
 
-O comando cria `saidas/` quando necessário e atualiza os arquivos gerados nela. A análise de sensibilidade de parâmetros é impressa no terminal. Confira os resultados com a versão do manuscrito antes de publicar. Não publique planilhas identificáveis sem autorização.
+CLI: `poetry run python main.py --help`. Pesos: `--weights 1 1 1`; idioma: `pt-BR` ou `en`; formatos: `--formats csv json xlsx`; `--config` permite outros parâmetros de sensibilidade e limite RC. `--build-paper` compila após análise com `--latex paper/generated`. `make figures` regenera a análise; `make clean` remove apenas auxiliares, preserva fontes e resultados.
+
+## Metodologia
+
+C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Nomes, indicadores, preferências, limites, confirmação de pesos iguais e composição monetária vêm da planilha. `config/study.yaml` contém somente controles de análise; `questionario.yaml` define a coleta e a hierarquia AHP; `config/excel.yaml` contém somente o mapeamento do Excel legado. Informações adicionais do pesquisador sem campos próprios na fonte estão em `data/supplementary/prototype.yaml`.
+
+Cada participante: 51 comparações, 11 matrizes (8 de ordem quatro, 3 de ordem dois). Três participantes e agregação: 44 matrizes. Prioridades pelo autovetor principal; CI=(lambda−n)/(n−1); RC=CI/RI, RI4=0,90. Ordem dois é consistente por construção. RC<=0,10 não comprova qualidade dos dados. Agregação de julgamentos por média geométrica ponderada, pesos iguais na referência. Síntese por soma ponderada das prioridades locais.
+
+`recorded` é o padrão e usa Q01–Q51 da entrada. `computed` preserva Q01–Q09 e converte os indicadores por utilidade, compressão de amplitude até 9, arredondamento inteiro (metade para cima), empate=1, mínimo 2 para diferenças. Energia e herbicidas usam níveis ordinais logarítmicos para tratar zeros. Essa conversão é específica do modelo. Matrizes inconsistentes geram alertas com tríades; nunca são ajustadas automaticamente.
+
+Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os demais e calcula cruzamentos analíticos, intervalos de liderança e variações relativas ±10/20%. Cenários de indicadores recalculam somente a matriz afetada e verificam elegibilidade novamente. Sensibilidade de participantes inclui exclusão e perturbação de pesos. Essas extensões não reescrevem conclusões científicas.
+
+## Arquitetura e artefatos
+
+- `src/ahp_maize/`: configuração, leitura Excel, validação, matemática AHP, sensibilidade, gráficos, exportação e pipeline.
+- `config/study.yaml`: limite RC e cenários de sensibilidade; `questionario.yaml`: coleta e hierarquia; `config/excel.yaml`: adaptador legado; `paper/claims.yaml`: expectativas do texto em revisão.
+- `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
+- `data/processed/`: reconstrução explícita para demonstração.
+- `outputs/` (dados reais) e `outputs/demo/` (reconstrução): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
+- `paper/original/`: original preservado; `paper/main.tex`: versão em revisão com resultados dinâmicos; `paper/generated/`: tabelas, figuras e macros; `paper/build/`: PDF e ZIP.
+- `tests/`: testes sintéticos e regressão do legado; `.github/workflows/`: checks e reprodução primária (falha se os insumos estiverem ausentes).
+- `analise.py`, `dados/`, `saidas/`, `artigo_cientifico.tex`: referência legada preservada.
+
+O manifesto registra Python, dependências, hashes SHA-256 de entrada/configuração, commit, estado Git, modo, pesos, avisos, resultados e arquivos. Timestamp, metadados PDF e ZIP podem variar; a exigência determinística é numérica. As versões estão em `poetry.lock`. `poetry export` requer plugin separado, por isso não há `requirements.txt` concorrente.
+
+## Artigo e Overleaf
+
+A fonte original não é substituída. A versão em revisão mantém a estrutura em duas colunas e o conteúdo científico, migra seis referências para BibTeX/natbib e consome tabelas, macros e PDFs. Mudanças de líder, segunda posição, consistência ou menor custo produzem alerta. As interpretações complexas exigem revisão humana antes de submissão e não são reescritas automaticamente. O ZIP contém os artefatos gerados: extrair e escolher `main.tex` no Overleaf; Python não é necessário lá. Fotografia ausente é indicada explicitamente.
+
+## Interpretação e limitações
+
+A prioridade AHP é condicional às preferências, aos indicadores e à discretização. Não é probabilidade, ganho causal ou comprovação da superioridade do robô. Energia final não inclui fabricação/metabolismo; massa de ingrediente ativo não mede toxicidade. Controle mínimo de 80% e dano máximo de 10% são limites assumidos, sem validação agronômica independente. Cenários não são recomendações fitossanitárias.
+
+95% de controle, 3% de danos e 6 h/ha do robô são observações informadas pelo pesquisador, sem registros brutos/protocolo disponíveis. Vida útil de 2.500 ha é premissa econômica. O custo detalhado não substitui o valor de entrada arredondado. Participantes autorizaram nomes segundo o pesquisador; não se afirma aprovação ética institucional nem entrevista independente documentada.
+
+## Citação e referências
+
+Use `CITATION.cff` para citar o software. Não há DOI, ORCID nem publicação em periódico confirmados. Bibliografia original em `paper/references.bib`, estado de verificação em `docs/revisao.md`. Fonte metodológica: Saaty (2008), Forman e Peniwati (1998); demais fontes científicas são preservadas no manuscrito.
+
+Repositório: https://github.com/Jootiinha/ahp-maize-weed-management . Licenciamento de código/dados/manuscrito ainda exige escolha do titular; veja `LICENSE`.
+
+## Política de compilação atualizada
+
+A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
+
+`--consistency-limit` altera o limite de RC e `--sensitivity-points` a resolução da grade; os valores efetivos são registrados no manifesto. Para texto e gráficos científicos prontos para submissão, conferir as pendências em `docs/entrega.md`.
+
+## Interface gráfica para cenários
+
+```sh
+make ui
+```
+
+Abra http://127.0.0.1:8501. O fluxo principal é **Estudo → Coleta → Resultados**, com salvamento no cabeçalho e simulação a partir dos resultados. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+
+## Definição genérica do estudo
+
+O arquivo [questionario.yaml](questionario.yaml) na raiz define participantes, alternativas, critérios/subcritérios e perguntas de coleta. As comparações AHP são geradas automaticamente. Na interface, use **Novo estudo pelo YAML** ou envie outra definição YAML. Veja [como configurar](docs/questionario-yaml.md) e [um exemplo de outro estudo](examples/questionario_equipamentos.yaml).
+
+A coleta nova começa vazia e aceita rascunhos. Cenários salvos incluem sua definição; alterações futuras no YAML não mudam respostas anteriores. O Excel permanece como importador do formulário legado, e o artigo continua vinculado ao estudo original.
+
+### Apresentação visual das figuras
+
+Os gráficos e a hierarquia AHP seguem uma apresentação científica inspirada no
+PaperBanana: fundo branco, cores consistentes, valores nas barras, grades leves
+e legendas externas. A hierarquia mostra os nomes dos indicadores por critério.
+O gráfico de consistência inclui o limite de RC configurado.
+
+`make figures` regenera PNG (300 DPI), PDF e SVG em `outputs/figures` e copia
+os PDFs para `paper/generated/figures`. O estilo usa fontes locais, sem APIs
+externas nem dependências adicionais, e não modifica cálculos ou dados.

@@ -1,0 +1,15 @@
+# Afirmações da versão atual do manuscrito, verificadas contra os resultados.
+leader: Química
+second: Robô
+all_consistent: true
+cheapest: Robô
+criteria_order: [C3, C2, C1, C4]
+leading_indicator: S31
+individual_leaders: [Robô, Química, Robô]
+common_alternative_matrices: true
+equal_participant_weights: true
+all_eligible: true
+consistency_limit: 0.10
+# Identifica a fonte da prosa revisada; não é aprovação científica.
+reference_input_sha256: 8a59bee2dbfe2c02de18ff914fb9ebf2fac42eddbc989c14b8e11730d936a761
+reference_context_sha256: 2435945badc35621c9f6918bca8cbbc9008b8d516daa8943102819f5ec1300de

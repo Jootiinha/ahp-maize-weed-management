@@ -1,0 +1,197 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,graphicx,booktabs,amsmath,array,geometry,url,tabularx,caption,microtype,xcolor}
+\usepackage[authoryear,round]{natbib}\usepackage{placeins}\usepackage[hidelinks]{hyperref}
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=2cm}
+\setlength{\columnsep}{0.65cm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\fonte}{\par\footnotesize Fonte: elaboração própria com base nos dados e premissas do estudo de caso (2026).}
+\input{generated/results.tex}
+\begin{document}\raggedbottom
+\twocolumn[\begin{@twocolumnfalse}
+\begin{center}
+{\small\textsc{DOCUMENTO PARA REVISÃO | reconciliação de fontes e fotografia pendentes}}\par\vspace{.7em}
+{\LARGE\bfseries Seleção multicritério de tecnologias para o manejo de plantas daninhas em lavouras de milho: aplicação do método AHP em uma propriedade rural de Lorena/SP\par}
+\vspace{.5em}
+{\large Multicriteria selection of weed management technologies in maize: application of AHP on a farm in Lorena, Brazil\par}
+\vspace{.8em}
+{\large João Carlos Romero Monteiro$^{1,*}$ \quad Cecilia Toledo Hernandez$^{2}$\par}
+\vspace{.4em}
+{\small $^1$ Mestrado em Modelagem Computacional, Universidade Federal Fluminense (UFF), Brasil.\\
+$^2$ Universidade Federal Fluminense (UFF), Brasil --- orientadora; coautoria proposta.\\
+$^*$ Autor correspondente: \href{mailto:joaocrm@id.uff.br}{joaocrm@id.uff.br}; \href{mailto:joaocrmonteiro@gmail.com}{joaocrmonteiro@gmail.com}.\\
+Contato institucional da orientadora: \href{mailto:ctoledo@id.uff.br}{ctoledo@id.uff.br}.\par}
+\end{center}
+\noindent\rule{\textwidth}{.5pt}
+\section*{Resumo}
+Este trabalho desenvolve e aplica um modelo de apoio multicritério à seleção de tecnologias de manejo de plantas daninhas em uma propriedade produtora de milho em Lorena/SP. São comparados os manejos manual, mecânico, químico e robotizado, considerando quatro critérios e sete indicadores. A aplicação do Analytic Hierarchy Process (AHP) combina informações locais, observações de campo, estimativas de desempenho e três perfis de preferência validados pelos participantes, conforme relato do proprietário. As comparações das alternativas foram geradas computacionalmente. A agregação por média geométrica resultou em prioridades de \ChemicalPriorityPT\% para o manejo químico, \RobotPriorityPT\% para o robotizado, \ManualPriorityPT\% para o manual e \MechanicalPriorityPT\% para o mecânico. Todas as matrizes apresentaram razão de consistência inferior a 10\%. A análise de sensibilidade indica que mudanças relativamente pequenas nos pesos podem inverter as duas primeiras posições. Os resultados demonstram a aplicação do modelo, sem constituir comprovação experimental de superioridade agronômica ou econômica do protótipo.
+
+\noindent\textbf{Palavras-chave:} AHP; robótica agrícola; milho; plantas daninhas; análise de sensibilidade.
+\section*{Abstract}
+This study develops and applies a multicriteria decision model for weed management in maize on a farm in Lorena, Brazil. Manual, mechanical, chemical and robotic management are compared using four criteria and seven indicators. The Analytic Hierarchy Process combines local information, field observations, estimates and hypothetical performance data with three preference profiles validated by the participants, as reported by the farm owner. Alternative comparisons were generated computationally. Geometric aggregation yielded priorities of \ChemicalPriorityEN\% for chemical management, \RobotPriorityEN\% for robotic management, \ManualPriorityEN\% for manual management and \MechanicalPriorityEN\% for mechanical management. All matrices had consistency ratios below 10\%. Sensitivity analysis shows that relatively small changes in weights can reverse the top two positions. Results demonstrate the decision model rather than experimental evidence of the prototype's superiority.
+
+\noindent\textbf{Keywords:} AHP; agricultural robotics; maize; weeds; sensitivity analysis.
+\end{@twocolumnfalse}]
+\section{Introdução}
+O manejo de plantas daninhas exige decisões que conciliem a proteção da cultura com a disponibilidade de recursos. Em milho, o desempenho do controle mecânico depende das condições de manejo do solo e fertilidade, o que limita a transferência direta de resultados entre sistemas produtivos \citep{leinecker2026}.
+
+O desenvolvimento de plataformas terrestres robotizadas amplia as possibilidades de intervenção localizada. Sensores de imagem, navegação e mecanismos de atuação constituem elementos relevantes desses sistemas, mas a sua adoção depende também de características operacionais e econômicas \citep{upadhyay2024,vahdanjoo2023}.
+
+A seleção de equipamentos agrícolas envolve objetivos potencialmente conflitantes. \citet{unal2024} demonstra a aplicação do AHP à seleção de máquinas de proteção do milho, considerando, entre outros fatores, eficácia, custo, tempo de aplicação e danos à cultura. A aplicação desse método permite explicitar preferências e examinar sua consistência \citep{saaty2008}.
+
+Neste trabalho, investiga-se uma aplicação específica: a comparação de quatro formas de manejo em uma propriedade de Lorena/SP, incluindo um protótipo construído pelo autor. Não se afirma a inexistência de pesquisas similares; a extensão de eventual lacuna bibliográfica dependeria de revisão sistemática.
+
+A questão de pesquisa é: como priorizar tecnologias de manejo de plantas daninhas no milho diante de critérios econômicos, operacionais, agronômicos e ambientais? O objetivo é desenvolver e aplicar um modelo AHP para essa priorização, examinando a competitividade do protótipo em diferentes condições de decisão.
+
+O artigo apresenta o referencial teórico, os procedimentos metodológicos, a caracterização do cenário, os resultados e sua sensibilidade, seguidos das conclusões.
+\section{Referencial teórico}
+\subsection{Manejo de plantas daninhas no milho}
+A avaliação de tecnologias deve considerar a eficácia do manejo e a preservação da cultura. \citet{leinecker2026} investigam controle mecânico em milho e mostram que condições de solo e fertilidade influenciam seu desempenho. Assim, resultados de outros experimentos não devem ser considerados medições da propriedade estudada. A biomassa seca constitui uma medida pertinente para avaliação agronômica, mas exige testemunha comparável e protocolo de coleta.
+\subsection{Robótica e manejo localizado}
+\citet{upadhyay2024} revisam tecnologias terrestres de manejo localizado, incluindo navegação, sensores de imagem e estratégias de controle. A integração desses componentes permite formular alternativas robotizadas, sem garantir por si só precisão ou autonomia em campo.
+
+\citet{vahdanjoo2023} analisam aspectos operacionais, econômicos e ambientais de uma plataforma agrícola em operações de semeadura e capina. O estudo fundamenta a consideração conjunta de capacidade, custos e energia, mas não fornece parâmetros diretamente transferíveis ao protótipo deste trabalho.
+\subsection{Apoio multicritério à decisão}
+O AHP estrutura o problema hierarquicamente e utiliza comparações recíprocas para obter prioridades relativas. A consistência das comparações pode ser examinada por meio do autovalor principal \citep{saaty2008}. \citet{forman1998} distinguem a agregação de julgamentos da agregação de prioridades; a primeira é adotada aqui para representar um perfil coletivo de decisão.
+
+\citet{unal2024} aplica o AHP a pulverizadores e veículo aéreo agrícola no milho. A proximidade temática justifica a escolha metodológica, embora as alternativas e condições sejam diferentes. Os critérios selecionados neste estudo constituem uma adaptação, conforme o Quadro 1.
+\begin{table*}[t]\centering\caption{Fundamentação da estrutura de avaliação}\small
+\begin{tabular}{p{3.4cm}p{5.2cm}p{5.1cm}}\toprule Fonte & Aspectos examinados & Aplicação neste trabalho\\\midrule
+\citet{unal2024}& Eficácia, custo, tempo, danos à cultura e ambiente & Critérios econômico, operacional e agronômico\\
+\citet{vahdanjoo2023}& Operação, custos e energia & Indicadores de custo, capacidade e energia\\
+\citet{upadhyay2024}& Sensores, navegação e estratégias de manejo & Caracterização da alternativa robotizada\\
+\citet{leinecker2026}& Controle mecânico e condições de cultivo & Fundamentação da avaliação agronômica\\\bottomrule\end{tabular}\fonte\end{table*}
+\section{Procedimentos metodológicos}
+\subsection{Delineamento e cenário}
+Trata-se de estudo de caso quantitativo exploratório, com observações de campo e modelagem de cenários. A planilha Coleta AHP.xlsm constitui a entrada computacional desta revisão. As cinco abas do formulário 1.1 e o registro de revisão foram inspecionados. O arquivo é preservado sem modificação, com hash registrado no manifesto. O cenário registra seis hectares de milho, plantio direto, espaçamento de 45 cm, estádio V2--V4, presença de corda-de-viola, terreno predominantemente plano e acesso rural. A janela de referência é de 30 de junho a 30 de julho de 2026, com avaliação proposta em 13 de agosto; não há comprovação de coleta agronômica nessas datas. A unidade funcional é um hectare físico durante a janela, incluindo repasses e complementos. A equivalência do número de operações ainda precisa ser validada.
+
+A disponibilidade informada é de quatro horas diárias para cada funcionário e oito horas semanais para o proprietário. A capina manual considera equipe contratada de três pessoas. O controle químico não é praticado na propriedade e é representado por cenário externo. Os perfis P1, P2 e P3 correspondem a João, Henrique e Luiz, respectivamente, com nomes autorizados pelo pesquisador. Os julgamentos inicialmente propostos com auxílio computacional foram validados pessoalmente pelos participantes, conforme confirmação do proprietário em dezembro de 2026. Não se caracteriza essa validação como entrevista independente documentada. Os registros de autorização não substituem a avaliação ética institucional; as datas individuais de validação não foram documentadas.
+\subsection{Alternativas e protótipo}
+A1 corresponde à capina com enxadas; A2 ao cultivador tratorizado com complemento manual; A3 à pulverização tratorizada; A4 ao protótipo elétrico com roçadeira rotativa e câmera para identificação e navegação, conforme descrição do autor.
+\begin{quote}Fotografia original não disponibilizada. Inserir o arquivo do acervo do autor em paper/assets antes da versão final.\end{quote}
+
+O equipamento possui dimensões aproximadas de 40 por 50 cm, massa de 10 kg, três motores DC 775 de 12--24 V e bateria de 60 V e 20 Ah. O custo de construção informado é de R\$ 5.000 e a autonomia de oito horas. A potência nominal, velocidade, largura efetiva de corte e arquitetura de conversão de tensão não foram documentadas. O autor relata testes de limpeza e movimentação na lavoura de milho, com tempo medido de seis horas por hectare, controle observado de 95\% e danos observados de 3\%. Não foram disponibilizados registros brutos, tamanho amostral, testemunha ou procedimento de quantificação dos percentuais. A planilha classifica esses percentuais como hipóteses de simulação, enquanto o pesquisador os informa como observações de campo. Essa divergência de classificação exige reconciliação documental antes da submissão; os valores não foram alterados.
+\subsection{Indicadores e elegibilidade}
+A hierarquia contém C1 econômico (S11 custo); C2 operacional (S21 capacidade e S22 trabalho humano); C3 agronômico (S31 controle e S32 danos); C4 ambiental (S41 energia e S42 herbicidas). Capacidade e controle são maximizados; os demais indicadores são minimizados. Os limites do cenário são controle mínimo de 80\% e dano máximo de 10\%, sem validação agronômica independente. Todas as alternativas passam numericamente pelo filtro, mas a elegibilidade real permanece incerta.
+
+A capacidade é $A/t$, o trabalho humano é $\sum t_i/A$, a eficácia proposta é $100(1-B_t/B_0)$, em que $B_t$ e $B_0$ são biomassas secas tratada e testemunha, e a incidência de dano é $100N_d/N$. Energia contabiliza combustível e eletricidade final, excluindo metabolismo humano e fabricação; massa de ingrediente ativo não representa toxicidade. Os custos incluem trabalho, máquina, insumos e complementos quando contabilizados. A fórmula de biomassa é uma proposta de mensuração futura; não foi demonstrado que os percentuais observados do protótipo tenham sido obtidos por esse procedimento. Os percentuais são usados como aproximações no cenário, sem equivalência experimental comprovada entre alternativas.
+\subsection{Construção e processamento das matrizes}
+As questões Q01--Q09 preservam os julgamentos registrados dos três perfis, cuja validação pessoal foi confirmada pelo proprietário. As questões Q10--Q51 foram recalculadas computacionalmente a partir dos indicadores e são iguais entre os perfis. Para cada indicador estritamente positivo, define-se utilidade $u_i=x_i$ se maior é melhor e $u_i=1/x_i$ caso contrário. A razão é comprimida pelo expoente $\alpha=\min(1,\ln 9/\ln(u_{max}/u_{min}))$, tomando $\alpha=1$ quando todos os valores são iguais. A intensidade é arredondada ao inteiro mais próximo, limitada a 2--9 para diferenças e 1 para empates. Para energia e herbicidas, os níveis distintos são ordenados e espaçados em escala logarítmica de 1 a 9, evitando divisão por zero. Esta conversão é uma regra específica da modelagem, não uma prescrição de Saaty.
+
+Para cada matriz recíproca $A$, calcula-se o autovetor principal normalizado $Aw=\lambda_{max}w$, $\sum_i w_i=1$. Para ordem quatro, $RC=(\lambda_{max}-4)/(3\times0,90)$; matrizes de ordem dois são consistentes por construção e não requerem divisão por índice aleatório nulo. Adota-se $RC\leq0,10$ \citep{saaty2008}. A agregação utiliza $a_{ij}^{G}=(a_{ij}^{P1}a_{ij}^{P2}a_{ij}^{P3})^{1/3}$, com pesos iguais \citep{forman1998}. A prioridade global é $p_i=\sum_{k=1}^7 g_k l_{ki}$, onde $g_k$ é o peso global do indicador e $l_{ki}$ a prioridade local da alternativa.
+
+São 51 comparações por perfil, 153 registros, 33 matrizes individuais e 11 agregadas. O modo recorded requer Q01--Q51 registrados na planilha. O modo computed mantém Q01--Q09 e recalcula apenas comparações das alternativas. A planilha contém os 153 registros e suas justificativas, mas identifica Q10--Q51 como simulação computacional. O pesquisador informa validação pessoal posterior; essa distinção é preservada, sem caracterizar os registros como entrevistas independentes. A sensibilidade varia um peso principal de zero a um, mantendo as proporções dos demais, e testa alterações isoladas de custo, capacidade e eficácia do robô.
+\subsection{Implementação computacional e portal web}\label{sec:portal}
+Como produto complementar, desenvolveu-se um portal web após a elaboração do material original. A planilha permanece como fonte primária dos resultados deste artigo; o portal não é apresentado como instrumento da coleta inicial.
+
+A implementação utiliza Python no processamento e Flask no servidor local. A interface foi construída com HTML, CSS e JavaScript, com separação entre apresentação, acesso aos dados e regras de cálculo.
+
+O pacote \texttt{ahp\_maize} reúne o motor científico, utilizado tanto pelo portal quanto pela interface de linha de comando. Essa organização evita manter implementações distintas das mesmas equações AHP.
+
+O NumPy realiza as operações numéricas, e o openpyxl lê os arquivos XLSX e XLSM. O Matplotlib gera as figuras da rotina de reprodução. As dependências são gerenciadas pelo Poetry e registradas no arquivo de versões \texttt{poetry.lock}.
+
+O \texttt{questionario.yaml} define perguntas, participantes, alternativas, critérios, indicadores, unidades e elegibilidade. Dessa estrutura são geradas as comparações, preservando identificadores dos participantes.
+
+O uso começa pela importação de Excel ou de um cenário JSON, ou pela abertura de nova coleta a partir do YAML. Em seguida, registram-se a caracterização, os desempenhos, as fontes dos indicadores e os julgamentos pareados.
+
+O questionário apresenta escolha entre os elementos A e B, intensidade na escala adotada e justificativa. Antes do cálculo, a aplicação verifica preenchimento, dimensões, unidades, valores admissíveis e requisitos de proveniência.
+
+No modo \texttt{recorded}, usam-se os julgamentos registrados. No modo \texttt{computed}, mantêm-se as preferências dos critérios e subcritérios, enquanto as comparações das alternativas são recalculadas pelos indicadores.
+
+O usuário pode alterar pesos, desempenhos e limites aplicáveis, informando o motivo do cenário. O portal apresenta prioridades individuais e coletivas, consistência, elegibilidade, comparação entre versões e análises de sensibilidade.
+
+Cada versão JSON preserva a definição utilizada, a origem dos dados, as justificativas e o histórico. Rascunhos podem ser salvos com campos pendentes; somente versões completas podem gerar resultados científicos.
+
+As fontes importadas são preservadas. Divergências documentais possuem registros separados de reconciliação, com decisão, responsável, data e evidência declarada. Esse registro não constitui validação experimental independente.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{@{}c@{}}
+\fbox{\parbox{.84\columnwidth}{\centering\small Definição YAML: estrutura e participantes}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Importação ou coleta: dados, julgamentos e fontes}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Validação e motor AHP compartilhado}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Resultados, sensibilidade e versões JSON}}
+\end{tabular}
+\caption{Fluxo funcional do portal de apoio ao estudo.}
+\label{fig:portal_fluxo}
+{\footnotesize Fonte: elaboração própria, com base na implementação do software.\par}
+\end{figure}
+
+O fluxo da Figura~\ref{fig:portal_fluxo} compartilha o motor da rotina de reprodução, acionada por \texttt{make reproduce}. A execução local do portal utiliza \texttt{make ui}; não se pressupõe um serviço público hospedado.
+
+Cenários salvos podem ser processados pela linha de comando para exportar tabelas, gráficos e resultados destinados ao LaTeX. Mudanças na fonte, nas premissas ou nas afirmações verificadas sinalizam a necessidade de revisão do manuscrito.
+
+A verificação do software inclui testes automatizados com pytest, análise estática e conferência da reprodução do cenário de referência. Esses procedimentos verificam o funcionamento computacional e não substituem validação agronômica.
+
+O repositório de referência do projeto é \url{https://github.com/Jootiinha/ahp-maize-weed-management}. A versão disponibilizada e os arquivos efetivamente publicados devem ser identificados antes da submissão do manuscrito.
+
+\section{Resultados e discussão}
+\subsection{Matriz de desempenho}
+\begin{table}[!htbp]\centering\caption{Indicadores por hectare no cenário de referência}
+\input{generated/tables/performance.tex}\fonte\end{table}
+
+A1 considera três diárias de R\$ 150 e oito horas de operação por hectare; se a produtividade individual de 0,3 ha/dia for exata, a equipe cobre 0,9 ha e o custo sobe a R\$ 500/ha. A2 considera três horas de trator a R\$ 100 e R\$ 150 de apoio; o tempo do complemento e a soma de horas de operador e auxiliar ainda exigem confirmação. A3 considera R\$ 236,43 de insumos históricos, R\$ 100 de máquina e R\$ 40 de trabalho; não é cotação atual nem tratamento validado. Os valores de energia de A2 e A3 correspondem a 20 e 6 litros de diesel, respectivamente, usando 36 MJ/L como premissa. A massa de herbicidas de A3 é uma hipótese de cenário, não recomendação agronômica. As fontes históricas específicas de A3 não foram integralmente revalidadas nesta versão, portanto não são usadas como prova bibliográfica dos valores.
+
+A4 considera R\$ 150 de trabalho, R\$ 2 de depreciação, R\$ 0,50 de manutenção e R\$ 1,425 de eletricidade. Uma recarga equivalente de 1,2 kWh nominais com eficiência de 80\% implica 1,5 kWh da rede, ou 5,4 MJ, à tarifa assumida de R\$ 0,95/kWh. A autonomia informada de oito horas implica potência média nominal de 150 W se toda a capacidade for utilizada. Uma recarga por hectare é hipótese conservadora em relação às seis horas de operação, não medição. Caso as duas horas adicionais de trabalho prolonguem a operação, a capacidade cai para 0,125 ha/h. A depreciação de R\$ 2/ha implica 2.500 ha de vida útil sem residual, premissa econômica confirmada pelo desenvolvedor, sem ensaio de durabilidade correspondente. Os percentuais de A1--A3 são hipóteses; os 95\% de controle e 3\% de danos de A4 são observações de campo relatadas pelo autor, sem protocolo de quantificação disponível.
+\subsection{Pesos e consistência}
+\begin{figure}[htbp]\centering\caption{Pesos agregados dos critérios}\includegraphics[width=.9\linewidth]{generated/figures/criteria_weights.pdf}\fonte\end{figure}
+\begin{table}[!htbp]\centering\caption{Pesos globais e prioridades locais (\%)}
+\input{generated/tables/subcriteria_weights.tex}\fonte\end{table}
+\begin{table}[!htbp]\centering\caption{Razões de consistência (\%)}
+\input{generated/tables/consistency.tex}\fonte\end{table}
+
+O critério agronômico concentra \CriterionCWeightPT\% do peso, seguido pelo operacional (\CriterionBWeightPT\%), econômico (\CriterionAWeightPT\%) e ambiental (\CriterionDWeightPT\%). A eficácia é o indicador de maior peso, resultado qualitativamente semelhante à relevância da eficácia no estudo de \citet{unal2024}, sem implicar equivalência entre amostras ou tecnologias. Das \TotalMatrices\ matrizes, \ConsistentMatrices\ atendem ao limite adotado (incluindo consistência por construção nas de ordem dois); RC máxima: \MaxConsistencyRatioPT\%. A baixa RC não valida as hipóteses de desempenho nem comprova concordância humana.
+\subsection{Classificação das alternativas}
+\begin{figure}[htbp]\centering\caption{Prioridades globais agregadas}\includegraphics[width=.9\linewidth]{generated/figures/final_ranking.pdf}\fonte\end{figure}
+\begin{table}[!htbp]\centering\caption{Prioridades por perfil e agregadas (\%)}
+\input{generated/tables/ranking.tex}\fonte\end{table}
+
+O manejo químico lidera o perfil agregado por \PriorityGapPT\ ponto percentual, sobretudo pelas vantagens de capacidade e trabalho humano. O robô lidera P1 e P3, enquanto o químico lidera P2. Como as matrizes de alternativas são comuns aos três perfis, as diferenças decorrem exclusivamente dos pesos dos critérios e subcritérios. O custo robotizado estimado é \RobotSavingsPT\% menor que o manual, mas depende de premissas de manutenção e vida útil adotadas pelo desenvolvedor, sem validação longitudinal. O robô não deve ser recomendado como substituto comprovado do manejo convencional com base apenas nesses resultados.
+\subsection{Análise de sensibilidade}
+\begin{figure}[!htbp]\centering\caption{Sensibilidade aos pesos dos quatro critérios}\includegraphics[width=.95\linewidth]{generated/figures/sensitivity_0.pdf}\\\includegraphics[width=.95\linewidth]{generated/figures/sensitivity_1.pdf}\\\includegraphics[width=.95\linewidth]{generated/figures/sensitivity_2.pdf}\\\includegraphics[width=.95\linewidth]{generated/figures/sensitivity_3.pdf}\fonte\end{figure}
+
+Mantidas as prioridades locais, os cruzamentos são calculados analiticamente a partir de funções afins dos pesos. Os intervalos de liderança são apresentados na Tabela a seguir. Não são probabilidades nem intervalos de confiança. Essa determinação analítica substitui os limiares aproximados em grade da versão original, sem alterar a regra de redistribuição proporcional.
+\begin{table}[!htbp]\centering\caption{Intervalos de liderança por peso de critério (escala 0--1)}
+\input{generated/tables/leadership.tex}\fonte\end{table}
+
+\begin{table}[!htbp]\centering\caption{Sensibilidade a parâmetros do robô, um por vez}
+\input{generated/tables/indicator_scenarios.tex}\fonte\end{table}
+
+A redução da eficácia de referência do robô para 90\% amplia a vantagem química. A elevação isolada da capacidade para 0,3333 ha/h inverte o ranking. O cenário de custo de R\$ 176,93 corresponde à elevação da depreciação para R\$ 25/ha; a prioridade não muda devido à discretização da escala. As variações são testes ceteris paribus, não previsões de engenharia: maior velocidade pode alterar consumo, eficácia e danos. A dependência dos resultados de parâmetros incertos é coerente com a necessidade de avaliar desempenho operacional e econômico de plataformas agrícolas discutida por \citet{vahdanjoo2023}.
+\FloatBarrier\section{Conclusões}
+O objetivo de estruturar e aplicar um modelo multicritério foi atingido no âmbito de um estudo de caso com observações de campo e modelagem de cenários. O AHP permitiu comparar quatro alternativas, explicitar pesos e identificar condições de inversão da classificação. No cenário base, o manejo químico obteve \ChemicalPriorityPT\% e o robotizado \RobotPriorityPT\%, com diferença de \PriorityGapPT\ ponto percentual. A proximidade indica que a seleção depende das premissas adotadas e que melhorias operacionais do protótipo podem modificar a decisão.
+
+O autor relata eficácia de 95\%, danos de 3\% e seis horas por hectare em campo. Esses dados não constituem comprovação experimental comparativa, pois faltam registros brutos e descrição do método de quantificação. Os custos permanecem estimativas. A validação futura requer medições de biomassa e danos com testemunha, documentação dos registros de tempo e energia, manutenção e vida útil, orçamento químico contemporâneo e documentação da validação individual das preferências. A viabilidade física, agronômica e de segurança do equipamento deve anteceder sua adoção. A pesquisa não demonstra generalização para outras propriedades.
+
+O portal constitui um produto complementar para organizar dados, inspecionar julgamentos e explorar cenários com rastreabilidade. Sua usabilidade e seu efeito sobre decisões reais de adoção não foram avaliados neste estudo.
+
+\section*{Declarações}
+As divergências de proveniência são preservadas em registros de reconciliação separados da fonte primária. Uma reconciliação registrada identifica decisão, responsável, data e evidência declarada; não constitui comprovação experimental independente. O estado documental desta execução é apresentado abaixo.\par
+\begin{table}[htbp]\centering\caption{Estado da reconciliação documental}
+\input{generated/tables/documentary_review.tex}\fonte\end{table}
+\FloatBarrier\par
+\textbf{Contribuições:} João Carlos Romero Monteiro: desenvolvimento do protótipo, fornecimento dos dados, concepção do estudo e preparação do manuscrito. Cecilia Toledo Hernandez: orientação acadêmica; demais contribuições e coautoria sujeitas à confirmação pela docente.
+
+\textbf{Conflitos de interesse:} o autor é desenvolvedor do protótipo e proprietário da área estudada. Outras declarações de interesse deverão ser confirmadas pelos autores antes da submissão.
+
+\textbf{Disponibilidade de dados e uso de IA.}
+Ferramentas de IA apoiaram redação, revisão e perfis iniciais posteriormente validados pelos participantes, conforme relato do proprietário. Também auxiliaram conversões, processamento, implementação do portal e testes.
+
+A planilha Coleta AHP.xlsm foi processada nesta revisão. A fotografia original ainda não foi disponibilizada. Os arquivos reconstruídos para testes são identificados separadamente.
+
+O repositório de referência está indicado na Seção~\ref{sec:portal}. A disponibilização da versão descrita deverá incluir código, documentação, dados autorizados e identificação da versão utilizada.
+
+A responsabilidade pela validação das informações e pela versão submetida cabe ao autor. A coautoria da orientadora está proposta e depende de sua concordância e aprovação da versão final.
+\bibliographystyle{plainnat}
+\begingroup\setlength{\bibsep}{2pt}
+\bibliography{references}
+\endgroup
+\end{document}

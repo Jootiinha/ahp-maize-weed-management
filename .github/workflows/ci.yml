@@ -1,0 +1,25 @@
+name: Scientific checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install poetry==2.2.1
+      - run: poetry install
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check web/app.js
+      - run: make validate lint test
+      - run: make demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reconstructed-demonstration-not-primary-data
+          path: outputs/demo

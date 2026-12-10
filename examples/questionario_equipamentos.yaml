@@ -1,0 +1,30 @@
+version: 1
+id: escolha-equipamentos
+title: Escolha de equipamentos
+participants:
+  - {id: gestor, label: Gestor, weight: 1}
+  - {id: operador, label: Operador, weight: 1}
+alternatives:
+  - {id: A1, label: Equipamento A}
+  - {id: A2, label: Equipamento B}
+  - {id: A3, label: Equipamento C}
+criteria:
+  - id: investimento
+    label: Investimento
+    indicators:
+      - {id: preco, label: Preço, unit: BRL, preference: min, conversion: ratio}
+  - id: operacao
+    label: Operação
+    indicators:
+      - {id: tempo, label: Tempo de operação, unit: h, preference: min, conversion: ratio}
+      - {id: consumo, label: Consumo, unit: kWh, preference: min, conversion: ratio}
+      - {id: manutencao, label: Custo de manutenção, unit: BRL, preference: min, conversion: ratio}
+questions:
+  - {id: local, label: Local de utilização, type: text, required: true}
+  - id: finalidade
+    label: Finalidade da compra
+    type: select
+    options: [Primeira aquisição, Substituição, Ampliação]
+    required: true
+  - {id: orcamento, label: Orçamento disponível, type: number, unit: BRL, min: 0}
+  - {id: treinamento, label: "A equipe precisa de treinamento?", type: boolean}

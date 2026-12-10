@@ -1,2 +1,14 @@
 .venv/
 __pycache__/
+
+.pytest_cache/
+.ruff_cache/
+paper/build/
+outputs/
+paper/generated/
+data/processed/
+*.pyc
+
+data/scenarios/
+
+.DS_Store
