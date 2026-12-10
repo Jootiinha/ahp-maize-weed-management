@@ -223,15 +223,18 @@ def test_http_provenance_reviews_and_legacy_adoption(tmp_path, original):
         == "Aguardando registro"
     )
     assert response.json["sources"][-4]["evidence"] == "Identificador para teste"
-    saved_path = tmp_path / "saved" / f"{response.json['document']['id']}.json"
-    saved_bytes = saved_path.read_bytes()
+    store = client.application.extensions["study_store"]
+    saved_id = response.json["document"]["id"]
+    saved_bytes = encode(store.version(saved_id))
     assert (
         client.post(
             "/api/save", json={"document": response.json["document"]}, headers=headers
         ).status_code
         == 200
     )
-    assert saved_path.read_bytes() == saved_bytes  # JSON key order must not rewrite a revision.
+    assert (
+        encode(store.version(saved_id)) == saved_bytes
+    )  # JSON key order must not rewrite a revision.
     body = request_body(response.json)
     body.update(collection_reason="Adotar formulário completo", dirty=False)
     adopted = client.post("/api/collection-definition", json=body, headers=headers)

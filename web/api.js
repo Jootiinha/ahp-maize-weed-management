@@ -12,7 +12,10 @@ export async function api(path, body, multipart = false) {
   }
   const response = await fetch(`/api/${path}`, options);
   const data = await response.json();
-  if (!response.ok)
-    throw new Error(data.error || `Falha HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(data.error || `Falha HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }

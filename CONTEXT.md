@@ -28,7 +28,8 @@ Versão identificada dos dados, preferências e premissas de uma definição de 
 ## Organização do código
 
 - `analysis.py`: valida entradas e calcula AHP e sensibilidades; não conhece o artigo.
-- `scenarios.py`: documentos, coleta parcial, revisões, histórico e armazenamento.
+- `scenarios.py`: documentos, coleta parcial, revisões e histórico; exportação JSON legada.
+- `storage.py`: SQLite, migração de JSON, versões imutáveis, cadastros e áreas de trabalho com revisão otimista.
 - `editorial.py`: expectativas e hashes do manuscrito de milho; não exporta LaTeX.
 - `reporting.py`: monta tabelas e grava CSV/JSON/XLSX.
 - `pipeline.py`: coordena leitura, cálculo e saídas em etapas privadas distintas.
@@ -36,8 +37,16 @@ Versão identificada dos dados, preferências e premissas de uma definição de 
 - `web.py`: transporte HTTP local, usando o mesmo motor da CLI.
 - `web/state.js`: edição e último resultado calculado; `api.js`: transporte HTTP;
   `ui.js` e `charts.js`: apresentação compartilhada; demais módulos: telas.
-- `web/app.js`: eventos e navegação; não contém os templates das telas.
+- `web/app.js`: eventos, recuperação e navegação; não contém os templates das telas.
+- `web/builder.js`: cadastro visual; `web/autosave.js`: fila serial de salvamento e recuperação local.
 
 A navegação principal é Estudo → Coleta → Resultados. Simulação, detalhes de
-análise e rastreabilidade são acessos secundários. Salvar fica no cabeçalho.
+análise e rastreabilidade são acessos secundários. A coleta é guiada e salva automaticamente no SQLite; o cabeçalho mostra a confirmação.
 A organização preserva os contratos JSON, o Excel de origem e as versões locais.
+
+
+O banco padrão é `data/studies.sqlite3`. Cada análise concluída preserva uma versão
+imutável; o autosave modifica somente a área de trabalho com verificação de revisão.
+`data/scenarios/*.json` é uma fonte de migração idempotente, nunca removida.
+Cadastros e estudos genéricos não dependem de YAML; importação e artigo de milho
+mantêm seus adaptadores e configurações existentes.

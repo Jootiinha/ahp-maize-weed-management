@@ -300,3 +300,10 @@ dialog p { color: var(--muted); font-size: 13px; }
   #work-actions button { font-size: 12px; padding: 6px 8px; }
   .section-tabs { gap: 8px 16px; font-size: 12px; }
 }
+
+.setup-item { padding: 20px; border: 1px solid var(--line); margin: 16px 0; border-radius: var(--radius); }
+.indicator-editor { margin: 16px 0; padding: 16px; background: var(--soft); }
+.check-field { display: flex; align-items: center; gap: 10px; }
+.check-field input { width: auto; }
+.section-tabs button[aria-current="step"] { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.autosave-error { color: #9b2727; }

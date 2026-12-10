@@ -2,6 +2,17 @@
 export const clone = (value) => structuredClone(value);
 export const state = {
   bootstrap: null,
+  builder: null,
+  setup: null,
+  setupRecovery: null,
+  collectionStep: "context",
+  guidedIndicator: 0,
+  questionIndex: 0,
+  contextIndex: 0,
+  allQuestions: false,
+  autoStatus: "saved",
+  autoError: "",
+  recovery: null,
   sections: {},
   snapshot: null,
   edit: null,
@@ -22,6 +33,14 @@ export function payload() {
     document: state.snapshot.document,
     ...clone(state.edit),
     dirty: state.dirty,
+    storage: clone(state.snapshot.storage),
+    collection_state: {
+      step: state.collectionStep,
+      indicator: state.guidedIndicator,
+      question: state.questionIndex,
+      participant: state.participant,
+      context: state.contextIndex,
+    },
   };
 }
 
@@ -53,13 +72,25 @@ export function initialize(snapshot, resetReference = true, saved = false) {
     ),
     documentary_reviews: clone(doc.data.documentary_reviews || {}),
   };
-  state.dirty = false;
-  state.unsaved = !saved;
+  if (snapshot.edit) {
+    const { collection_state, dirty, ...edit } = snapshot.edit;
+    Object.assign(state.edit, clone(edit));
+  }
+  state.dirty = Boolean(snapshot.edit && snapshot.edit.dirty !== false);
+  state.unsaved = snapshot.storage ? false : !saved;
+  state.autoStatus = "saved";
+  state.autoError = "";
   state.participant = 0;
   state.group = "";
   state.criterion = 0;
   state.indicator = "";
   state.sourceAlternative = 0;
+  const progress = snapshot.edit?.collection_state || {};
+  state.collectionStep = progress.step || "context";
+  state.guidedIndicator = Number(progress.indicator) || 0;
+  state.questionIndex = Number(progress.question) || 0;
+  state.contextIndex = Number(progress.context) || 0;
+  state.participant = Number(progress.participant) || 0;
   state.error = "";
   if (resetReference) {
     state.reference = snapshot;

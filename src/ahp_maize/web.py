@@ -3,6 +3,8 @@
 import json
 import tempfile
 import uuid
+import sqlite3
+import copy
 from zipfile import BadZipFile
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
@@ -12,7 +14,8 @@ from werkzeug.exceptions import HTTPException
 from openpyxl.utils.exceptions import InvalidFileException
 
 from .config import ROOT
-from .definition import load_definition, parse_definition
+from .definition import load_definition, parse_definition, starter_definition, compile_definition
+from .storage import StudyStore, ConflictError
 from .questionnaire import parse_questions, question_rows
 from . import scenarios
 from .validation import number
@@ -71,11 +74,24 @@ def submitted(body, base):
     return judgments, reasons
 
 
-def create_app(data_directory=None, definition_path=None, workbook_path=None):
+def create_app(
+    data_directory=None, definition_path=None, workbook_path=None, *, database_path=None
+):
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024
     library = Path(data_directory) if data_directory is not None else ROOT / "data/scenarios"
-    definition_path = Path(definition_path or ROOT / "questionario.yaml")
+    # A supplied path remains an optional legacy template, never a requirement.
+    definition_path = Path(definition_path) if definition_path is not None else None
+    store = StudyStore(
+        database_path
+        or (
+            library / "studies.sqlite3"
+            if data_directory is not None
+            else ROOT / "data/studies.sqlite3"
+        )
+    )
+    migration_warnings = store.migrate_legacy(library)
+    app.extensions["study_store"] = store
     workbook_path = Path(workbook_path or ROOT / "Coleta AHP.xlsm")
     assets = ROOT / "web"
 
@@ -111,6 +127,11 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
     def invalid_input(exc):
         return jsonify(error=str(exc) or "Dados inválidos"), 400
 
+    @app.errorhandler(ConflictError)
+    def conflict(exc):
+        return jsonify(error=str(exc)), 409
+
+    @app.errorhandler(sqlite3.Error)
     @app.errorhandler(OSError)
     def storage_error(exc):
         app.logger.error("Falha de leitura/gravação local: %s", exc)
@@ -128,25 +149,72 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
 
     @app.get("/api/bootstrap")
     def bootstrap():
-        saved, warnings = [], []
-        for path in scenarios.read_saved(library):
-            try:
-                doc = scenarios.decode(path.read_text(encoding="utf-8"))
-                saved.append(
-                    {key: doc.get(key) for key in ["id", "name", "created_utc", "draft", "mode"]}
-                )
-            except (ValueError, OSError) as exc:
-                warnings.append(f"Versão {path.name} não pôde ser aberta: {exc}")
+        studies, saved = store.listing()
         return jsonify(
-            definition=load_definition(definition_path),
+            definition=load_definition(definition_path)
+            if definition_path
+            else starter_definition(),
+            studies=studies,
+            setups=store.setups(),
             saved=saved,
             workbook_available=workbook_path.is_file(),
-            warnings=warnings,
+            warnings=migration_warnings,
         )
+
+    def workspace_snapshot(workspace):
+        snapshot = present(workspace["document"])
+        snapshot.update(storage=workspace["storage"], edit=workspace["edit"])
+        return snapshot
+
+    def persisted(document, body=None):
+        body = body or {}
+        if body.get("storage"):
+            workspace = store.finalize(body["storage"], body["document"]["id"], document)
+        else:
+            store.save_version(document)
+            workspace = store.register(document)
+        return workspace_snapshot(workspace)
+
+    def base_document(body):
+        if not body.get("storage"):
+            return scenarios.decode(scenarios.encode(body["document"]))
+        workspace = store.workspace(body["storage"]["workspace_id"])
+        if workspace["document"]["id"] != body["document"]["id"]:
+            raise ConflictError("A versão do estudo mudou; reabra o estudo antes de continuar")
+        return workspace["document"]
+
+    @app.get("/api/studies/<identifier>")
+    def open_study(identifier):
+        try:
+            workspace = store.workspace(str(uuid.UUID(identifier)))
+        except (ValueError, KeyError):
+            abort(404)
+        return jsonify(workspace_snapshot(workspace))
+
+    @app.post("/api/setup")
+    def save_setup():
+        body = request.get_json()
+        return jsonify(setup=store.save_setup(body["payload"], body.get("setup")))
+
+    @app.get("/api/setups/<identifier>")
+    def get_setup(identifier):
+        try:
+            return jsonify(store.setup(str(uuid.UUID(identifier))))
+        except (ValueError, KeyError):
+            abort(404)
 
     @app.post("/api/new")
     def new():
-        return jsonify(present(scenarios.new_study(load_definition(definition_path))))
+        body = request.get_json() or {}
+        definition = body.get("definition")
+        if definition is None:
+            definition = (
+                load_definition(definition_path) if definition_path else starter_definition()
+            )
+        compile_definition(definition)
+        doc = scenarios.new_study(definition, "cadastro-do-estudo.json")
+        doc["reason"] = "Estudo cadastrado no sistema"
+        return jsonify(workspace_snapshot(store.register(doc, body.get("setup"))))
 
     @app.post("/api/import")
     def import_source():
@@ -176,7 +244,7 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
                     doc["source"]["filename"] = Path(upload.filename).name
             else:
                 raise ValueError("Formato não suportado; use YAML, JSON, XLSX ou XLSM")
-        return jsonify(present(doc))
+        return jsonify(workspace_snapshot(store.register(doc)))
 
     @app.get("/api/scenarios/<identifier>")
     def open_saved(identifier):
@@ -184,15 +252,16 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
             canonical = str(uuid.UUID(identifier))
         except ValueError:
             abort(404)
-        path = library / f"{canonical}.json"
-        if not path.is_file():
+        try:
+            doc = store.version(canonical)
+        except KeyError:
             abort(404)
-        return jsonify(present(scenarios.decode(path.read_text(encoding="utf-8"))))
+        return jsonify(workspace_snapshot(store.register(doc)))
 
     @app.post("/api/calculate")
     def calculate():
         body = request.get_json()
-        base = scenarios.decode(scenarios.encode(body["document"]))
+        base = base_document(body)
         validate_controls(body, base)
         judgments, reasons = submitted(body, base)
         doc = scenarios.revise(
@@ -209,7 +278,7 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
             body.get("provenance"),
             body.get("documentary_reviews"),
         )
-        return jsonify(present(doc))
+        return jsonify(persisted(doc, body))
 
     def validate_controls(body, base):
         weights = [number(v, "Peso do participante") for v in body["weights"]]
@@ -229,7 +298,7 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
         return weights, limits
 
     def draft(body):
-        base = scenarios.decode(scenarios.encode(body["document"]))
+        base = base_document(body)
         weights, limits = validate_controls(body, base)
         judgments, reasons = submitted(body, base)
         doc = scenarios.draft_revision(
@@ -247,47 +316,77 @@ def create_app(data_directory=None, definition_path=None, workbook_path=None):
             doc["reason"] = body["reason"].strip()
         return scenarios.decode(scenarios.encode(doc))
 
+    @app.post("/api/autosave")
+    def autosave():
+        body = request.get_json()
+        if not body.get("storage"):
+            raise ValueError("Abra ou cadastre um estudo antes do salvamento automático")
+        # Validate a partial collection; an autosave never runs the numerical engine.
+        partial = dict(body, name=body.get("name", "").strip() or body["document"]["name"])
+        draft(partial)
+        fields = [
+            "questions",
+            "performance",
+            "weights",
+            "limits",
+            "mode",
+            "name",
+            "reason",
+            "answers",
+            "provenance",
+            "documentary_reviews",
+            "collection_state",
+            "dirty",
+        ]
+        edits = {key: copy.deepcopy(body[key]) for key in fields if key in body}
+        storage = store.autosave(body["storage"], body["document"]["id"], edits)
+        return jsonify(storage=storage, saved=True)
+
     @app.post("/api/draft")
     def save_draft():
-        doc = draft(request.get_json())
-        scenarios.save(doc, library)
-        return jsonify(present(doc))
+        body = request.get_json()
+        doc = draft(body)
+        return jsonify(persisted(doc, body))
 
     @app.post("/api/participants")
     def participants():
         body = request.get_json()
-        base = (
-            draft(body)
-            if body.get("dirty")
-            else scenarios.decode(scenarios.encode(body["document"]))
-        )
+        base = draft(body) if body.get("dirty") else base_document(body)
         doc = scenarios.update_participants(
-            base, load_definition(definition_path), body["roster_reason"]
+            base,
+            body.get("definition")
+            or (
+                load_definition(definition_path)
+                if definition_path
+                else scenarios.configuration(base)["definition"]
+            ),
+            body["roster_reason"],
         )
         if body.get("dirty"):
-            scenarios.save(base, library)
-        scenarios.save(doc, library)
-        return jsonify(present(doc))
+            store.save_version(base)
+        return jsonify(persisted(doc, body))
 
     @app.post("/api/collection-definition")
     def collection_definition():
         body = request.get_json()
-        base = (
-            draft(body)
-            if body.get("dirty")
-            else scenarios.decode(scenarios.encode(body["document"]))
-        )
+        base = draft(body) if body.get("dirty") else base_document(body)
         doc = scenarios.update_collection_definition(
-            base, load_definition(definition_path), body["collection_reason"]
+            base,
+            body.get("definition")
+            or (
+                load_definition(definition_path)
+                if definition_path
+                else scenarios.configuration(base)["definition"]
+            ),
+            body["collection_reason"],
         )
-        scenarios.save(base, library)
-        scenarios.save(doc, library)
-        return jsonify(present(doc))
+        store.save_version(base)
+        return jsonify(persisted(doc, body))
 
     @app.post("/api/save")
     def save():
         doc = scenarios.decode(scenarios.encode(request.get_json()["document"]))
-        scenarios.save(doc, library)
+        store.save_version(doc)
         return jsonify(id=doc["id"], saved=True)
 
     return app

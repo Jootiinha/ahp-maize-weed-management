@@ -15,7 +15,7 @@ export function versions() {
     card("Biblioteca local", library()) +
     card(
       "Origem e rastreabilidade",
-      `<p><strong>${esc(d.source.filename)}</strong></p><p class="source-hash">SHA-256: ${esc(d.source.sha256)}</p><p class="source-hash">Versão: ${esc(d.id)}<br>Versão anterior: ${esc(d.parent_id || "Nenhuma")}</p><details><summary>Definição YAML congelada nesta versão</summary><pre class="source-hash">${esc(JSON.stringify(d.data.definition, null, 2))}</pre></details>`,
+      `<p><strong>${esc(d.source.filename)}</strong></p><p class="source-hash">SHA-256: ${esc(d.source.sha256)}</p><p class="source-hash">Versão: ${esc(d.id)}<br>Versão anterior: ${esc(d.parent_id || "Nenhuma")}</p><details><summary>Definição do estudo congelada nesta versão</summary><pre class="source-hash">${esc(JSON.stringify(d.data.definition, null, 2))}</pre></details>`,
     ) +
     card(
       "Histórico de alterações",

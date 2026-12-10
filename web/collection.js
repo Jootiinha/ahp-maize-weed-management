@@ -82,47 +82,19 @@ export function eligibilityFields() {
   );
 }
 
-export function collect() {
+export function collectionDetails() {
   const { config: c, document: d } = state.snapshot;
-  const answers = state.edit.answers;
-  const fields = (c.definition.questions || [])
-    .map((q) => {
-      let input;
-      const attrs = `id="answer-${esc(q.id)}" data-answer="${esc(q.id)}" ${q.required ? 'aria-required="true"' : ""}`;
-      if (q.type === "select" || q.type === "boolean") {
-        const options =
-          q.type === "boolean"
-            ? [
-                [true, "Sim"],
-                [false, "Não"],
-              ]
-            : q.options.map((v) => [v, v]);
-        input = `<select ${attrs}><option value="">Selecione…</option>${options.map(([v, label]) => `<option value="${esc(v)}" ${answers[q.id] === v ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
-      } else if (q.type === "number")
-        input = `<input ${attrs} type="number" step="any" ${q.min != null ? `min="${q.min}"` : ""} ${q.max != null ? `max="${q.max}"` : ""} value="${esc(answers[q.id])}">`;
-      else
-        input = `<textarea ${attrs} rows="2">${esc(answers[q.id])}</textarea>`;
-      return `<div class="field"><label for="answer-${esc(q.id)}">${esc(q.label)} ${q.unit ? `<span class="optional">(${esc(q.unit)})</span>` : ""}${q.required ? " *" : ""}</label>${input}</div>`;
-    })
-    .join("");
+  const fields = contextFields();
   return (
     heading(
       "Coleta de dados",
       "Preencha os dados do estudo e confira os indicadores. As alterações são mantidas ao navegar entre as telas.",
       button("Ir para questionários", "questions", true),
     ) +
-    `<details class="secondary-section" data-section="collection-1"><summary>Configuração avançada da coleta</summary>` +
-    card(
-      "Definição da coleta",
-      '<details><summary>Atualizar perguntas e regras pelo YAML</summary><p class="hint spaced">Cria uma nova versão, mantendo as respostas existentes. Adota perguntas, exigências de fonte e limites iniciais quando ausentes. Hierarquia e participantes são preservados.</p><label for="collection-reason">Motivo</label><input id="collection-reason" placeholder="Ex.: completar a coleta do estudo original"><div class="actions spaced"></div>' +
-        button("Aplicar definição de coleta", "collection") +
-        "</details>",
-    ) +
-    "</details>" +
     card(
       "Perguntas de caracterização",
       fields ||
-        '<p class="muted">Este YAML não define perguntas de caracterização.</p>',
+        '<p class="muted">Este estudo não define perguntas adicionais.</p>',
     ) +
     card(
       "Indicadores de desempenho",
@@ -144,10 +116,7 @@ export function collect() {
           esc(c.participants[i]),
           num(state.edit.weights[i]),
         ]),
-      ) +
-        '<details class="spaced"><summary>Atualizar participantes pelo questionario.yaml</summary><p class="hint spaced">As respostas existentes são associadas pelo ID. Novos participantes começam sem respostas; remoções são preservadas no histórico.</p><label for="roster-reason">Motivo da mudança</label><input id="roster-reason" placeholder="Ex.: inclusão de uma nova participante"><div class="actions spaced"></div>' +
-        button("Aplicar participantes do YAML", "roster") +
-        "</details>",
+      ),
     ) +
     (d.data.farm?.length
       ? card(
@@ -179,9 +148,14 @@ export function questionnaires() {
   const c = state.snapshot.config;
   const rows = state.edit.questions[state.participant];
   const groups = [...new Set(rows.map((r) => r.Grupo))];
-  const visible = rows
+  const filtered = rows
     .map((r, i) => [r, i])
     .filter(([r]) => !state.group || r.Grupo === state.group);
+  if (!filtered.some(([, i]) => i === state.questionIndex))
+    state.questionIndex = filtered[0]?.[1] || 0;
+  const visible = state.allQuestions
+    ? filtered
+    : filtered.filter(([, i]) => i === state.questionIndex);
   const answered = rows.filter(
     (r) => r.Escolha != null && r.Intensidade != null,
   ).length;
@@ -191,6 +165,7 @@ export function questionnaires() {
     <div class="toolbar"><div class="participant-tabs" role="group" aria-label="Participantes">${c.participants.map((p, i) => `<button data-action="participant" data-index="${i}" ${i === state.participant ? 'class="active" aria-pressed="true"' : 'aria-pressed="false"'}>${esc(p)}</button>`).join("")}</div><select id="question-group" aria-label="Filtrar grupo de questões"><option value="">Todos os grupos</option>${groups.map((g) => `<option ${g === state.group ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></div>
     <div class="questionnaire-meta"><span><span id="answered">${answered}</span> de ${rows.length} respondidas${state.group ? ` · ${visible.length} questões neste grupo` : ""}</span><span>1 = igualdade · 2–9 = preferência crescente</span></div>
     ${state.edit.mode === "computed" ? `<p class="alert info">Recálculo por indicadores: apenas as ${c.preference_count} comparações de critérios e subcritérios são editáveis. As demais mostram o registro original.</p>` : ""}
+    <div class="actions spaced">${button(state.allQuestions ? "Uma comparação por vez" : "Mostrar todas as comparações", "toggle-questions")}${button("Anterior", "question-nav", false, 'data-direction="-1"')}${button("Próxima comparação", "question-nav", true, 'data-direction="1"')}</div>
     <div id="question-list">${visible
       .map(([r, i]) => {
         const locked =
@@ -229,4 +204,102 @@ export function questionnaires() {
       })
       .join("")}</div>
   </section>`;
+}
+
+function contextFields(only = null) {
+  const c = state.snapshot.config;
+  const prefix = only === null ? "answer" : "guided-answer";
+  const answers = state.edit.answers;
+  const fields = (c.definition.questions || [])
+    .filter((q, i) => only === null || i === only)
+    .map((q) => {
+      let input;
+      const attrs = `id="${prefix}-${esc(q.id)}" data-answer="${esc(q.id)}" ${q.required ? 'aria-required="true"' : ""}`;
+      if (q.type === "select" || q.type === "boolean") {
+        const options =
+          q.type === "boolean"
+            ? [
+                [true, "Sim"],
+                [false, "Não"],
+              ]
+            : q.options.map((v) => [v, v]);
+        input = `<select ${attrs}><option value="">Selecione…</option>${options.map(([v, label]) => `<option value="${esc(v)}" ${answers[q.id] === v ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
+      } else if (q.type === "number")
+        input = `<input ${attrs} type="number" step="any" ${q.min != null ? `min="${q.min}"` : ""} ${q.max != null ? `max="${q.max}"` : ""} value="${esc(answers[q.id])}">`;
+      else
+        input = `<textarea ${attrs} rows="2">${esc(answers[q.id])}</textarea>`;
+      return `<div class="field"><label for="${prefix}-${esc(q.id)}">${esc(q.label)} ${q.unit ? `<span class="optional">(${esc(q.unit)})</span>` : ""}${q.required ? " *" : ""}</label>${input}</div>`;
+    })
+    .join("");
+  return fields;
+}
+
+export function collect() {
+  const c = state.snapshot.config;
+  const steps = [
+    ["context", "Contexto"],
+    ["indicators", "Indicadores e fontes"],
+    ["comparisons", "Comparações"],
+    ["review", "Concluir"],
+  ];
+  const step = state.collectionStep;
+  const tabs = `<div class="section-tabs" aria-label="Etapas da coleta guiada">${steps.map(([id, label], i) => button(`${i + 1}. ${label}`, "collection-step", false, `data-step="${id}" ${step === id ? 'aria-current="step"' : ""}`)).join("")}</div>`;
+  let content = "";
+  if (step === "context") {
+    const questions = c.definition.questions || [];
+    state.contextIndex = Math.min(
+      state.contextIndex || 0,
+      Math.max(0, questions.length - 1),
+    );
+    content = card(
+      questions.length
+        ? `Pergunta ${state.contextIndex + 1} de ${questions.length}`
+        : "Contexto do estudo",
+      questions.length
+        ? contextFields(state.contextIndex)
+        : "<p>Não há perguntas adicionais neste estudo. Avance para os indicadores.</p>",
+    );
+    content += `<div class="actions">${questions.length ? button("Pergunta anterior", "context-nav", false, 'data-direction="-1"') + button("Próxima pergunta", "context-nav", false, 'data-direction="1"') : ""}${button("Ir para indicadores", "collection-step", true, 'data-step="indicators"')}</div>`;
+  } else if (step === "indicators") {
+    const k = Math.min(state.guidedIndicator, c.indicators.length - 1);
+    const spec = c.indicators[k];
+    const editable =
+      state.snapshot.document.draft || state.edit.mode === "computed";
+    content = `<label>Indicador<select id="guided-indicator">${c.indicators.map((s, i) => `<option value="${i}" ${i === k ? "selected" : ""}>${i + 1}. ${esc(s.name)}</option>`).join("")}</select></label><p>${esc(spec.unit)} · ${spec.benefit ? "Maior é melhor" : "Menor é melhor"} · ${spec.ordinal ? "Aceita zero" : "Valor estritamente positivo"}</p>`;
+    content += c.alternatives
+      .map((name, a) => {
+        const key = `${c.definition.alternatives[a].id}/${spec.id}`;
+        const source = state.edit.provenance[key] || {};
+        const attrs = (field) =>
+          `data-sourcekey="${esc(key)}" data-sourcefield="${field}"`;
+        const input = editable
+          ? `<label>Valor (${esc(spec.unit)})<input type="number" step="any" min="0" data-perf="${k},${a}" value="${esc(state.edit.performance[k][a])}" aria-label="${esc(spec.name)} — ${esc(name)}"></label>`
+          : `<p>Valor registrado: <strong>${num(state.edit.performance[k][a], 4)} ${esc(spec.unit)}</strong></p>`;
+        const classification = c.provenance?.classifications?.length
+          ? `<select ${attrs("classification")}><option value="">Selecione…</option>${c.provenance.classifications.map((v) => `<option ${source.classification === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`
+          : `<input ${attrs("classification")} value="${esc(source.classification)}">`;
+        return card(
+          esc(name),
+          input +
+            `<div class="field"><label>Classificação da origem${classification}</label></div><div class="field"><label>Fonte da informação<input ${attrs("source")} value="${esc(source.source)}"></label></div><div class="field"><label>Método, premissas ou observações<textarea ${attrs("notes")} rows="2">${esc(source.notes)}</textarea></label></div><details><summary>Data e evidência</summary><label>Data de referência<input ${attrs("reference_date")} value="${esc(source.reference_date)}"></label><label>Arquivo, documento ou referência<textarea ${attrs("evidence")}>${esc(source.evidence)}</textarea></label></details>`,
+        );
+      })
+      .join("");
+    content += `<div class="actions">${button("Indicador anterior", "indicator-nav", false, 'data-direction="-1"')}${button("Próximo indicador", "indicator-nav", false, 'data-direction="1"')}${button("Ir para comparações", "questions", true)}</div>`;
+  } else if (step === "comparisons") content = questionnaires();
+  else
+    content = card(
+      "Revisar a coleta",
+      "<p>Confira os dados e responda às comparações necessárias. Informações incompletas são preservadas, mas não produzem resultados científicos.</p>" +
+        button("Revisar e calcular", "simulate", true),
+    );
+  return (
+    heading(
+      "Coleta guiada",
+      "Preencha uma etapa por vez. O progresso é salvo automaticamente neste computador.",
+    ) +
+    tabs +
+    content +
+    `<details class="secondary-section" data-section="collection-all"><summary>Consultar dados completos, fontes originais e reconciliação</summary>${collectionDetails()}</details>`
+  );
 }

@@ -13,7 +13,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=Path("Coleta AHP.xlsm"))
     p.add_argument("--output", type=Path, default=Path("outputs"))
-    p.add_argument("--config", type=Path, default=Path("config/study.yaml"))
+    p.add_argument(
+        "--config",
+        type=Path,
+        help="Controles opcionais; estudos genéricos usam os padrões internos",
+    )
     p.add_argument(
         "--mode",
         choices=["recorded", "computed"],

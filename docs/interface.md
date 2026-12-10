@@ -13,42 +13,68 @@ manuscrito ficam em `editorial.py`, fora do motor numérico. O adaptador HTTP fi
 A aplicação é local, limitada ao endereço de loopback, sem autenticação ou
 suporte de publicação para múltiplos usuários.
 
-## Fluxo
+## Cadastro e coleta guiada
 
-1. **Estudo:** crie uma coleta pelo `questionario.yaml`, importe YAML/JSON/Excel
-   ou reabra uma versão. A seção **Versões, arquivos e histórico** reúne downloads,
-   origem, hashes, definição congelada, alterações e participantes arquivados.
-2. **Coleta:** navegue entre **Dados e fontes** e **Comparações**. Preencha a
-   caracterização, indicadores e fontes; selecione cada participante para registrar
-   preferências, intensidade de Saaty e justificativas. Todas as comparações ficam
-   disponíveis, com filtro por grupo (51 por participante no estudo original).
-   **Revisar e calcular** leva à identificação da versão e ao cálculo.
-3. **Resultados:** confira ranking coletivo e individual, comparação com outra
-   versão e elegibilidade. **Simular cenário** permite mudar premissas, pesos e
-   indicadores; a base do cálculo fica em **Configurações avançadas de cálculo**.
-   Pesos, sensibilidades e consistência ficam em uma seção expansível. As curvas
-   e os cruzamentos continuam vindo do motor Python.
+1. **Estudo → Cadastrar estudo:** informe nome, objetivo, descrição e responsável.
+   Cadastre participantes/pesos, alternativas, critérios e indicadores. Para cada
+   indicador, informe unidade, preferência (menor/maior) e escala positiva ou
+   ordenada. Perguntas adicionais aceitam texto, número, lista e sim/não.
+   As comparações AHP são geradas automaticamente, sem editar YAML.
+2. **Coleta:** preencha uma pergunta de contexto por vez; depois percorra os
+   indicadores, registrando os valores de cada alternativa e suas fontes,
+   premissas e evidências. As comparações são apresentadas uma a uma por
+   participante; **Mostrar todas as comparações** mantém o formulário completo.
+   Os dados importados, fontes originais e reconciliação ficam disponíveis em
+   **Consultar dados completos, fontes originais e reconciliação**.
+3. **Resultados:** em **Revisar e calcular**, informe nome e motivo da análise.
+   O cálculo salva automaticamente uma versão imutável. Confira ranking,
+   elegibilidade e comparação com outras versões; simulação e detalhes de
+   sensibilidade continuam acessíveis a partir dos resultados.
 
-O cabeçalho oferece **Salvar rascunho** durante a coleta/edição e **Salvar versão**
-após o cálculo. Não é necessário sair da tela para salvar. As configurações de
-atualização do YAML e a reconciliação documental continuam disponíveis em seções
-identificadas; fontes, justificativas e registros originais são preservados.
-Links antigos para questionários, simulação e versões continuam funcionando.
+O cadastro em andamento e a coleta são salvos automaticamente após uma breve
+pausa na edição. O cabeçalho distingue **Aguardando salvamento**, **Salvando**,
+**Salvo automaticamente**, falha e conflito. Informações incompletas permanecem
+como rascunho e não são tratadas como resultado científico.
 
-As versões locais ficam em `data/scenarios/`, ignoradas pelo Git. Uma gravação
-cria um novo arquivo sem sobrescrever versões; repetir uma gravação idêntica é
-idempotente. Rascunhos preservam coleta, indicadores, pesos e modo selecionado.
-O JSON exportado continua compatível com a CLI e com cenários anteriores.
+A biblioteca **Estudos neste computador** permite continuar cadastros e coletas.
+Ao recarregar, a aplicação retoma o último estudo ou cadastro deste navegador.
+**Duplicar estrutura** cria outro estudo com a mesma definição e coleta vazia;
+não reinterpreta respostas existentes em uma hierarquia diferente.
 
-## Alterações em andamento
+## SQLite, versões e recuperação
 
-O cabeçalho indica quando existem alterações ainda não calculadas. O resultado
-apresentado pertence à última versão calculada; a tela de resultados exibe aviso
-quando existem edições pendentes. Exportar o ranking ou o JSON atualizado exige
-recalcular ou salvar um rascunho. Abrir outro estudo pede confirmação se houver
-trabalho não salvo. Recarregar ou fechar a página pode perder as edições; salve
-um rascunho antes disso. O navegador apresenta aviso de saída quando aplicável.
-Não há gravação automática nem sincronização entre abas.
+O banco local é `data/studies.sqlite3`, criado automaticamente. A biblioteca de
+estudos, cadastros em andamento, respostas, fontes, justificativas e versões são
+persistidas nele. As tabelas de estudos, versões, áreas de trabalho e cadastros
+mantêm os documentos JSON completos para preservar os contratos de exportação.
+SQLite vem com Python; não há servidor de banco ou dependência adicional.
+
+Na primeira abertura, arquivos válidos de `data/scenarios/*.json` são migrados
+idempotentemente, sem remover ou alterar os originais. Arquivos inválidos são
+identificados nos avisos da biblioteca. Repetir uma gravação de versão idêntica
+é permitido; alterar uma versão existente com o mesmo ID é rejeitado.
+
+O salvamento automático atualiza a área de trabalho, sem criar uma versão a cada
+tecla e sem modificar resultados anteriores. O resultado visível é o último
+calculado, com aviso quando há edições pendentes. Para exportar a coleta atual em
+JSON, conclua o cálculo ou use **Salvar rascunho** antes do download.
+
+Cada gravação verifica a revisão da área de trabalho. Duas abas podem abrir o
+mesmo estudo, mas uma aba desatualizada recebe conflito HTTP 409 e não sobrescreve
+a outra. Nesse caso, reabra o estudo: uma recuperação local pode ser salva como
+outro rascunho, preservando ambas as coletas. Não há mesclagem automática.
+
+Falhas de rede ou SQLite mantêm as edições na tela e uma cópia de recuperação no
+armazenamento deste navegador. Há nova tentativa automática e botão para tentar
+novamente ou baixar a recuperação. Uma gravação só é anunciada como concluída
+após a confirmação do backend. Edições ainda não confirmadas acionam o aviso de
+saída. A cópia do navegador é uma proteção adicional; não substitui o banco.
+
+Para backup completo, encerre a aplicação e copie `data/studies.sqlite3`. Não
+copie somente o arquivo principal enquanto houver gravações: SQLite pode usar os
+arquivos `-wal` e `-shm`. O banco e esses auxiliares são ignorados pelo Git, e
+`make clean` os preserva. A aplicação continua local e sem sincronização entre
+computadores.
 
 ## Modos
 
@@ -66,21 +92,24 @@ validados. A interface não reescreve conclusões nem altera a planilha original
 ## Reprodução sem Excel
 
 ```sh
-poetry run python main.py --input data/scenarios/UUID.json --output outputs/cenario
+poetry run python main.py --input caminho/versao-exportada.json --output outputs/cenario
 ```
 
 O modo e os pesos salvos são usados por padrão. `--mode` e `--weights` permitem
 substituições explícitas. Rascunhos incompletos não podem ser usados para gerar
 resultados científicos. A definição é congelada em cada versão; alterações no
-YAML valem para novos estudos/importações ou atualização explícita do elenco.
-Veja [o formato e os limites do YAML](questionario-yaml.md).
+uma definição não modificam respostas anteriores. Estudos genéricos exportados
+usam os controles internos e não precisam de YAML. `--config` continua disponível
+para controles numéricos específicos. A [importação YAML](questionario-yaml.md)
+é uma opção de compatibilidade.
 
 ## Validação
 
 Os testes HTTP usam o cliente de testes Flask com armazenamento temporário.
 Cobrem importação, regressão do ranking, todas as questões, edição de Q51 e sua
 justificativa, cálculo, persistência sem sobrescrita, reabertura, coleta genérica
-sem Excel, mudança de participantes e entradas inválidas. Os testes científicos
+sem Excel/YAML, SQLite, reinício/retomada, migração de JSON, versões imutáveis,
+conflitos de revisão, falhas de gravação, mudança de participantes e entradas inválidas. Os testes científicos
 do projeto continuam validando o mesmo motor compartilhado. `node --experimental-default-type=module --check
 web/app.js` é uma verificação adicional de sintaxe para desenvolvimento; Node
 não é necessário para executar a aplicação. Quando Node está disponível,
@@ -108,10 +137,10 @@ rascunhos permitem pendências. Os registros importados permanecem separados das
 declarações atuais. Valores alterados em cenários são identificados nas
 exportações, com o valor original preservado.
 
-Cenários antigos continuam usando seu snapshot. Para adotar os novos campos e
-regras, use **Atualizar perguntas e regras pelo YAML**, informe o motivo e clique
-em **Aplicar definição de coleta**. Isso cria uma nova versão e recupera somente
-campos já presentes na caracterização importada. Não migra uma hierarquia diferente.
+Cenários antigos continuam usando seu snapshot. O cadastro visual cria estudos
+independentes da definição do milho. Os endpoints legados de atualização de
+participantes e perguntas ainda aceitam uma definição JSON explícita; não são
+necessários para criar ou preencher um novo estudo pela interface.
 
 Em **Reconciliação documental**, cada divergência mostra a declaração da fonte e
 o relato do pesquisador. Para marcar como documentada, informe decisão,

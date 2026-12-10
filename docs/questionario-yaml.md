@@ -1,8 +1,8 @@
-# Definir coleta e AHP por YAML
+# Importação opcional de definição YAML
 
 Edite `questionario.yaml` na raiz. Ele define o estudo, não contém medições nem respostas preenchidas. `config/study.yaml` continua contendo somente controles numéricos de execução. `config/excel.yaml` descreve o adaptador do formulário Excel antigo, com seus rótulos e abas específicos.
 
-Na interface, use **Novo estudo pelo YAML**. Também é possível enviar outro YAML em **Visão geral → Importar um arquivo**. A criação abre uma coleta vazia, sem converter campos ausentes em respostas de igualdade ou valores observados. O exemplo `examples/questionario_equipamentos.yaml` demonstra outra pesquisa, com dois participantes, três alternativas e 16 comparações por participante.
+O fluxo principal usa **Estudo → Cadastrar estudo**, sem precisar deste arquivo. Para reutilizar uma definição declarativa, envie o YAML em **Estudo → Importar um arquivo**. A criação abre uma coleta vazia, sem converter campos ausentes em respostas de igualdade ou valores observados. O exemplo `examples/questionario_equipamentos.yaml` demonstra outra pesquisa, com dois participantes, três alternativas e 16 comparações por participante.
 
 ## Estrutura
 

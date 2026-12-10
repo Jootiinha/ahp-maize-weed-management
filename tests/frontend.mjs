@@ -22,17 +22,18 @@ const pages = Object.fromEntries(
   ].map(([key, render]) => [key, render()]),
 );
 assert.match(pages.study, /Versões, arquivos e histórico/);
-assert.match(pages.collection, /data-answer=/);
+if (snapshot.config.definition.questions?.length)
+  assert.match(pages.collection, /data-answer=/);
 assert.match(pages.collection, /data-sourcefield=/);
 assert.match(pages.questions, /Justificativa/);
+assert.equal((pages.questions.match(/data-qfield="Escolha"/g) || []).length, 1);
+state.allQuestions = true;
+const allQuestions = questionnaires();
 assert.equal(
-  (pages.questions.match(/data-qfield="Escolha"/g) || []).length,
+  (allQuestions.match(/data-qfield="Escolha"/g) || []).length,
   snapshot.questions[0].length,
 );
-assert.match(
-  pages.questions,
-  new RegExp(snapshot.questions[0].at(-1)["Questão"]),
-);
+assert.match(allQuestions, new RegExp(snapshot.questions[0].at(-1)["Questão"]));
 assert.match(pages.simulation, /data-action="calculate"/);
 assert.match(pages.simulation, /data-edit="reason"/);
 assert.match(pages.versions, /Histórico de alterações/);

@@ -30,3 +30,15 @@ def test_frontend_views_with_real_http_snapshot(tmp_path, source):
         cwd=ROOT,
     )
     assert process.returncode == 0, process.stdout + process.stderr
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node ausente")
+def test_autosave_concurrency_recovery_and_http_failures():
+    process = subprocess.run(
+        ["node", "--experimental-default-type=module", "--test", str(ROOT / "tests/autosave.mjs")],
+        text=True,
+        capture_output=True,
+        cwd=ROOT,
+        timeout=30,
+    )
+    assert process.returncode == 0, process.stdout + process.stderr

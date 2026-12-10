@@ -226,7 +226,13 @@ def _write_manifest(
             p: importlib.metadata.version(p) for p in ["numpy", "matplotlib", "openpyxl", "pyyaml"]
         },
         "input_sha256": digest(input_path),
-        "config_sha256": digest(config_path),
+        "config_sha256": digest(config_path)
+        if config_path
+        else (
+            digest(Path(__file__).resolve().parents[2] / "config/study.yaml")
+            if config.get("profile", "maize") == "maize"
+            else None
+        ),
         "study_definition_hash": config["definition_hash"],
         "definition_hashes": {
             str(p.relative_to(Path(__file__).resolve().parents[2])): digest(p)
@@ -236,7 +242,9 @@ def _write_manifest(
                 Path(__file__).resolve().parents[2] / "paper/claims.yaml",
                 Path(__file__).resolve().parents[2] / "data/supplementary/prototype.yaml",
             ]
-        },
+        }
+        if config.get("profile", "maize") == "maize"
+        else {},
         "commit": commit.stdout.strip() or None,
         "git_dirty": bool(
             subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout

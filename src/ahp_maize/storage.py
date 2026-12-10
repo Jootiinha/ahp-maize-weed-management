@@ -1,0 +1,291 @@
+"""SQLite local: versões imutáveis e áreas de coleta com revisão otimista."""
+
+import json
+import sqlite3
+import uuid
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import scenarios
+
+
+class ConflictError(ValueError):
+    """Uma edição concorrente precisa ser recuperada antes de continuar."""
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class StudyStore:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.connection() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version > 2:
+                raise ValueError("Banco criado por uma versão mais recente do sistema")
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS studies (
+                    id TEXT PRIMARY KEY, title TEXT NOT NULL, created_utc TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS versions (
+                    id TEXT PRIMARY KEY, study_id TEXT NOT NULL REFERENCES studies(id),
+                    document TEXT NOT NULL, created_utc TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS workspaces (
+                    id TEXT PRIMARY KEY, study_id TEXT NOT NULL REFERENCES studies(id),
+                    base_id TEXT NOT NULL, document TEXT NOT NULL, edits TEXT,
+                    revision INTEGER NOT NULL DEFAULT 0, updated_utc TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS workspaces_base ON workspaces(base_id);
+                CREATE INDEX IF NOT EXISTS versions_study ON versions(study_id);
+                CREATE TABLE IF NOT EXISTS setup_drafts (
+                    id TEXT PRIMARY KEY, payload TEXT NOT NULL, revision INTEGER NOT NULL,
+                    updated_utc TEXT NOT NULL, workspace_id TEXT REFERENCES workspaces(id)
+                );
+                PRAGMA user_version=2;
+            """)
+
+    @contextmanager
+    def connection(self):
+        db = sqlite3.connect(self.path, timeout=10)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def _study(self, db, document):
+        existing = db.execute(
+            "SELECT study_id FROM versions WHERE id=?", (document["id"],)
+        ).fetchone()
+        ancestors = document.get("history", [])
+        sid = (
+            existing[0]
+            if existing
+            else (ancestors[0]["id"] if ancestors else document.get("parent_id") or document["id"])
+        )
+        title = document["data"].get("definition", {}).get("title", document["name"])
+        db.execute(
+            "INSERT OR IGNORE INTO studies VALUES (?,?,?)", (sid, title, document["created_utc"])
+        )
+        return sid
+
+    def _version(self, db, document, sid):
+        encoded = scenarios.encode(document)
+        existing = db.execute(
+            "SELECT document FROM versions WHERE id=?", (document["id"],)
+        ).fetchone()
+        if existing:
+            if json.loads(existing[0]) != document:
+                raise ValueError("Revisão já existe com conteúdo diferente; crie outra versão")
+        else:
+            db.execute(
+                "INSERT INTO versions VALUES (?,?,?,?)",
+                (document["id"], sid, encoded, document["created_utc"]),
+            )
+
+    def save_version(self, document):
+        document = scenarios.decode(scenarios.encode(document))
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            sid = self._study(db, document)
+            self._version(db, document, sid)
+        return document["id"]
+
+    def register(self, document, setup=None):
+        document = scenarios.decode(scenarios.encode(document))
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if setup:
+                row = db.execute("SELECT * FROM setup_drafts WHERE id=?", (setup["id"],)).fetchone()
+                if row is None:
+                    raise ValueError("Cadastro em andamento não encontrado")
+                if row["workspace_id"]:
+                    existing_workspace = self.workspace(row["workspace_id"])
+                    if (
+                        existing_workspace["document"]["data"]["definition"]
+                        != document["data"]["definition"]
+                    ):
+                        raise ConflictError("Este cadastro já criou um estudo com outra definição")
+                    return existing_workspace
+                if row["revision"] != setup["revision"]:
+                    raise ConflictError(
+                        "O cadastro foi alterado em outra aba; recupere o cadastro salvo"
+                    )
+            existing = db.execute(
+                "SELECT id FROM workspaces WHERE base_id=? ORDER BY updated_utc DESC LIMIT 1",
+                (document["id"],),
+            ).fetchone()
+            if existing:
+                wid = existing[0]
+            else:
+                sid = self._study(db, document)
+                wid = str(uuid.uuid4())
+                db.execute(
+                    "INSERT INTO workspaces VALUES (?,?,?,?,NULL,0,?)",
+                    (wid, sid, document["id"], scenarios.encode(document), now()),
+                )
+            if setup:
+                db.execute("UPDATE setup_drafts SET workspace_id=? WHERE id=?", (wid, setup["id"]))
+        return self.workspace(wid)
+
+    def workspace(self, identifier):
+        with self.connection() as db:
+            row = db.execute("SELECT * FROM workspaces WHERE id=?", (identifier,)).fetchone()
+        if row is None:
+            raise KeyError("Estudo não encontrado")
+        return {
+            "document": scenarios.decode(row["document"]),
+            "edit": json.loads(row["edits"]) if row["edits"] else None,
+            "storage": {
+                "workspace_id": row["id"],
+                "study_id": row["study_id"],
+                "revision": row["revision"],
+                "updated_utc": row["updated_utc"],
+            },
+        }
+
+    def version(self, identifier):
+        with self.connection() as db:
+            row = db.execute("SELECT document FROM versions WHERE id=?", (identifier,)).fetchone()
+        if row is None:
+            raise KeyError("Versão não encontrada")
+        return scenarios.decode(row[0])
+
+    def listing(self):
+        with self.connection() as db:
+            versions = db.execute(
+                "SELECT document FROM versions ORDER BY created_utc DESC"
+            ).fetchall()
+            workspaces = db.execute(
+                "SELECT w.*,s.title FROM workspaces w JOIN studies s ON s.id=w.study_id ORDER BY updated_utc DESC"
+            ).fetchall()
+        saved = [
+            {key: doc.get(key) for key in ["id", "name", "created_utc", "draft", "mode"]}
+            for doc in (json.loads(r[0]) for r in versions)
+        ]
+        studies = []
+        for row in workspaces:
+            doc = json.loads(row["document"])
+            edit = json.loads(row["edits"]) if row["edits"] else None
+            studies.append(
+                dict(
+                    id=row["id"],
+                    study_id=row["study_id"],
+                    title=row["title"],
+                    name=(edit or {}).get("name") or doc["name"],
+                    updated_utc=row["updated_utc"],
+                    draft=bool((edit and edit.get("dirty", True)) or doc.get("draft")),
+                    pending=edit is not None,
+                )
+            )
+        return studies, saved
+
+    def _check(self, db, storage, base_id):
+        if not isinstance(storage.get("revision"), int) or isinstance(storage["revision"], bool):
+            raise ValueError("Revisão de salvamento inválida")
+        row = db.execute(
+            "SELECT * FROM workspaces WHERE id=?", (storage["workspace_id"],)
+        ).fetchone()
+        if row is None:
+            raise KeyError("Estudo não encontrado")
+        if row["revision"] != storage["revision"] or row["base_id"] != base_id:
+            raise ConflictError(
+                "Este estudo foi alterado em outra aba. Suas edições locais foram preservadas; reabra o estudo para recuperar a versão do banco."
+            )
+        return row
+
+    def autosave(self, storage, base_id, edits):
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = self._check(db, storage, base_id)
+            updated = now()
+            db.execute(
+                "UPDATE workspaces SET edits=?,revision=revision+1,updated_utc=? WHERE id=?",
+                (scenarios.encode(edits), updated, row["id"]),
+            )
+        return dict(storage, revision=storage["revision"] + 1, updated_utc=updated)
+
+    def finalize(self, storage, base_id, document):
+        document = scenarios.decode(scenarios.encode(document))
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = self._check(db, storage, base_id)
+            self._version(db, document, row["study_id"])
+            db.execute(
+                "UPDATE workspaces SET base_id=?,document=?,edits=NULL,revision=revision+1,updated_utc=? WHERE id=?",
+                (document["id"], scenarios.encode(document), now(), row["id"]),
+            )
+        return self.workspace(row["id"])
+
+    def migrate_legacy(self, directory):
+        """Importação idempotente; os JSON originais nunca são alterados."""
+        warnings = []
+        latest = {}
+        for path in sorted(Path(directory).glob("*.json")):
+            try:
+                doc = scenarios.decode(path.read_text(encoding="utf-8"))
+                with self.connection() as db:
+                    db.execute("BEGIN IMMEDIATE")
+                    sid = self._study(db, doc)
+                    self._version(db, doc, sid)
+                if sid not in latest or doc["created_utc"] > latest[sid]["created_utc"]:
+                    latest[sid] = doc
+            except (ValueError, OSError, KeyError) as exc:
+                warnings.append(f"Versão {path.name} não migrada: {exc}")
+        for sid, doc in latest.items():
+            with self.connection() as db:
+                exists = db.execute("SELECT 1 FROM workspaces WHERE study_id=?", (sid,)).fetchone()
+            if not exists:
+                self.register(doc)
+        return warnings
+
+    def save_setup(self, payload, setup=None):
+        if not isinstance(payload, dict):
+            raise ValueError("Cadastro inválido")
+        setup = setup or {"id": str(uuid.uuid4()), "revision": 0}
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT * FROM setup_drafts WHERE id=?", (setup["id"],)).fetchone()
+            if row and (row["revision"] != setup["revision"] or row["workspace_id"]):
+                raise ConflictError("Este cadastro foi atualizado em outra aba")
+            if not row and setup["revision"] != 0:
+                raise ConflictError("Cadastro não encontrado; recupere suas edições locais")
+            revision = setup["revision"] + 1
+            db.execute(
+                "INSERT INTO setup_drafts VALUES (?,?,?,?,NULL) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,revision=excluded.revision,updated_utc=excluded.updated_utc",
+                (setup["id"], scenarios.encode(payload), revision, now()),
+            )
+        return {"id": setup["id"], "revision": revision}
+
+    def setup(self, identifier):
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT * FROM setup_drafts WHERE id=? AND workspace_id IS NULL", (identifier,)
+            ).fetchone()
+        if not row:
+            raise KeyError("Cadastro não encontrado")
+        return {
+            "payload": json.loads(row["payload"]),
+            "setup": {"id": row["id"], "revision": row["revision"]},
+        }
+
+    def setups(self):
+        with self.connection() as db:
+            rows = db.execute(
+                "SELECT * FROM setup_drafts WHERE workspace_id IS NULL ORDER BY updated_utc DESC"
+            ).fetchall()
+        return [
+            {
+                "id": row["id"],
+                "title": json.loads(row["payload"]).get("title") or "Cadastro sem título",
+                "updated_utc": row["updated_utc"],
+            }
+            for row in rows
+        ]

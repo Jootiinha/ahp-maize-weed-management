@@ -80,13 +80,32 @@ A compilação gera um documento explicitamente identificado para revisão, incl
 make ui
 ```
 
-Abra http://127.0.0.1:8501. O fluxo principal é **Estudo → Coleta → Resultados**, com salvamento no cabeçalho e simulação a partir dos resultados. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+Abra http://127.0.0.1:8501. O fluxo é **Estudo → Coleta → Resultados**.
+Use **Cadastrar estudo** para definir participantes, alternativas, critérios,
+indicadores e perguntas diretamente pela tela. A coleta é guiada por pergunta,
+indicador e comparação, com salvamento automático e retomada após recarga.
 
-## Definição genérica do estudo
+Os dados ficam em **`data/studies.sqlite3`**, criado automaticamente com SQLite
+nativo do Python. O banco mantém cadastros, respostas, fontes, justificativas e
+versões calculadas. JSON antigos de `data/scenarios/` são migrados sem alterar os
+originais. Uma edição concorrente em outra aba é detectada, sem sobrescrita.
+Consulte [o fluxo, recuperação e backup](docs/interface.md).
 
-O arquivo [questionario.yaml](questionario.yaml) na raiz define participantes, alternativas, critérios/subcritérios e perguntas de coleta. As comparações AHP são geradas automaticamente. Na interface, use **Novo estudo pelo YAML** ou envie outra definição YAML. Veja [como configurar](docs/questionario-yaml.md) e [um exemplo de outro estudo](examples/questionario_equipamentos.yaml).
+## Estudos genéricos sem Excel ou YAML
 
-A coleta nova começa vazia e aceita rascunhos. Cenários salvos incluem sua definição; alterações futuras no YAML não mudam respostas anteriores. O Excel permanece como importador do formulário legado, e o artigo continua vinculado ao estudo original.
+O cadastro visual gera a hierarquia e as comparações AHP. Perguntas de contexto
+aceitam texto, número, opções e sim/não; os indicadores têm unidade, preferência
+e escala. A coleta começa vazia, aceita pendências e só produz resultados após
+validação. **Duplicar estrutura** permite iniciar outro estudo com coleta vazia.
+
+Excel, JSON e [YAML](docs/questionario-yaml.md) continuam como importadores opcionais.
+O fluxo genérico não consulta arquivos YAML; o estudo original do milho e seu
+artigo mantêm as regras específicas. Versões podem ser baixadas em JSON e
+processadas pela CLI sem a planilha nem uma configuração YAML:
+
+```sh
+poetry run python main.py --input versao-exportada.json --output outputs/cenario
+```
 
 ### Apresentação visual das figuras
 
