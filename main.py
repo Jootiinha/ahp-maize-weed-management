@@ -14,7 +14,12 @@ def main():
     p.add_argument("--input", type=Path, default=Path("Coleta AHP.xlsm"))
     p.add_argument("--output", type=Path, default=Path("outputs"))
     p.add_argument("--config", type=Path, default=Path("config/study.yaml"))
-    p.add_argument("--mode", choices=["recorded", "computed"], default="recorded")
+    p.add_argument(
+        "--mode",
+        choices=["recorded", "computed"],
+        default=None,
+        help="Padrão: recorded no Excel; modo salvo no cenário JSON",
+    )
     p.add_argument("--language", choices=["pt-BR", "en"], default="pt-BR")
     p.add_argument("--weights", type=float, nargs=3)
     p.add_argument(
@@ -28,7 +33,7 @@ def main():
     args = p.parse_args()
     if not args.input.exists():
         p.error(
-            f"Planilha original ausente: {args.input}. Consulte docs/input-schema.md; não substituir por reconstrução."
+            f"Arquivo de entrada ausente: {args.input}. Consulte docs/input-schema.md; não substituir por reconstrução."
         )
     try:
         result = run(

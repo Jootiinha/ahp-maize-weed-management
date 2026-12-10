@@ -9,15 +9,8 @@ from pathlib import Path
 import numpy as np
 from .config import load_config
 from .excel_reader import read_excel
-from .pairwise import matrix, convert
-from .aggregation import aggregate_hierarchy
-from .priorities import synthesize
 from .ranking import rank
-from .validation import eligibility
 from .sensitivity import (
-    criteria_sensitivity,
-    indicator_sensitivity,
-    participant_sensitivity,
     robot_cost,
 )
 from .reporting import export_tables
@@ -33,7 +26,7 @@ def run(
     input_path,
     output,
     config_path,
-    mode="recorded",
+    mode=None,
     language="pt-BR",
     weights=None,
     formats=("csv", "json", "xlsx"),
@@ -52,52 +45,36 @@ def run(
             raise ValueError("Grade deve conter ao menos dois pontos")
         config["sensitivity"]["points"] = sensitivity_points
     output = Path(output)
-    data = read_excel(input_path, config, mode)
+    scenario = None
+    if Path(input_path).suffix.lower() == ".json":
+        from .scenarios import decode
+
+        scenario = decode(Path(input_path).read_text(encoding="utf-8"))
+        data = scenario["data"]
+        mode = mode or scenario["mode"]
+        weights = weights if weights is not None else scenario["weights"]
+    else:
+        mode = mode or "recorded"
+        data = read_excel(input_path, config, mode)
     if data["reconstructed"] and not allow_reconstructed:
         raise ValueError("Entrada reconstruída; use --allow-reconstructed apenas para demonstração")
     config.update(data["study"])
     if "eligibility_limits" in data:
         config["eligibility"] = data["eligibility_limits"]
+    from .validation import validate_performance
+
+    data["performance"] = validate_performance(data["performance"], config)
+    from .analysis import evaluate
+
+    calculation = evaluate(data, config, mode, weights)
     performance = data["performance"]
     weights = weights or config["participant_weights"]
-    computed = [
-        convert(v, s["benefit"], s["ordinal"])
-        for v, s in zip(performance, config["indicators"], strict=True)
-    ]
-    matrices = []
-    for q in data["judgments"]:
-        ms = [matrix(4, q[:6]), *[matrix(2, [v]) for v in q[6:9]]]
-        ms += (
-            computed
-            if mode == "computed"
-            else [matrix(4, q[9 + 6 * k : 15 + 6 * k]) for k in range(7)]
-        )
-        matrices.append(ms)
-    collective = aggregate_hierarchy(matrices, weights)
-    all_matrices = matrices + [collective]
-    results = [synthesize(ms, config["indicators"]) for ms in all_matrices]
-    comparison = [
-        synthesize([*ms[:4], *computed], config["indicators"])["priorities"] for ms in matrices
-    ]
-    warnings = semantic_checks(results, performance, config) + data.get("warnings", [])
-    if data["reconstructed"]:
-        warnings.append(
-            "DEMONSTRAÇÃO RECONSTRUÍDA: não é planilha primária; Q10–Q51 computacionais, sem comprovação documental da validação individual"
-        )
-    for p, ms in enumerate(results):
-        for k, m in enumerate(ms["matrices"]):
-            if m["cr"] > config["consistency_limit"]:
-                warnings.append(f"RC excedida: perfil {p}, matriz {k}; revisar tríades no JSON")
-    eligible = eligibility(performance, config["eligibility"])
-    if not all(eligible):
-        warnings.append(
-            "Alternativa inelegível: ranking AHP é diagnóstico; nenhuma recomendação automática"
-        )
-    sensitivities = {
-        "criteria": criteria_sensitivity(results[-1], config),
-        "indicators": indicator_sensitivity(results[-1], performance, config),
-        "participants": participant_sensitivity(matrices, config, weights),
-    }
+    results = calculation["results"]
+    all_matrices = calculation["matrices"]
+    comparison = calculation["comparison"]
+    warnings = calculation["warnings"]
+    eligible = calculation["eligible"]
+    sensitivities = calculation["sensitivity"]
     people = config["participants"] + ["Grupo"]
     tables = {
         "performance": [
@@ -261,6 +238,14 @@ def run(
             subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
         ),
         "mode": mode,
+        "scenario": {
+            "id": scenario["id"],
+            "parent_id": scenario["parent_id"],
+            "source": scenario["source"],
+            "changes": scenario["changes"],
+        }
+        if scenario
+        else None,
         "language": language,
         "weights": weights,
         "algorithm_version": config["algorithm_version"],

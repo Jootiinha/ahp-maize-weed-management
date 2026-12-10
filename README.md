@@ -73,3 +73,11 @@ Repositório: https://github.com/Jootiinha/ahp-maize-weed-management . Licenciam
 A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
 
 `--consistency-limit` altera o limite de RC e `--sensitivity-points` a resolução da grade; os valores efetivos são registrados no manifesto. Para texto e gráficos científicos prontos para submissão, conferir as pendências em `docs/entrega.md`.
+
+## Interface gráfica para cenários
+
+```sh
+make ui
+```
+
+Abra http://127.0.0.1:8501. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).

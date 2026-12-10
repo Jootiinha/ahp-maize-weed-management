@@ -8,6 +8,7 @@ dependencies = [
     "matplotlib>=3.11.2,<4.0.0",
     "openpyxl (>=3.1.5,<4.0.0)",
     "pyyaml (>=6.0.4,<7.0.0)",
+    "streamlit (>=1.68.0,<2.0.0)",
 ]
 
 [tool.poetry]
@@ -25,6 +26,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100

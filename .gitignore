@@ -8,3 +8,5 @@ outputs/
 paper/generated/
 data/processed/
 *.pyc
+
+data/scenarios/

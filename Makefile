@@ -1,8 +1,8 @@
-.PHONY: install test lint validate analysis figures paper reproduce demo clean
+.PHONY: install test lint validate analysis figures paper reproduce demo clean ui
 install:
 	poetry install
 lint:
-	poetry run ruff check src tests scripts main.py
+	poetry run ruff check src tests scripts main.py app.py
 test:
 	poetry run pytest -q
 validate:
@@ -18,3 +18,6 @@ demo:
 	poetry run python main.py --input data/processed/demo_reconstructed.xlsx --output outputs/demo --allow-reconstructed --latex paper/generated
 clean:
 	poetry run python scripts/clean.py
+
+ui:
+	poetry run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
