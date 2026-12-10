@@ -7,6 +7,14 @@ from .validation import number, saaty, validate_performance
 
 
 def read_native(book, config, mode):
+    if (
+        len(config["alternatives"]) != 4
+        or len(config["indicators"]) != 7
+        or len(config["question_specs"]) != 51
+    ):
+        raise ValueError(
+            "A estrutura YAML é diferente do formulário Excel legado; crie um novo estudo pelo YAML"
+        )
     ws = book["Dados"]
     data = np.full((7, 4), np.nan)
     sources = []

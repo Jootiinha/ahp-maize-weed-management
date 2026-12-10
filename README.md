@@ -31,7 +31,7 @@ CLI: `poetry run python main.py --help`. Pesos: `--weights 1 1 1`; idioma: `pt-B
 
 ## Metodologia
 
-C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Nomes, indicadores, preferências, limites, confirmação de pesos iguais e composição monetária vêm da planilha. `config/study.yaml` contém somente controles de análise; `config/model.yaml` define a hierarquia, traduções e o contrato de validação. Informações adicionais do pesquisador sem campos próprios na fonte estão em `data/supplementary/prototype.yaml`.
+C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Nomes, indicadores, preferências, limites, confirmação de pesos iguais e composição monetária vêm da planilha. `config/study.yaml` contém somente controles de análise; `questionario.yaml` define a coleta e a hierarquia AHP; `config/excel.yaml` contém somente o mapeamento do Excel legado. Informações adicionais do pesquisador sem campos próprios na fonte estão em `data/supplementary/prototype.yaml`.
 
 Cada participante: 51 comparações, 11 matrizes (8 de ordem quatro, 3 de ordem dois). Três participantes e agregação: 44 matrizes. Prioridades pelo autovetor principal; CI=(lambda−n)/(n−1); RC=CI/RI, RI4=0,90. Ordem dois é consistente por construção. RC<=0,10 não comprova qualidade dos dados. Agregação de julgamentos por média geométrica ponderada, pesos iguais na referência. Síntese por soma ponderada das prioridades locais.
 
@@ -42,7 +42,7 @@ Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os
 ## Arquitetura e artefatos
 
 - `src/ahp_maize/`: configuração, leitura Excel, validação, matemática AHP, sensibilidade, gráficos, exportação e pipeline.
-- `config/study.yaml`: limite RC e cenários de sensibilidade; `config/model.yaml`: definição do método e contrato; `paper/claims.yaml`: expectativas do texto em revisão.
+- `config/study.yaml`: limite RC e cenários de sensibilidade; `questionario.yaml`: coleta e hierarquia; `config/excel.yaml`: adaptador legado; `paper/claims.yaml`: expectativas do texto em revisão.
 - `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
 - `data/processed/`: reconstrução explícita para demonstração.
 - `outputs/` (dados reais) e `outputs/demo/` (reconstrução): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
@@ -80,4 +80,10 @@ A compilação gera um documento explicitamente identificado para revisão, incl
 make ui
 ```
 
-Abra http://127.0.0.1:8501. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+Abra http://127.0.0.1:8501. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+
+## Definição genérica do estudo
+
+O arquivo [questionario.yaml](questionario.yaml) na raiz define participantes, alternativas, critérios/subcritérios e perguntas de coleta. As comparações AHP são geradas automaticamente. Na interface, use **Novo estudo pelo YAML** ou envie outra definição YAML. Veja [como configurar](docs/questionario-yaml.md) e [um exemplo de outro estudo](examples/questionario_equipamentos.yaml).
+
+A coleta nova começa vazia e aceita rascunhos. Cenários salvos incluem sua definição; alterações futuras no YAML não mudam respostas anteriores. O Excel permanece como importador do formulário legado, e o artigo continua vinculado ao estudo original.

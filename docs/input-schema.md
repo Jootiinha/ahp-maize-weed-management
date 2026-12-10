@@ -3,7 +3,7 @@
 **Atualização após recebimento da fonte:** `Coleta AHP.xlsm` foi disponibilizada durante a implementação. O adaptador `native_excel.py` lê o formulário real sem alterá-lo: 28 indicadores, 153 comparações com escolha/intensidade/justificativa, limites em Fazenda!B34:B35. Há divergências de proveniência: abas de participantes B3 e Dados!D32:D33. A fotografia permanece ausente. Os trechos abaixo sobre ausência inicial descrevem a primeira inspeção, não o estado final. O comando de análise padrão agora lê esse arquivo da raiz.
 O leitor usa o formulário real fornecido em `Coleta AHP.xlsm`. O mapeamento efetivo está ao fim deste documento. O contrato tabular abaixo é uma interface adicional usada por fixtures e reconstruções, não uma exigência de modificar a planilha original. A entrada é sempre aberta somente para leitura.
 
-Abas requeridas (contrato definido em `config/model.yaml`):
+Abas requeridas (contrato definido em `config/excel.yaml`):
 
 - `Fazenda`: cabeçalhos `campo`, `valor`. Somente informações da propriedade necessárias ao estudo; evitar endereços, documentos e contatos pessoais.
 - `Dados`: `indicador`, `unidade`, `A1`, `A2`, `A3`, `A4`, `fonte`, `observacao`. Uma linha por S11, S21, S22, S31, S32, S41, S42. Unidades exatas do YAML; conversões não são presumidas.

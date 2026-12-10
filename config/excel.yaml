@@ -1,0 +1,17 @@
+# Adaptador do Excel legado. Estrutura AHP: questionario.yaml.
+schema:
+  sheets:
+    farm: Fazenda
+    performance: Dados
+    participants:
+    - Joao
+    - Henrique
+    - Luiz
+  native_indicator_labels:
+  - S11 Custo total (R$/ha)
+  - S21 Capacidade (ha/h)
+  - S22 Trabalho humano (horas-pessoa/ha)
+  - S31 Eficácia de controle (%)
+  - S32 Milho danificado (% de plantas)
+  - S41 Energia final (MJ/ha)
+  - S42 Herbicidas (kg de ingrediente ativo/ha)

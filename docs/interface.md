@@ -1,41 +1,88 @@
-# Interface de cenários
+# Interface web de estudos e cenários
 
-Execute `make ui` e abra http://127.0.0.1:8501. A aplicação usa Streamlit, com a mesma implementação AHP da CLI (`analysis.evaluate`); não há outra fórmula de ranking na interface. Uso local, limitado ao endereço de loopback. Não há autenticação nem suporte de publicação para múltiplos usuários nesta entrega.
+Execute `make install` e `make ui`, depois abra http://127.0.0.1:8501.
+A aplicação usa Flask no backend e HTML, CSS e JavaScript próprios, sem Streamlit,
+sem Node e sem etapa de build do frontend. A interface é responsiva, com navegação
+lateral no desktop e navegação horizontal em telas pequenas.
+
+O motor AHP é o mesmo da CLI (`analysis.evaluate`). O adaptador HTTP fica em
+`src/ahp_maize/web.py`, os arquivos visuais em `web/` e o servidor em `app.py`.
+A aplicação é local, limitada ao endereço de loopback, sem autenticação ou
+suporte de publicação para múltiplos usuários.
 
 ## Fluxo
 
-1. Importe a planilha do projeto ou envie XLSX/XLSM. Ela é aberta apenas para leitura. Indicadores, fontes, justificativas, nomes, limites e julgamentos são normalizados para um documento de estudo.
-2. Em **Simular cenário**, dê um nome, edite os indicadores, pesos dos participantes, limites agronômicos ou julgamentos e registre o motivo. Clique em **Calcular cenário**.
-3. Veja ranking, variação em pontos percentuais em relação ao cenário aberto, elegibilidade e RC. Inconsistências ficam visíveis; não há ajuste automático de julgamentos nem exclusão silenciosa de alternativas inelegíveis.
-4. Salve uma versão local ou baixe JSON/CSV. Cada versão tem UUID, versão anterior, origem com SHA-256, motivo, data e diferenças. Alterações são hipóteses do cenário, não novas medições nem validações atribuídas a participantes.
-5. Reabra um cenário JSON ou escolha uma versão local. A planilha não é consultada para recalcular esses documentos. Use **Usar este cenário como nova referência** para encadear revisões.
-6. Em **Comparar e explorar**, compare referência/cenário e outras versões salvas. Examine curvas e intervalos de liderança por critério.
+1. **Visão geral:** comece pelo `questionario.yaml`, importe a planilha do projeto,
+   envie um arquivo YAML/JSON/XLSX/XLSM ou reabra uma versão da biblioteca local.
+2. **Coleta de dados:** preencha as perguntas tipadas do YAML, os indicadores de
+   um estudo novo e confira as fontes e a caracterização importadas. Aplique os
+   participantes do YAML ao estudo aberto informando o motivo. IDs estáveis
+   preservam as respostas existentes; novos participantes começam sem respostas.
+3. **Questionários:** selecione o participante. Todas as questões são exibidas por
+   padrão, com opção A/B, escolha, intensidade de Saaty e justificativa. No estudo
+   original são 51 questões por participante. O filtro por grupo informa quantas
+   estão visíveis. As edições são mantidas na memória do navegador ao navegar;
+   não existe um botão intermediário de “aplicar respostas”.
+4. **Simulação:** escolha julgamentos registrados ou recálculo por indicadores,
+   ajuste indicadores, pesos e limites aplicáveis; informe nome e motivo e clique
+   em **Calcular cenário**. Dados incompletos ou inválidos geram erro explícito.
+5. **Resultados:** veja ranking coletivo e individual, comparação com a referência
+   ou outra versão salva, elegibilidade, pesos, consistência e sensibilidades aos
+   critérios, indicadores e participantes. As curvas e os pontos de cruzamento
+   vêm do motor Python. Os cenários complementares são identificados como tais.
+6. **Versões e arquivos:** salve rascunho/versão, baixe JSON e ranking CSV, consulte
+   origem, hash, definição congelada, alterações e participantes arquivados.
 
-Os arquivos locais ficam em `data/scenarios/`, ignorados pelo Git. A gravação cria novos arquivos sem sobrescrever versões. Enquanto não salvar ou baixar, as alterações existem apenas na sessão do navegador; fechar a sessão pode perdê-las. O serviço local precisa continuar em execução.
+As versões locais ficam em `data/scenarios/`, ignoradas pelo Git. Uma gravação
+cria um novo arquivo sem sobrescrever versões; repetir uma gravação idêntica é
+idempotente. Rascunhos preservam coleta, indicadores, pesos e modo selecionado.
+O JSON exportado continua compatível com a CLI e com cenários anteriores.
+
+## Alterações em andamento
+
+O cabeçalho indica quando existem alterações ainda não calculadas. O resultado
+apresentado pertence à última versão calculada; a tela de resultados exibe aviso
+quando existem edições pendentes. Exportar o ranking ou o JSON atualizado exige
+recalcular ou salvar um rascunho. Abrir outro estudo pede confirmação se houver
+trabalho não salvo. Recarregar ou fechar a página pode perder as edições; salve
+um rascunho antes disso. O navegador apresenta aviso de saída quando aplicável.
+Não há gravação automática nem sincronização entre abas.
 
 ## Modos
 
-- **Manter julgamentos registrados** (`recorded`): usa as 51 razões de cada participante. Alterar indicadores nesse modo seria enganoso, pois não mudaria as matrizes de alternativas; por isso essa combinação é rejeitada.
-- **Recalcular pelos indicadores** (`computed`): preserva Q01–Q09 e recalcula Q10–Q51 a partir dos indicadores. A edição de julgamentos mostra somente as questões utilizadas por esse modo. Os julgamentos da referência são preservados.
+- **Manter julgamentos registrados** (`recorded`, padrão): usa as comparações
+  coletadas. Indicadores de versões completas são somente para consulta.
+- **Recalcular pelos indicadores** (`computed`): preserva as preferências de
+  critérios/subcritérios e recalcula as alternativas pela regra específica do
+  estudo. No milho, usa Q01–Q09 e recalcula Q10–Q51. Todos os registros continuam
+  visíveis; as comparações recalculadas ficam bloqueadas para edição manual.
+  Para editar esses julgamentos, volte ao modo registrado.
 
-As comparações são exibidas com seus elementos A/B. A intensidade digitada como razão deve respeitar a escala de Saaty (1–9 e recíprocos). Alterações de preferências em cenários não são apresentadas como novos julgamentos validados pelos participantes.
+As intervenções são cenários, não novas medições nem julgamentos pessoalmente
+validados. A interface não reescreve conclusões nem altera a planilha original.
 
 ## Reprodução sem Excel
-
-Um cenário salvo também é uma entrada da CLI:
 
 ```sh
 poetry run python main.py --input data/scenarios/UUID.json --output outputs/cenario
 ```
 
-O modo e os pesos salvos são usados por padrão; `--mode` e `--weights` permitem substituições explícitas. O manifesto registra o hash do JSON, identificação da versão, origem e intervenções. Use outro diretório de saída para manter a análise de referência separada.
-
-## Alcance da substituição
-
-Para simular e reproduzir cenários deste estudo, o Excel passa a ser apenas uma fonte de importação inicial. O JSON é o formato nativo de trabalho e pode ser reaberto sem o arquivo original. A interface mantém a hierarquia científica existente (quatro alternativas, três participantes, sete indicadores). Ainda não é um construtor genérico de novas pesquisas AHP nem um formulário completo para cadastrar outra propriedade ou novos participantes. A fotografia, revisão científica, consentimentos e aprovação editorial continuam seus fluxos próprios. A interface não modifica o artigo ao salvar um cenário.
+O modo e os pesos salvos são usados por padrão. `--mode` e `--weights` permitem
+substituições explícitas. Rascunhos incompletos não podem ser usados para gerar
+resultados científicos. A definição é congelada em cada versão; alterações no
+YAML valem para novos estudos/importações ou atualização explícita do elenco.
+Veja [o formato e os limites do YAML](questionario-yaml.md).
 
 ## Validação
 
-Testes de domínio verificam independência do Excel, regressão, inversão de ranking, preservação da origem, histórico sem sobrescrita, modos, entradas inválidas e inelegibilidade. O AppTest do Streamlit cobre importação, edição de peso, cálculo, gravação e uso como nova referência. A ferramenta de navegador desta sessão estava indisponível; a inspeção visual manual em navegador permanece pendente. A saúde HTTP do servidor local foi verificada.
+Os testes HTTP usam o cliente de testes Flask com armazenamento temporário.
+Cobrem importação, regressão do ranking, todas as questões, edição de Q51 e sua
+justificativa, cálculo, persistência sem sobrescrita, reabertura, coleta genérica
+sem Excel, mudança de participantes e entradas inválidas. Os testes científicos
+do projeto continuam validando o mesmo motor compartilhado. `node --check
+web/app.js` é uma verificação adicional de sintaxe para desenvolvimento; Node
+não é necessário para executar a aplicação.
 
-Documentação das APIs utilizadas: https://docs.streamlit.io/develop/api-reference/data/st.data_editor e https://docs.streamlit.io/develop/api-reference/widgets/st.download_button .
+Documentação do framework:
+[Flask Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) e
+[Flask Testing](https://flask.palletsprojects.com/en/stable/testing/).

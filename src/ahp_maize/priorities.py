@@ -18,14 +18,22 @@ def synthesize(matrices, indicators):
 
     entries = [consistency(a) for a in matrices]
     c = np.array(entries[0]["weights"])
-    branches = [np.ones(1)] + [np.array(x["weights"]) for x in entries[1:4]]
-    counters = [0] * 4
+    branches = []
+    offset = 1
+    for parent in range(len(c)):
+        count = sum(item["parent"] == parent for item in indicators)
+        if count == 1:
+            branches.append(np.ones(1))
+        else:
+            branches.append(np.array(entries[offset]["weights"]))
+            offset += 1
+    counters = [0] * len(c)
     g = []
     for item in indicators:
         p = item["parent"]
         g.append(c[p] * branches[p][counters[p]])
         counters[p] += 1
-    local = np.array([x["weights"] for x in entries[4:]])
+    local = np.array([x["weights"] for x in entries[offset:]])
     return {
         "criteria": c.tolist(),
         "global": g,

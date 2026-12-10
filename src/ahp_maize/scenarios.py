@@ -30,7 +30,40 @@ def encode(document):
 def import_workbook(path):
     config = load_config()
     data = read_excel(path, config, "recorded")
-    return json.loads(
+    requested_definition = copy.deepcopy(config["definition"])
+    imported_definition = copy.deepcopy(requested_definition)
+    source_ids = list(dict.fromkeys(r["participant"] for r in data.get("judgment_records", [])))
+    if len(source_ids) == len(data["judgments"]):
+        imported_definition["participants"] = [
+            {
+                "id": pid,
+                "label": data["study"]["participants"][i],
+                "weight": data["study"]["participant_weights"][i],
+            }
+            for i, pid in enumerate(source_ids)
+        ]
+    data["definition"] = imported_definition
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, data_only=True, read_only=True)
+    answers = {}
+    try:
+        for question in config["definition"].get("questions", []):
+            source = question.get("excel")
+            if source:
+                value = book[source["sheet"]][source["cell"]].value
+                if value is not None and question["type"] == "text":
+                    value = str(value)
+                elif value is not None and question["type"] == "number":
+                    value = number(value, question["id"])
+                answers[question["id"]] = value
+    finally:
+        book.close()
+    from .definition import validate_answers
+
+    validate_answers(config["definition"], answers, complete=False)
+    data["collection_answers"] = answers
+    document = json.loads(
         encode(
             {
                 "schema_version": SCHEMA_VERSION,
@@ -52,15 +85,43 @@ def import_workbook(path):
         )
     )
 
+    def roster(definition):
+        return [(p["id"], p["label"], p.get("weight", 1)) for p in definition["participants"]]
+
+    if roster(requested_definition) != roster(imported_definition):
+        return update_participants(
+            document,
+            requested_definition,
+            "Aplicação dos participantes definidos no YAML durante a importação",
+        )
+    return document
+
 
 def configuration(document):
-    config = load_config()
+    from .definition import legacy_definition
+
     study = document["data"]["study"]
-    config.update(study)
+    definition = document["data"].get("definition") or legacy_definition(study)
+    config = load_config(definition=definition)
+    for field in [
+        "participants",
+        "participant_weights",
+        "criteria",
+        "alternatives",
+        "indicators",
+        "profile",
+        "eligibility",
+        "robot",
+        "robot_cost_components",
+    ]:
+        if field in study:
+            config[field] = copy.deepcopy(study[field])
     return config
 
 
 def calculate(document):
+    if document.get("draft", False):
+        raise ValueError("Rascunho: conclua a coleta e calcule uma versão antes de usar resultados")
     config = configuration(document)
     return evaluate(document["data"], config, document["mode"], document["weights"])
 
@@ -88,7 +149,10 @@ def decode(text):
         if not isinstance(doc["changes"], list) or not isinstance(doc.get("history", []), list):
             raise ValueError("Histórico de cenário inválido")
         config = configuration(doc)
-        for field, count in [("participants", 3), ("alternatives", 4)]:
+        for field, count in [
+            ("participants", len(config["definition"]["participants"])),
+            ("alternatives", len(config["definition"]["alternatives"])),
+        ]:
             labels = config[field]
             if (
                 not isinstance(labels, list)
@@ -97,7 +161,7 @@ def decode(text):
                 or len(set(labels)) != count
             ):
                 raise ValueError("Nomes ou dimensão do estudo incompatíveis")
-        model = load_config()
+        model = load_config(definition=config["definition"])
         for spec, expected in zip(config["indicators"], model["indicators"], strict=True):
             for key in ["id", "unit", "parent", "ordinal"]:
                 if spec[key] != expected[key]:
@@ -105,13 +169,52 @@ def decode(text):
         limits = config["eligibility"]
         if not all(0 <= number(v) <= 100 for v in limits.values()):
             raise ValueError("Limites agronômicos devem estar entre 0 e 100")
-        calculate(doc)
+        from .definition import validate_answers
+
+        validate_answers(
+            config["definition"],
+            doc["data"].get("collection_answers", {}),
+            complete=not doc.get("draft", False),
+        )
+        if doc.get("draft", False):
+            from .validation import saaty
+
+            if len(doc["data"]["judgments"]) != len(config["participants"]):
+                raise ValueError("Participantes incompatíveis")
+            for values in doc["data"]["judgments"]:
+                if len(values) != len(config["question_specs"]):
+                    raise ValueError("Comparações ausentes")
+                for v in values:
+                    if v is not None:
+                        saaty(v)
+            shape = doc["data"]["performance"]
+            if len(shape) != len(config["indicators"]) or any(
+                len(row) != len(config["alternatives"]) for row in shape
+            ):
+                raise ValueError("Dimensões de desempenho incompatíveis")
+            for row in shape:
+                for v in row:
+                    if v is not None:
+                        number(v)
+        else:
+            calculate(doc)
         return doc
     except (KeyError, TypeError, json.JSONDecodeError, AttributeError) as exc:
         raise ValueError("Arquivo de cenário incompleto ou inválido") from exc
 
 
-def revise(base, performance, judgments, weights, limits, mode, name, reason):
+def revise(
+    base,
+    performance,
+    judgments,
+    weights,
+    limits,
+    mode,
+    name,
+    reason,
+    question_reasons=None,
+    collection_answers=None,
+):
     config = configuration(base)
     performance = validate_performance(performance, config).tolist()
     if not name.strip() or not reason.strip():
@@ -141,16 +244,19 @@ def revise(base, performance, judgments, weights, limits, mode, name, reason):
             new = performance[i][j]
             if old != new:
                 changes.append({"field": f"{spec['id']}/{label}", "before": old, "after": new})
-    if mode == "recorded" and changes:
+    if mode == "recorded" and changes and not base.get("draft", False):
         raise ValueError(
             "Indicadores alterados requerem modo computed; recorded preserva julgamentos das alternativas"
         )
+    from .definition import matrix_plan
+
+    boundary = next(m["start"] for m in matrix_plan(config) if m["kind"] == "alternatives")
     if mode == "computed" and any(
-        q[9:] != original[9:]
+        q[boundary:] != original[boundary:]
         for q, original in zip(judgments, base["data"]["judgments"], strict=True)
     ):
         raise ValueError(
-            "No modo computed, Q10–Q51 são recalculadas; edite Q01–Q09 ou use recorded"
+            "Comparações das alternativas são recalculadas; para usar suas respostas, escolha julgamentos registrados"
         )
     for field, old, new in [
         ("mode", base["mode"], mode),
@@ -160,6 +266,33 @@ def revise(base, performance, judgments, weights, limits, mode, name, reason):
     ]:
         if old != new:
             changes.append({"field": field, "before": old, "after": new})
+    if question_reasons is not None:
+        from .questionnaire import question_rows
+
+        old_reasons = {}
+        for index, submitted_reasons in question_reasons.items():
+            previous = {
+                r["Questão"]: r["Justificativa"]
+                for r in question_rows(
+                    base, int(index), reasons=base.get("question_reasons", {}).get(index, {})
+                )
+            }
+            old_reasons[index] = {q: previous[q] for q in submitted_reasons}
+        if old_reasons != question_reasons:
+            changes.append(
+                {"field": "question_reasons", "before": old_reasons, "after": question_reasons}
+            )
+        doc["question_reasons"] = copy.deepcopy(question_reasons)
+    if collection_answers is not None:
+        from .definition import validate_answers
+
+        validate_answers(config["definition"], collection_answers)
+        old_answers = base["data"].get("collection_answers", {})
+        if old_answers != collection_answers:
+            changes.append(
+                {"field": "collection_answers", "before": old_answers, "after": collection_answers}
+            )
+        doc["data"]["collection_answers"] = copy.deepcopy(collection_answers)
     doc["changes"] = changes
     doc["data"]["performance"] = performance
     doc["data"]["judgments"] = judgments
@@ -175,6 +308,7 @@ def revise(base, performance, judgments, weights, limits, mode, name, reason):
                 ]
             )
         )
+    doc["draft"] = False
     calculate(doc)
     return doc
 
@@ -198,3 +332,189 @@ def save(document, directory=ROOT / "data/scenarios"):
 
 def read_saved(directory=ROOT / "data/scenarios"):
     return sorted(Path(directory).glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def new_study(definition, source_name="questionario.yaml"):
+    """Cria coleta vazia: nenhuma resposta ou medição é inventada."""
+    from .definition import compile_definition
+
+    model = compile_definition(definition)
+    model["profile"] = "generic"
+    model["eligibility"] = {}
+    count = len(model["question_specs"])
+    data = {
+        "definition": copy.deepcopy(definition),
+        "study": {
+            k: copy.deepcopy(model[k])
+            for k in [
+                "participants",
+                "participant_weights",
+                "criteria",
+                "alternatives",
+                "indicators",
+                "profile",
+                "eligibility",
+            ]
+        },
+        "performance": [[None] * len(model["alternatives"]) for _ in model["indicators"]],
+        "judgments": [[None] * count for _ in model["participants"]],
+        "farm": [],
+        "sources": [],
+        "reconstructed": False,
+        "warnings": [],
+        "judgment_records": [],
+        "collection_answers": {},
+    }
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "id": str(uuid.uuid4()),
+        "parent_id": None,
+        "name": definition["title"],
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "reason": "Novo estudo a partir de definição declarativa",
+        "mode": "recorded",
+        "source": {
+            "filename": Path(source_name).name,
+            "kind": "definition",
+            "sha256": model["definition_hash"],
+        },
+        "data": data,
+        "weights": model["participant_weights"],
+        "changes": [],
+        "history": [],
+        "draft": True,
+    }
+
+
+def calculation_ready(document):
+    try:
+        calculate(document)
+        return True
+    except (ValueError, TypeError):
+        return False
+
+
+def draft_revision(base, judgments, answers, reasons, performance=None):
+    """Registra coleta parcial sem apresentar resultados científicos incompletos."""
+    from .definition import validate_answers
+
+    config = configuration(base)
+    validate_answers(config["definition"], answers, complete=False)
+    doc = copy.deepcopy(base)
+    doc.update(
+        id=str(uuid.uuid4()),
+        parent_id=base["id"],
+        created_utc=datetime.now(timezone.utc).isoformat(),
+        reason="Coleta parcial salva",
+        draft=True,
+    )
+    doc["data"]["judgments"] = copy.deepcopy(judgments)
+    if performance is not None:
+        doc["data"]["performance"] = copy.deepcopy(performance)
+    doc["data"]["collection_answers"] = copy.deepcopy(answers)
+    doc["question_reasons"] = copy.deepcopy(reasons)
+    doc["changes"] = [
+        {"field": "collection_draft", "before": base["id"], "after": "coleta parcial"}
+    ]
+    doc["history"] = copy.deepcopy(base.get("history", [])) + [
+        {
+            key: copy.deepcopy(base[key])
+            for key in ["id", "parent_id", "name", "created_utc", "reason", "changes"]
+        }
+    ]
+    return decode(encode(doc))
+
+
+def update_participants(base, definition, reason):
+    """Aplica somente a lista de participantes, associando respostas por ID estável."""
+    from .definition import compile_definition, validate_answers
+
+    if not reason.strip():
+        raise ValueError("Informe o motivo da atualização dos participantes")
+    compile_definition(definition)
+    previous = configuration(base)
+    old_ids = previous["participant_ids"]
+    original_records = base["data"].get("judgment_records", [])
+    recorded_ids = list(dict.fromkeys(r["participant"] for r in original_records))
+    if "definition" not in base["data"] and len(recorded_ids) == len(old_ids):
+        old_ids = recorded_ids
+    old_index = {pid: i for i, pid in enumerate(old_ids)}
+    updated_definition = copy.deepcopy(previous["definition"])
+    people = copy.deepcopy(definition["participants"])
+    for person in people:
+        if "weight" not in person:
+            person["weight"] = (
+                base["weights"][old_index[person["id"]]] if person["id"] in old_index else 1.0
+            )
+    updated_definition["participants"] = people
+    compiled = compile_definition(updated_definition)
+    doc = copy.deepcopy(base)
+    now = datetime.now(timezone.utc).isoformat()
+    doc.update(id=str(uuid.uuid4()), parent_id=base["id"], created_utc=now, reason=reason.strip())
+    doc["data"]["definition"] = updated_definition
+    study = doc["data"]["study"]
+    study["participants"] = compiled["participants"]
+    study["participant_weights"] = compiled["participant_weights"]
+    study["profile"] = "generic"  # O artigo original não é reescrito para uma nova composição.
+    count = len(compiled["question_specs"])
+    doc["data"]["judgments"] = [
+        copy.deepcopy(base["data"]["judgments"][old_index[pid]])
+        if pid in old_index
+        else [None] * count
+        for pid in compiled["participant_ids"]
+    ]
+    doc["weights"] = compiled["participant_weights"]
+    doc["question_reasons"] = {
+        str(i): copy.deepcopy(base.get("question_reasons", {}).get(str(old_index[pid]), {}))
+        for i, pid in enumerate(compiled["participant_ids"])
+        if pid in old_index
+    }
+    records = base["data"].get("judgment_records", [])
+    source_ids = list(dict.fromkeys(r["participant"] for r in records))
+    aliases = copy.deepcopy(base["data"].get("participant_record_ids", {}))
+    for i, pid in enumerate(old_ids):
+        if pid in source_ids:
+            aliases[pid] = pid
+        elif "definition" not in base["data"] and i < len(source_ids):
+            aliases[pid] = source_ids[i]
+    doc["data"]["participant_record_ids"] = aliases
+    retired = copy.deepcopy(base.get("retired_participants", []))
+    for pid, i in old_index.items():
+        if pid not in compiled["participant_ids"]:
+            retired.append(
+                {
+                    "id": pid,
+                    "label": previous["participants"][i],
+                    "judgments": copy.deepcopy(base["data"]["judgments"][i]),
+                    "question_reasons": copy.deepcopy(
+                        base.get("question_reasons", {}).get(str(i), {})
+                    ),
+                    "retired_utc": now,
+                    "from_version": base["id"],
+                }
+            )
+    doc["retired_participants"] = retired
+    doc["changes"] = [
+        {"field": "participants", "before": previous["definition"]["participants"], "after": people}
+    ]
+    doc["history"] = copy.deepcopy(base.get("history", [])) + [
+        {
+            key: copy.deepcopy(base[key])
+            for key in ["id", "parent_id", "name", "created_utc", "reason", "changes"]
+        }
+    ]
+    doc["data"]["warnings"] = list(
+        dict.fromkeys(
+            base["data"].get("warnings", [])
+            + [
+                "Composição dos participantes alterada por definição YAML; novas respostas precisam ser coletadas. A fonte original e versões anteriores foram preservadas."
+            ]
+        )
+    )
+    doc["draft"] = False
+    try:
+        validate_answers(updated_definition, doc["data"].get("collection_answers", {}))
+        calculate(doc)
+    except (ValueError, TypeError):
+        doc["draft"] = True
+    return decode(encode(doc))

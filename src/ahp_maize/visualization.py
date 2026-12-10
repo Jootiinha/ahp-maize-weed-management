@@ -58,13 +58,15 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
         np.array(group["priorities"]) * 100,
         "Priority (%)" if en else "Prioridade (%)",
     )
-    bars("economic_comparison", labels, performance[0], "BRL/ha")
-    bars("robot_cost", list(costs), list(costs.values()), "BRL/ha")
+    if config.get("profile", "maize") == "maize":
+        bars("economic_comparison", labels, performance[0], "BRL/ha")
+    if costs:
+        bars("robot_cost", list(costs), list(costs.values()), "BRL/ha")
     fig, ax = plt.subplots(figsize=(6.8, 3.5))
     ax.axis("off")
-    ax.text(0.5, 0.95, "AHP: maize / milho", ha="center")
+    ax.text(0.5, 0.95, config.get("definition", {}).get("title", "AHP"), ha="center")
     for k, name in enumerate(criteria):
-        x = (k + 0.5) / 4
+        x = (k + 0.5) / len(criteria)
         ax.annotate(name, (x, 0.65), (0.5, 0.9), ha="center", arrowprops={"arrowstyle": "->"})
         ax.text(
             x,
@@ -74,13 +76,19 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
         )
     ax.text(0.5, 0.1, " | ".join(labels), ha="center")
     save("hierarchy", fig)
-    fig, axes = plt.subplots(4, 2, figsize=(7, 8))
+    fig, axes = plt.subplots(
+        (len(config["indicators"]) + 1) // 2,
+        2,
+        figsize=(7, 2.5 * ((len(config["indicators"]) + 1) // 2)),
+        squeeze=False,
+    )
     for k, spec in enumerate(config["indicators"]):
         ax = axes.flat[k]
         ax.bar(labels, performance[k], color=COLORS)
         ax.set_title(spec["id"] + " (" + spec["unit"] + ")")
         ax.tick_params(axis="x", labelrotation=20)
-    axes.flat[-1].axis("off")
+    for ax in list(axes.flat)[len(config["indicators"]) :]:
+        ax.axis("off")
     save("performance", fig)
     fig, ax = plt.subplots(figsize=(6.8, 3.5))
     for i, r in enumerate(results):
@@ -93,16 +101,23 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
     ax.set_ylabel("Priority (%)" if en else "Prioridade (%)")
     ax.legend()
     save("participants", fig)
-    fig, axes = plt.subplots(1, 3, figsize=(7, 3.2), sharey=True)
+    fig, axes = plt.subplots(
+        1,
+        len(config["participants"]),
+        figsize=(max(4, 2.4 * len(config["participants"])), 3.2),
+        sharey=True,
+        squeeze=False,
+    )
+    axes = list(axes.flat)
     for i, ax in enumerate(axes):
-        ax.bar(range(4), np.array(results[i]["priorities"]) * 100, color=COLORS)
-        ax.set_xticks(range(4), labels, rotation=40, ha="right")
+        ax.bar(range(len(labels)), np.array(results[i]["priorities"]) * 100, color=COLORS)
+        ax.set_xticks(range(len(labels)), labels, rotation=40, ha="right")
         ax.set_title(config["participants"][i])
     axes[0].set_ylabel("Prioridade (%)" if not en else "Priority (%)")
     save("individual_ranking", fig)
     bars(
         "consistency",
-        [str(i + 1) for i in range(11)],
+        [str(i + 1) for i in range(len(group["matrices"]))],
         [m["cr"] * 100 for m in group["matrices"]],
         "CR (%)",
     )
@@ -123,7 +138,8 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
         selected = [
             x
             for x in sensitivities["indicators"]
-            if x["indicator"] == spec["id"] and x["alternative"] == 3
+            if x["indicator"] == spec["id"]
+            and x["alternative"] == (3 if config.get("profile", "maize") == "maize" else 0)
         ]
         fig, ax = plt.subplots(figsize=(6.8, 3.5))
         for j, label in enumerate(labels):
@@ -149,12 +165,15 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
     ax.legend()
     save("participant_sensitivity", fig)
     for p, ms in enumerate(matrices):
-        fig, axes = plt.subplots(3, 4, figsize=(8, 6))
+        fig, axes = plt.subplots(
+            (len(ms) + 3) // 4, 4, figsize=(8, 2 * ((len(ms) + 3) // 4)), squeeze=False
+        )
         for k, a in enumerate(ms):
             ax = axes.flat[k]
             ax.imshow(np.log(a), cmap="BrBG", vmin=-np.log(9), vmax=np.log(9))
             ax.set_title(str(k + 1))
             ax.set_xticks(range(len(a)))
             ax.set_yticks(range(len(a)))
-        axes.flat[-1].axis("off")
+        for ax in list(axes.flat)[len(ms) :]:
+            ax.axis("off")
         save(f"matrices_{p}", fig)

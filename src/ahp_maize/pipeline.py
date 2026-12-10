@@ -35,7 +35,13 @@ def run(
     consistency_limit=None,
     sensitivity_points=None,
 ):
-    config = load_config(config_path)
+    snapshot = None
+    if Path(input_path).suffix.lower() == ".json":
+        raw = json.loads(Path(input_path).read_text(encoding="utf-8"))
+        from .definition import legacy_definition
+
+        snapshot = raw["data"].get("definition") or legacy_definition(raw["data"]["study"])
+    config = load_config(config_path, definition=snapshot)
     if consistency_limit is not None:
         if not 0 < consistency_limit < 1:
             raise ValueError("Limite RC deve estar entre zero e um")
@@ -50,12 +56,23 @@ def run(
         from .scenarios import decode
 
         scenario = decode(Path(input_path).read_text(encoding="utf-8"))
+        if scenario.get("draft", False):
+            raise ValueError(
+                "Rascunho: conclua a coleta e calcule uma versão antes de executar o pipeline"
+            )
         data = scenario["data"]
         mode = mode or scenario["mode"]
         weights = weights if weights is not None else scenario["weights"]
     else:
         mode = mode or "recorded"
         data = read_excel(input_path, config, mode)
+        recorded_ids = list(
+            dict.fromkeys(r["participant"] for r in data.get("judgment_records", []))
+        )
+        if recorded_ids and recorded_ids != config["participant_ids"]:
+            raise ValueError(
+                "Participantes do YAML diferem do Excel legado. Importe pela interface, conclua os novos questionários e execute o cenário JSON"
+            )
     if data["reconstructed"] and not allow_reconstructed:
         raise ValueError("Entrada reconstruída; use --allow-reconstructed apenas para demonstração")
     config.update(data["study"])
@@ -153,7 +170,7 @@ def run(
                 "computed": c,
                 "max_abs_difference": float(np.max(abs(np.array(r["priorities"]) - c))),
             }
-            for p, r, c in zip(people[:3], results, comparison)
+            for p, r, c in zip(people[:-1], results, comparison)
         ],
     }
     tables["eigenvectors"] = [
@@ -197,6 +214,10 @@ def run(
         output / "figures",
         language,
     )
+    if latex and config.get("profile", "maize") != "maize":
+        raise ValueError(
+            "A exportação do artigo de milho requer o estudo original; resultados genéricos foram exportados separadamente"
+        )
     if latex:
         latex = Path(latex)
         export_latex(results, performance, sensitivities, tables, config, latex)
@@ -225,10 +246,12 @@ def run(
         },
         "input_sha256": digest(input_path),
         "config_sha256": digest(config_path),
+        "study_definition_hash": config["definition_hash"],
         "definition_hashes": {
             str(p.relative_to(Path(__file__).resolve().parents[2])): digest(p)
             for p in [
-                Path(__file__).resolve().parents[2] / "config/model.yaml",
+                Path(__file__).resolve().parents[2] / "config/excel.yaml",
+                Path(__file__).resolve().parents[2] / "questionario.yaml",
                 Path(__file__).resolve().parents[2] / "paper/claims.yaml",
                 Path(__file__).resolve().parents[2] / "data/supplementary/prototype.yaml",
             ]

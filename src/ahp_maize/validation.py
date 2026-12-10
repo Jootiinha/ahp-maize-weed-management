@@ -24,19 +24,33 @@ def saaty(value):
     return value
 
 
-def eligibility(performance, limits):
+def eligibility(performance, limits, indicators=None):
+    if not limits:
+        return [True] * performance.shape[1]
+    if indicators is not None:
+        ids = [s["id"] for s in indicators]
+        if "S31" not in ids or "S32" not in ids:
+            return [True] * performance.shape[1]
+        control, damage = ids.index("S31"), ids.index("S32")
+    else:
+        control, damage = 3, 4
     return (
-        (performance[3] >= limits["min_control"]) & (performance[4] <= limits["max_damage"])
+        (performance[control] >= limits["min_control"])
+        & (performance[damage] <= limits["max_damage"])
     ).tolist()
 
 
 def validate_performance(data, config):
     a = np.array(data, dtype=float)
-    if a.shape != (7, 4) or not np.isfinite(a).all() or (a < 0).any():
-        raise ValueError("Desempenho deve ser 7×4, finito e não negativo")
+    if (
+        a.shape != (len(config["indicators"]), len(config["alternatives"]))
+        or not np.isfinite(a).all()
+        or (a < 0).any()
+    ):
+        raise ValueError("Dimensões de desempenho incompatíveis ou valores não finitos/negativos")
     for row, spec in zip(a, config["indicators"], strict=True):
         if not spec["ordinal"] and (row <= 0).any():
             raise ValueError(f"Zero indevido em {spec['id']}")
-    if (a[3:5] > 100).any():
-        raise ValueError("Percentuais acima de 100")
+        if spec["unit"] == "%" and (row > 100).any():
+            raise ValueError("Percentuais acima de 100")
     return a

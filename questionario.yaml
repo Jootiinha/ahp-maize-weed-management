@@ -1,0 +1,111 @@
+# Definição do estudo. Valores e respostas são armazenados nos cenários.
+version: 1
+id: milho-lorena
+title: Manejo de plantas daninhas no milho
+profile: maize
+# Adicione/remova participantes nesta lista; mantenha o id de cada pessoa estável.
+# Exemplo: - {id: nova_pessoa, label: Nome da pessoa, weight: 1}
+participants:
+- id: Joao
+  label: João
+  weight: 1
+- id: Henrique
+  label: Henrique
+  weight: 1
+- id: Luiz
+  label: Luiz
+  weight: 1
+alternatives:
+- id: A1
+  label: Manual
+  label_en: Manual
+- id: A2
+  label: Mecânica
+  label_en: Mechanical
+- id: A3
+  label: Química
+  label_en: Chemical
+- id: A4
+  label: Robô
+  label_en: Robot
+criteria:
+- id: C1
+  label: Econômico
+  label_en: Economic
+  indicators:
+  - id: S11
+    label: Custo
+    unit: BRL/ha
+    preference: min
+    conversion: ratio
+- id: C2
+  label: Operacional
+  label_en: Operational
+  indicators:
+  - id: S21
+    label: Capacidade
+    unit: ha/h
+    preference: max
+    conversion: ratio
+  - id: S22
+    label: Trabalho
+    unit: h-pessoa/ha
+    preference: min
+    conversion: ratio
+- id: C3
+  label: Agronômico
+  label_en: Agronomic
+  indicators:
+  - id: S31
+    label: Controle
+    unit: '%'
+    preference: max
+    conversion: ratio
+  - id: S32
+    label: Danos
+    unit: '%'
+    preference: min
+    conversion: ratio
+- id: C4
+  label: Ambiental
+  label_en: Environmental
+  indicators:
+  - id: S41
+    label: Energia
+    unit: MJ/ha
+    preference: min
+    conversion: ordinal
+  - id: S42
+    label: Herbicidas
+    unit: kg i.a./ha
+    preference: min
+    conversion: ordinal
+questions:
+- id: area_milho
+  label: Qual é a área de milho?
+  type: number
+  unit: ha
+  min: 0
+  required: true
+  excel:
+    sheet: Fazenda
+    cell: B7
+- id: plantio
+  label: Como o milho foi plantado?
+  type: select
+  options:
+  - Plantio direto
+  - Plantio convencional
+  - Cultivo mínimo
+  - Outro
+  required: true
+  excel:
+    sheet: Fazenda
+    cell: B9
+- id: daninhas
+  label: Quais plantas daninhas foram observadas?
+  type: text
+  required: false
+  excel:
+    sheet: Fazenda
+    cell: B12

@@ -15,15 +15,17 @@ def criteria_sensitivity(result, config):
         [
             sum(g[i] * local[i] for i, s in enumerate(config["indicators"]) if s["parent"] == k)
             / c[k]
-            for k in range(4)
+            for k in range(len(c))
         ]
     )
     output = []
-    for k in range(4):
+    if len(c) == 1:
+        return output
+    for k in range(len(c)):
         base = (p - c[k] * branches[k]) / (1 - c[k])
         slope = branches[k] - base
         crossings = []
-        for i, j in combinations(range(4), 2):
+        for i, j in combinations(range(len(p)), 2):
             if abs(slope[i] - slope[j]) > 1e-14:
                 x = (base[j] - base[i]) / (slope[i] - slope[j])
                 if 0 < x < 1:
@@ -63,6 +65,30 @@ def criteria_sensitivity(result, config):
 
 def indicator_sensitivity(result, data, config):
     out = []
+    if config.get("profile", "maize") != "maize":
+        for k, spec in enumerate(config["indicators"]):
+            for a in range(data.shape[1]):
+                for factor in config["sensitivity"]["indicator_factors"]:
+                    d = data.copy()
+                    d[k, a] *= factor
+                    if spec["unit"] == "%" and d[k, a] > 100:
+                        continue
+                    local = np.array(result["local"])
+                    local[k] = principal(convert(d[k], spec["benefit"], spec["ordinal"]))[1]
+                    out.append(
+                        {
+                            "indicator": spec["id"],
+                            "alternative": a,
+                            "factor": factor,
+                            "value": float(d[k, a]),
+                            "priorities": (np.array(result["global"]) @ local).tolist(),
+                            "eligible": eligibility(
+                                d, config.get("eligibility", {}), config["indicators"]
+                            ),
+                            "method": "computed replacement of affected matrix",
+                        }
+                    )
+        return out
     for k in range(7):
         for a in [2, 3] if k == 0 else [3]:
             values = [data[k, a] * factor for factor in config["sensitivity"]["indicator_factors"]]
@@ -120,6 +146,8 @@ def indicator_sensitivity(result, data, config):
 def robot_cost(config):
     if "robot_cost_components" in config:
         return dict(config["robot_cost_components"])
+    if "robot" not in config:
+        return {}
     r = config["robot"]
     return {
         "labor": r["labor_brl_ha"],
@@ -136,7 +164,7 @@ def robot_cost(config):
 
 def participant_sensitivity(matrices, config, weights):
     out = []
-    for excluded in range(3):
+    for excluded in range(len(matrices)):
         w = np.array(weights, dtype=float)
         w[excluded] = 0
         if w.sum() > 0:
@@ -149,7 +177,7 @@ def participant_sensitivity(matrices, config, weights):
                     )["priorities"],
                 }
             )
-    for i in range(3):
+    for i in range(len(matrices)):
         for factor in config["sensitivity"]["relative"]:
             w = np.array(weights, dtype=float)
             w[i] *= factor

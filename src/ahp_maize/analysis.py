@@ -15,12 +15,22 @@ def evaluate(data, config, mode="recorded", weights=None):
     data["performance"] = validate_performance(data["performance"], config)
     if len(data["judgments"]) != len(config["participants"]):
         raise ValueError("Quantidade de participantes incompatível")
+    from .definition import matrix_plan
+
+    plan = matrix_plan(config)
+    total = plan[-1]["stop"]
+    preferences = next(m["start"] for m in plan if m["kind"] == "alternatives")
     for q in data["judgments"]:
-        expected = 51 if mode == "recorded" else 9
-        if len(q) < expected or len(q) not in {9, 51}:
+        expected = total if mode == "recorded" else preferences
+        if len(q) < expected or len(q) not in {preferences, total}:
             raise ValueError("Comparações ausentes")
-        for value in q:
+        required = q if mode == "recorded" else q[:preferences]
+        for value in required:
             saaty(value)
+        if mode == "computed":
+            for value in q[preferences:]:
+                if value is not None:
+                    saaty(value)
     performance = data["performance"]
     weights = weights or config["participant_weights"]
     computed = [
@@ -29,20 +39,28 @@ def evaluate(data, config, mode="recorded", weights=None):
     ]
     matrices = []
     for q in data["judgments"]:
-        ms = [matrix(4, q[:6]), *[matrix(2, [v]) for v in q[6:9]]]
-        ms += (
-            computed
-            if mode == "computed"
-            else [matrix(4, q[9 + 6 * k : 15 + 6 * k]) for k in range(7)]
-        )
+        ms = []
+        for entry in plan:
+            if mode == "computed" and entry["kind"] == "alternatives":
+                ms.append(computed[entry["indicator"]])
+            else:
+                ms.append(matrix(entry["size"], q[entry["start"] : entry["stop"]]))
         matrices.append(ms)
     collective = aggregate_hierarchy(matrices, weights)
     all_matrices = matrices + [collective]
     results = [synthesize(ms, config["indicators"]) for ms in all_matrices]
     comparison = [
-        synthesize([*ms[:4], *computed], config["indicators"])["priorities"] for ms in matrices
+        synthesize(
+            [*[a for a, m in zip(ms, plan, strict=True) if m["kind"] != "alternatives"], *computed],
+            config["indicators"],
+        )["priorities"]
+        for ms in matrices
     ]
-    warnings = semantic_checks(results, performance, config) + data.get("warnings", [])
+    warnings = (
+        semantic_checks(results, performance, config)
+        if config.get("profile", "maize") == "maize"
+        else []
+    ) + data.get("warnings", [])
     if data["reconstructed"]:
         warnings.append(
             "DEMONSTRAÇÃO RECONSTRUÍDA: não é planilha primária; Q10–Q51 computacionais, sem comprovação documental da validação individual"
@@ -51,7 +69,7 @@ def evaluate(data, config, mode="recorded", weights=None):
         for k, m in enumerate(ms["matrices"]):
             if m["cr"] > config["consistency_limit"]:
                 warnings.append(f"RC excedida: perfil {p}, matriz {k}; revisar tríades no JSON")
-    eligible = eligibility(performance, config["eligibility"])
+    eligible = eligibility(performance, config.get("eligibility", {}), config["indicators"])
     if not all(eligible):
         warnings.append(
             "Alternativa inelegível: ranking AHP é diagnóstico; nenhuma recomendação automática"

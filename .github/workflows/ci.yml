@@ -13,6 +13,10 @@ jobs:
           python-version: '3.12'
       - run: pip install poetry==2.2.1
       - run: poetry install
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check web/app.js
       - run: make validate lint test
       - run: make demo
       - uses: actions/upload-artifact@v4
