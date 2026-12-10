@@ -1,0 +1,32 @@
+# Controles da análise. Dados do estudo vêm de Coleta AHP.xlsm.
+consistency_limit: 0.1
+sensitivity:
+  points: 1001
+  relative:
+  - 0.8
+  - 0.9
+  - 1.1
+  - 1.2
+  indicator_factors:
+  - 0.5
+  - 0.8
+  - 1
+  - 1.2
+  - 1.5
+  - 2
+  absolute_robot_values:
+    S11:
+    - 153.93
+    - 176.93
+    - 450
+    - 600
+    S21:
+    - 0.125
+    - 0.1667
+    - 0.3333
+    - 1
+    S31:
+    - 80
+    - 85
+    - 90
+    - 95

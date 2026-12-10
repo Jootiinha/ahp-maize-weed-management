@@ -1,0 +1,26 @@
+name: Primary-data reproduction
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install poetry==2.2.1
+      - run: poetry install
+      - name: Require source workbook
+        run: test -f "Coleta AHP.xlsm"
+      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-lang-portuguese texlive-fonts-recommended
+      - run: make reproduce
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scientific-paper-and-results
+          path: |
+            outputs
+            paper/build/artigo_cientifico.pdf
+            paper/build/overleaf_artigo_cientifico.zip

@@ -1,0 +1,19 @@
+# Informações do pesquisador ausentes como campos estruturados no Excel.
+# Não substituem os indicadores nem os componentes de custo registrados na planilha.
+construction_brl: 5000
+dimensions_cm:
+- 40
+- 50
+mass_kg: 10
+motors: 3 DC 775, 12–24 V
+battery_v: 60
+battery_ah: 20
+autonomy_h: 8
+field_h_ha: 6
+life_ha: 2500
+residual_brl: 0
+grid_efficiency: 0.8
+tariff_brl_kwh: 0.95
+recharges_ha: 1
+source: Informações do pesquisador e premissas do manuscrito; não substituem indicadores
+  da planilha

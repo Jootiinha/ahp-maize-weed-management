@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite este software."
+title: "AHP aplicado ao manejo de plantas daninhas no milho"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Monteiro
+    given-names: João Carlos Romero
+    affiliation: Universidade Federal Fluminense
+    email: joaocrm@id.uff.br
+repository-code: "https://github.com/Jootiinha/ahp-maize-weed-management"
+license: LicenseRef-Pending

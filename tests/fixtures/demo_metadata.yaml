@@ -1,0 +1,33 @@
+participants:
+- João
+- Henrique
+- Luiz
+participant_weights:
+- 1
+- 1
+- 1
+eligibility:
+  min_control: 80
+  max_damage: 10
+robot:
+  construction_brl: 5000
+  dimensions_cm:
+  - 40
+  - 50
+  mass_kg: 10
+  motors: 3 DC 775, 12–24 V
+  battery_v: 60
+  battery_ah: 20
+  autonomy_h: 8
+  field_h_ha: 6
+  observed_control_pct: 95
+  observed_damage_pct: 3
+  life_ha: 2500
+  residual_brl: 0
+  maintenance_brl_ha: 0.5
+  labor_brl_ha: 150
+  grid_efficiency: 0.8
+  tariff_brl_kwh: 0.95
+  recharges_ha: 1
+  source: Informações do pesquisador e premissas do manuscrito; não substituem indicadores
+    da planilha

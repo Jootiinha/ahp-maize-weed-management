@@ -1,0 +1,80 @@
+# Contrato do formulário e estrutura do método; não contém indicadores observados.
+criteria:
+- Econômico
+- Operacional
+- Agronômico
+- Ambiental
+criteria_en:
+- Economic
+- Operational
+- Agronomic
+- Environmental
+alternatives:
+- Manual
+- Mecânica
+- Química
+- Robô
+alternatives_en:
+- Manual
+- Mechanical
+- Chemical
+- Robot
+indicators:
+- id: S11
+  name: Custo
+  unit: BRL/ha
+  benefit: false
+  ordinal: false
+  parent: 0
+- id: S21
+  name: Capacidade
+  unit: ha/h
+  benefit: true
+  ordinal: false
+  parent: 1
+- id: S22
+  name: Trabalho
+  unit: h-pessoa/ha
+  benefit: false
+  ordinal: false
+  parent: 1
+- id: S31
+  name: Controle
+  unit: '%'
+  benefit: true
+  ordinal: false
+  parent: 2
+- id: S32
+  name: Danos
+  unit: '%'
+  benefit: false
+  ordinal: false
+  parent: 2
+- id: S41
+  name: Energia
+  unit: MJ/ha
+  benefit: false
+  ordinal: true
+  parent: 3
+- id: S42
+  name: Herbicidas
+  unit: kg i.a./ha
+  benefit: false
+  ordinal: true
+  parent: 3
+schema:
+  sheets:
+    farm: Fazenda
+    performance: Dados
+    participants:
+    - Joao
+    - Henrique
+    - Luiz
+  native_indicator_labels:
+  - S11 Custo total (R$/ha)
+  - S21 Capacidade (ha/h)
+  - S22 Trabalho humano (horas-pessoa/ha)
+  - S31 Eficácia de controle (%)
+  - S32 Milho danificado (% de plantas)
+  - S41 Energia final (MJ/ha)
+  - S42 Herbicidas (kg de ingrediente ativo/ha)
