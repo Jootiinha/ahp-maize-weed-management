@@ -10,3 +10,5 @@ data/processed/
 *.pyc
 
 data/scenarios/
+
+.DS_Store

@@ -24,3 +24,20 @@ Registro parcial que pode conter respostas pendentes e ainda não constitui resu
 
 **Cenário**:
 Versão identificada dos dados, preferências e premissas de uma definição de estudo, usada em uma avaliação.
+
+## Organização do código
+
+- `analysis.py`: valida entradas e calcula AHP e sensibilidades; não conhece o artigo.
+- `scenarios.py`: documentos, coleta parcial, revisões, histórico e armazenamento.
+- `editorial.py`: expectativas e hashes do manuscrito de milho; não exporta LaTeX.
+- `reporting.py`: monta tabelas e grava CSV/JSON/XLSX.
+- `pipeline.py`: coordena leitura, cálculo e saídas em etapas privadas distintas.
+- `latex_export.py`: exporta tabelas e números para o artigo.
+- `web.py`: transporte HTTP local, usando o mesmo motor da CLI.
+- `web/state.js`: edição e último resultado calculado; `api.js`: transporte HTTP;
+  `ui.js` e `charts.js`: apresentação compartilhada; demais módulos: telas.
+- `web/app.js`: eventos e navegação; não contém os templates das telas.
+
+A navegação principal é Estudo → Coleta → Resultados. Simulação, detalhes de
+análise e rastreabilidade são acessos secundários. Salvar fica no cabeçalho.
+A organização preserva os contratos JSON, o Excel de origem e as versões locais.

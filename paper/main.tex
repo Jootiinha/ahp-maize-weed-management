@@ -85,6 +85,54 @@ As questões Q01--Q09 preservam os julgamentos registrados dos três perfis, cuj
 Para cada matriz recíproca $A$, calcula-se o autovetor principal normalizado $Aw=\lambda_{max}w$, $\sum_i w_i=1$. Para ordem quatro, $RC=(\lambda_{max}-4)/(3\times0,90)$; matrizes de ordem dois são consistentes por construção e não requerem divisão por índice aleatório nulo. Adota-se $RC\leq0,10$ \citep{saaty2008}. A agregação utiliza $a_{ij}^{G}=(a_{ij}^{P1}a_{ij}^{P2}a_{ij}^{P3})^{1/3}$, com pesos iguais \citep{forman1998}. A prioridade global é $p_i=\sum_{k=1}^7 g_k l_{ki}$, onde $g_k$ é o peso global do indicador e $l_{ki}$ a prioridade local da alternativa.
 
 São 51 comparações por perfil, 153 registros, 33 matrizes individuais e 11 agregadas. O modo recorded requer Q01--Q51 registrados na planilha. O modo computed mantém Q01--Q09 e recalcula apenas comparações das alternativas. A planilha contém os 153 registros e suas justificativas, mas identifica Q10--Q51 como simulação computacional. O pesquisador informa validação pessoal posterior; essa distinção é preservada, sem caracterizar os registros como entrevistas independentes. A sensibilidade varia um peso principal de zero a um, mantendo as proporções dos demais, e testa alterações isoladas de custo, capacidade e eficácia do robô.
+\subsection{Implementação computacional e portal web}\label{sec:portal}
+Como produto complementar, desenvolveu-se um portal web após a elaboração do material original. A planilha permanece como fonte primária dos resultados deste artigo; o portal não é apresentado como instrumento da coleta inicial.
+
+A implementação utiliza Python no processamento e Flask no servidor local. A interface foi construída com HTML, CSS e JavaScript, com separação entre apresentação, acesso aos dados e regras de cálculo.
+
+O pacote \texttt{ahp\_maize} reúne o motor científico, utilizado tanto pelo portal quanto pela interface de linha de comando. Essa organização evita manter implementações distintas das mesmas equações AHP.
+
+O NumPy realiza as operações numéricas, e o openpyxl lê os arquivos XLSX e XLSM. O Matplotlib gera as figuras da rotina de reprodução. As dependências são gerenciadas pelo Poetry e registradas no arquivo de versões \texttt{poetry.lock}.
+
+O \texttt{questionario.yaml} define perguntas, participantes, alternativas, critérios, indicadores, unidades e elegibilidade. Dessa estrutura são geradas as comparações, preservando identificadores dos participantes.
+
+O uso começa pela importação de Excel ou de um cenário JSON, ou pela abertura de nova coleta a partir do YAML. Em seguida, registram-se a caracterização, os desempenhos, as fontes dos indicadores e os julgamentos pareados.
+
+O questionário apresenta escolha entre os elementos A e B, intensidade na escala adotada e justificativa. Antes do cálculo, a aplicação verifica preenchimento, dimensões, unidades, valores admissíveis e requisitos de proveniência.
+
+No modo \texttt{recorded}, usam-se os julgamentos registrados. No modo \texttt{computed}, mantêm-se as preferências dos critérios e subcritérios, enquanto as comparações das alternativas são recalculadas pelos indicadores.
+
+O usuário pode alterar pesos, desempenhos e limites aplicáveis, informando o motivo do cenário. O portal apresenta prioridades individuais e coletivas, consistência, elegibilidade, comparação entre versões e análises de sensibilidade.
+
+Cada versão JSON preserva a definição utilizada, a origem dos dados, as justificativas e o histórico. Rascunhos podem ser salvos com campos pendentes; somente versões completas podem gerar resultados científicos.
+
+As fontes importadas são preservadas. Divergências documentais possuem registros separados de reconciliação, com decisão, responsável, data e evidência declarada. Esse registro não constitui validação experimental independente.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{@{}c@{}}
+\fbox{\parbox{.84\columnwidth}{\centering\small Definição YAML: estrutura e participantes}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Importação ou coleta: dados, julgamentos e fontes}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Validação e motor AHP compartilhado}}\\
+$\downarrow$\\
+\fbox{\parbox{.84\columnwidth}{\centering\small Resultados, sensibilidade e versões JSON}}
+\end{tabular}
+\caption{Fluxo funcional do portal de apoio ao estudo.}
+\label{fig:portal_fluxo}
+{\footnotesize Fonte: elaboração própria, com base na implementação do software.\par}
+\end{figure}
+
+O fluxo da Figura~\ref{fig:portal_fluxo} compartilha o motor da rotina de reprodução, acionada por \texttt{make reproduce}. A execução local do portal utiliza \texttt{make ui}; não se pressupõe um serviço público hospedado.
+
+Cenários salvos podem ser processados pela linha de comando para exportar tabelas, gráficos e resultados destinados ao LaTeX. Mudanças na fonte, nas premissas ou nas afirmações verificadas sinalizam a necessidade de revisão do manuscrito.
+
+A verificação do software inclui testes automatizados com pytest, análise estática e conferência da reprodução do cenário de referência. Esses procedimentos verificam o funcionamento computacional e não substituem validação agronômica.
+
+O repositório de referência do projeto é \url{https://github.com/Jootiinha/ahp-maize-weed-management}. A versão disponibilizada e os arquivos efetivamente publicados devem ser identificados antes da submissão do manuscrito.
+
 \section{Resultados e discussão}
 \subsection{Matriz de desempenho}
 \begin{table}[!htbp]\centering\caption{Indicadores por hectare no cenário de referência}
@@ -122,6 +170,9 @@ A redução da eficácia de referência do robô para 90\% amplia a vantagem qu�
 O objetivo de estruturar e aplicar um modelo multicritério foi atingido no âmbito de um estudo de caso com observações de campo e modelagem de cenários. O AHP permitiu comparar quatro alternativas, explicitar pesos e identificar condições de inversão da classificação. No cenário base, o manejo químico obteve \ChemicalPriorityPT\% e o robotizado \RobotPriorityPT\%, com diferença de \PriorityGapPT\ ponto percentual. A proximidade indica que a seleção depende das premissas adotadas e que melhorias operacionais do protótipo podem modificar a decisão.
 
 O autor relata eficácia de 95\%, danos de 3\% e seis horas por hectare em campo. Esses dados não constituem comprovação experimental comparativa, pois faltam registros brutos e descrição do método de quantificação. Os custos permanecem estimativas. A validação futura requer medições de biomassa e danos com testemunha, documentação dos registros de tempo e energia, manutenção e vida útil, orçamento químico contemporâneo e documentação da validação individual das preferências. A viabilidade física, agronômica e de segurança do equipamento deve anteceder sua adoção. A pesquisa não demonstra generalização para outras propriedades.
+
+O portal constitui um produto complementar para organizar dados, inspecionar julgamentos e explorar cenários com rastreabilidade. Sua usabilidade e seu efeito sobre decisões reais de adoção não foram avaliados neste estudo.
+
 \section*{Declarações}
 As divergências de proveniência são preservadas em registros de reconciliação separados da fonte primária. Uma reconciliação registrada identifica decisão, responsável, data e evidência declarada; não constitui comprovação experimental independente. O estado documental desta execução é apresentado abaixo.\par
 \begin{table}[htbp]\centering\caption{Estado da reconciliação documental}
@@ -132,7 +183,15 @@ As divergências de proveniência são preservadas em registros de reconciliaç�
 \textbf{Conflitos de interesse:} o autor é desenvolvedor do protótipo e proprietário da área estudada. Outras declarações de interesse deverão ser confirmadas pelos autores antes da submissão.
 
 \textbf{Disponibilidade de dados e uso de IA.}
-Ferramentas de IA foram utilizadas para apoio à redação, revisão, geração inicial de perfis posteriormente validados pelos participantes conforme relato do proprietário, conversão de comparações e processamento computacional. O código, os julgamentos registrados na planilha e os resultados computacionais integram o projeto disponível em \url{https://github.com/Jootiinha/ahp-maize-weed-management}. A planilha Coleta AHP.xlsm foi processada nesta revisão; a fotografia original ainda não foi disponibilizada. Os arquivos reconstruídos para testes são identificados separadamente. A responsabilidade pela validação das informações e pela versão submetida cabe ao autor. A coautoria da orientadora está proposta e depende de sua concordância e aprovação da versão final.
+Ferramentas de IA apoiaram redação, revisão e perfis iniciais posteriormente validados pelos participantes, conforme relato do proprietário. Também auxiliaram conversões, processamento, implementação do portal e testes.
+
+A planilha Coleta AHP.xlsm foi processada nesta revisão. A fotografia original ainda não foi disponibilizada. Os arquivos reconstruídos para testes são identificados separadamente.
+
+O repositório de referência está indicado na Seção~\ref{sec:portal}. A disponibilização da versão descrita deverá incluir código, documentação, dados autorizados e identificação da versão utilizada.
+
+A responsabilidade pela validação das informações e pela versão submetida cabe ao autor. A coautoria da orientadora está proposta e depende de sua concordância e aprovação da versão final.
 \bibliographystyle{plainnat}
+\begingroup\setlength{\bibsep}{2pt}
 \bibliography{references}
+\endgroup
 \end{document}

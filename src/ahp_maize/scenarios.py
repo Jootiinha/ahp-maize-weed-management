@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 from .config import ROOT, load_config
 from .excel_reader import read_excel
-from .analysis import evaluate
+from .analysis import evaluate, validate_inputs
+from .editorial import review_warnings
 from .validation import validate_performance, number
 from .provenance import validate_provenance, validate_reviews
 
@@ -110,7 +111,8 @@ def configuration(document):
     return config
 
 
-def calculate(document):
+def validate_complete(document):
+    """Valida uma coleta completa sem calcular autovetores ou sensibilidades."""
     if document.get("draft", False):
         raise ValueError("Rascunho: conclua a coleta e calcule uma versão antes de usar resultados")
     config = configuration(document)
@@ -118,8 +120,18 @@ def calculate(document):
 
     validate_answers(config["definition"], document["data"].get("collection_answers", {}))
     validate_provenance(document["data"], config, complete=True)
-    validate_reviews(document["data"])
-    return evaluate(document["data"], config, document["mode"], document["weights"])
+    validate_inputs(document["data"], config, document["mode"], document["weights"])
+    return config
+
+
+def calculate(document):
+    config = validate_complete(document)
+    result = evaluate(document["data"], config, document["mode"], document["weights"])
+    config["effective_weights"] = document["weights"]
+    result["warnings"] = (
+        review_warnings(result, document["data"]["performance"], config) + result["warnings"]
+    )
+    return result
 
 
 def decode(text):
@@ -195,7 +207,7 @@ def decode(text):
                     if v is not None:
                         number(v)
         else:
-            calculate(doc)
+            validate_complete(doc)
         return doc
     except (KeyError, TypeError, json.JSONDecodeError, AttributeError) as exc:
         raise ValueError("Arquivo de cenário incompleto ou inválido") from exc
@@ -319,7 +331,7 @@ def revise(
             )
         )
     doc["draft"] = False
-    calculate(doc)
+    validate_complete(doc)
     return doc
 
 
@@ -397,7 +409,7 @@ def new_study(definition, source_name="questionario.yaml"):
 
 def calculation_ready(document):
     try:
-        calculate(document)
+        validate_complete(document)
         return True
     except (ValueError, TypeError):
         return False
@@ -511,7 +523,7 @@ def update_collection_definition(base, definition, reason):
     doc["draft"] = False
     try:
         validate_answers(updated, answers)
-        calculate(doc)
+        validate_complete(doc)
     except (ValueError, TypeError):
         doc["draft"] = True
     return decode(encode(doc))
@@ -606,7 +618,7 @@ def update_participants(base, definition, reason):
     doc["draft"] = False
     try:
         validate_answers(updated_definition, doc["data"].get("collection_answers", {}))
-        calculate(doc)
+        validate_complete(doc)
     except (ValueError, TypeError):
         doc["draft"] = True
     return decode(encode(doc))

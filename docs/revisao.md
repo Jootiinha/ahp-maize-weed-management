@@ -57,3 +57,34 @@ entre o conteúdo original do Excel e os relatos do pesquisador continua depende
 de documentação fornecida pelos responsáveis.
 
 A caracterização declarativa é lida por um único adaptador compartilhado pela CLI e pela interface. Campos obrigatórios ausentes impedem resultados completos; a importação pela interface permite continuar como rascunho.
+
+## Inclusão do portal no artigo
+
+A subseção 3.5, “Implementação computacional e portal web”, descreve a execução
+local, Python/Flask, a interface HTML/CSS/JavaScript, as bibliotecas científicas,
+o gerenciamento de dependências por Poetry e o motor AHP compartilhado com a CLI.
+Explica a definição YAML, importação/coleta, modos recorded/computed, indicadores,
+comparações, rastreabilidade, versões JSON e reconciliação documental.
+
+Foi incluído um diagrama vetorial do fluxo funcional, construído diretamente em
+LaTeX, e indicada a URL https://github.com/Jootiinha/ahp-maize-weed-management.
+As declarações de disponibilidade remetem à subseção e condicionam a identificação
+da versão disponibilizada à conferência dos arquivos efetivamente publicados.
+A consulta externa ao endereço não retornou conteúdo acessível nesta sessão;
+não foi afirmada a publicação remota destas alterações locais.
+
+A declaração de uso de IA também registra assistência na implementação do portal e nos testes.
+
+A cronologia é explícita: o portal foi desenvolvido após o material original, e
+a planilha continua como fonte primária dos resultados apresentados. A conclusão
+identifica o portal como produto complementar e registra que usabilidade e efeitos
+sobre decisões reais não foram avaliados. Não foram alterados dados, equações,
+resultados, conclusões agronômicas, autoria ou referências bibliográficas.
+O espaçamento entre as referências foi ajustado para evitar uma página final contendo
+somente as últimas linhas de uma referência, mantendo o template de duas colunas.
+
+Validação desta inclusão: os dois checks editoriais de bibliografia/tabelas
+dinâmicas e preservação do original passaram. O PDF compilou com referências
+resolvidas e foi conferido visualmente, com sete páginas. O pacote Overleaf final
+foi extraído em diretório temporário e compilado de forma independente, sem
+executar Python no pacote e sem citações/referências indefinidas ou caixas excedentes.

@@ -227,3 +227,51 @@ def test_bad_uploads_return_actionable_errors(client):
         )
         assert response.status_code == 400
         assert response.json["error"]
+
+
+def test_complete_documents_are_calculated_once_per_response(client, imported, monkeypatch):
+    """Decode, revision and persistence validate without rerunning sensitivities."""
+    from ahp_maize import scenarios
+
+    actual_evaluate = scenarios.evaluate
+    calls = []
+
+    def evaluate(*args, **kwargs):
+        calls.append(1)
+        return actual_evaluate(*args, **kwargs)
+
+    monkeypatch.setattr(scenarios, "evaluate", evaluate)
+    response = client.post("/api/calculate", json=body(imported), headers=HEADERS)
+    assert response.status_code == 200, response.json
+    assert len(calls) == 1
+    document = response.json["document"]
+    calls.clear()
+    response = client.post("/api/save", json={"document": document}, headers=HEADERS)
+    assert response.status_code == 200
+    assert calls == []
+    response = client.get(f"/api/scenarios/{document['id']}")
+    assert response.status_code == 200
+    assert len(calls) == 1
+    calls.clear()
+    assert client.get("/api/bootstrap").status_code == 200
+    assert calls == []
+
+
+def test_static_modules_and_three_primary_steps(client):
+    page = client.get("/").text
+    assert 'type="module"' in page
+    assert page.count("data-page=") == 3
+    for module in [
+        "api",
+        "state",
+        "ui",
+        "charts",
+        "study",
+        "collection",
+        "simulation",
+        "results",
+        "versions",
+    ]:
+        response = client.get(f"/assets/{module}.js")
+        assert response.status_code == 200
+        assert "javascript" in response.content_type

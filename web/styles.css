@@ -286,3 +286,17 @@ dialog p { color: var(--muted); font-size: 13px; }
 .source-record { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .source-record[open] > summary { margin-bottom: 18px; }
 .source-record .field { margin-top: 14px; }
+
+/* Secondary controls stay accessible without competing with the main workflow. */
+.section-tabs { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.section-tabs a { padding: 10px 0; color: var(--muted); }
+.section-tabs a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--ink); font-weight: 600; }
+.secondary-section { margin: 24px 0; padding: 16px 0; border-top: 1px solid var(--line); }
+.secondary-section > summary { font-weight: 600; cursor: pointer; }
+.secondary-section[open] > summary { margin-bottom: 20px; }
+#work-actions { margin-left: auto; }
+@media (max-width: 700px) {
+  .topbar { flex-wrap: wrap; }
+  #work-actions button { font-size: 12px; padding: 6px 8px; }
+  .section-tabs { gap: 8px 16px; font-size: 12px; }
+}

@@ -1,33 +1,110 @@
+from textwrap import fill
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.container import BarContainer
 import numpy as np
 
-COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]
+# Stable category colors across bars, lines and panels (offline fonts only).
+COLORS = ["#42799A", "#C18B40", "#428775", "#9373A4"]
+INK = "#273744"
+RULE = "#DCE3E8"
 
 
 def figures(results, matrices, performance, sensitivities, costs, config, target, language):
+    # Keep publication styling local, including when invoked by the web interface.
+    with plt.rc_context():
+        _figures(results, matrices, performance, sensitivities, costs, config, target, language)
+
+
+def _figures(results, matrices, performance, sensitivities, costs, config, target, language):
     target.mkdir(parents=True, exist_ok=True)
     en = language == "en"
     labels = config["alternatives_en" if en else "alternatives"]
     criteria = config["criteria_en" if en else "criteria"]
     group = results[-1]
     plt.rcParams.update(
-        {"font.family": "DejaVu Serif", "font.size": 9, "axes.prop_cycle": plt.cycler(color=COLORS)}
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 10,
+            "text.color": INK,
+            "axes.labelcolor": INK,
+            "axes.edgecolor": RULE,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.titleweight": "bold",
+            "axes.titlepad": 14,
+            "axes.axisbelow": True,
+            "axes.prop_cycle": plt.cycler(color=COLORS),
+            "xtick.color": INK,
+            "ytick.color": INK,
+            "xtick.major.size": 0,
+            "ytick.major.size": 0,
+            "legend.frameon": False,
+            "legend.fontsize": 9,
+            "lines.linewidth": 2,
+            "lines.markersize": 4,
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
+            "savefig.facecolor": "white",
+            "svg.fonttype": "none",
+            "pdf.fonttype": 42,
+        }
     )
 
     def save(name, fig):
-        fig.tight_layout()
+        for ax in fig.axes:
+            if ax.axison and not ax.images:
+                for container in ax.containers:
+                    if isinstance(container, BarContainer):
+                        ax.bar_label(
+                            container,
+                            fmt="%.4g" if name == "performance" else "%.1f",
+                            padding=5,
+                            fontsize=9,
+                            color=INK,
+                        )
+                ax.grid(axis="y", color=RULE, linewidth=0.6)
+                ax.margins(y=0.16)
+                legend = ax.get_legend()
+                if legend is not None:
+                    handles, labels = ax.get_legend_handles_labels()
+                    ax.legend(
+                        handles,
+                        labels,
+                        loc="upper center",
+                        bbox_to_anchor=(0.5, -0.26),
+                        ncol=min(2, len(labels)),
+                    )
+        fig.tight_layout(pad=1.4)
         for fmt in ["png", "pdf", "svg"]:
             fig.savefig(target / f"{name}.{fmt}", dpi=300)
         plt.close(fig)
 
     def bars(name, names, values, ylabel):
         fig, ax = plt.subplots(figsize=(6.8, 3.5))
-        ax.bar(names, values, color=[COLORS[i % 4] for i in range(len(names))])
+        ax.bar(
+            range(len(names)),
+            values,
+            width=0.62,
+            color=[COLORS[i % len(COLORS)] for i in range(len(names))],
+            alpha=0.85,
+            linewidth=0,
+        )
+        ax.set_xticks(range(len(names)), [fill(str(n), 18) for n in names])
         ax.set_ylabel(ylabel)
-        ax.tick_params(axis="x", labelrotation=25)
+        ax.spines["left"].set_visible(False)
+        if name == "consistency":
+            ax.axhline(
+                config["consistency_limit"] * 100,
+                color=INK,
+                ls="--",
+                lw=1,
+                label="RC máximo" if not en else "CR limit",
+            )
+            ax.legend()
         save(name, fig)
 
     bars(
@@ -62,19 +139,72 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
         bars("economic_comparison", labels, performance[0], "BRL/ha")
     if costs:
         bars("robot_cost", list(costs), list(costs.values()), "BRL/ha")
-    fig, ax = plt.subplots(figsize=(6.8, 3.5))
+    # Three-level tree: criterion panels retain all indicators, with no implied
+    # one-to-one assignment between criteria and the shared alternatives.
+    fig, ax = plt.subplots(figsize=(max(8, 2.5 * len(criteria)), 5.2))
+    ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis("off")
-    ax.text(0.5, 0.95, config.get("definition", {}).get("title", "AHP"), ha="center")
-    for k, name in enumerate(criteria):
-        x = (k + 0.5) / len(criteria)
-        ax.annotate(name, (x, 0.65), (0.5, 0.9), ha="center", arrowprops={"arrowstyle": "->"})
+    positions = [(k + 0.5) / len(criteria) for k in range(len(criteria))]
+    ax.plot([0.5, 0.5], [0.86, 0.75], color=RULE, lw=1.3)
+    ax.plot([positions[0], positions[-1]], [0.75, 0.75], color=RULE, lw=1.3)
+    for x in positions:
+        ax.annotate(
+            "", (x, 0.67), (x, 0.75), arrowprops={"arrowstyle": "->", "color": INK, "lw": 1}
+        )
+    title = config.get("definition", {}).get("title", "AHP")
+    ax.text(
+        0.5,
+        0.9,
+        fill(title, 65),
+        ha="center",
+        va="center",
+        weight="bold",
+        fontsize=12,
+        bbox={"boxstyle": "round,pad=0.8", "fc": "#EDF3F7", "ec": COLORS[0], "lw": 1},
+    )
+    for k, (x, name) in enumerate(zip(positions, criteria)):
+        indicators = [s for s in config["indicators"] if s["parent"] == k]
+        content = "\n\n".join(
+            fill(s["id"] + " · " + s.get("name_en" if en else "name", s["id"]), 22)
+            for s in indicators
+        )
         ax.text(
             x,
-            0.4,
-            " / ".join(s["id"] for s in config["indicators"] if s["parent"] == k),
+            0.61,
+            fill(name, 20),
             ha="center",
+            va="center",
+            weight="bold",
+            color=COLORS[k % len(COLORS)],
+            fontsize=11,
         )
-    ax.text(0.5, 0.1, " | ".join(labels), ha="center")
+        ax.text(
+            x,
+            0.42,
+            content,
+            ha="center",
+            va="center",
+            fontsize=9,
+            bbox={"boxstyle": "round,pad=0.8", "fc": "#F5F7F9", "ec": RULE},
+        )
+    ax.text(
+        0.5,
+        0.19,
+        "Alternatives evaluated under every indicator"
+        if en
+        else "Alternativas avaliadas em todos os indicadores",
+        ha="center",
+        fontsize=9,
+    )
+    ax.text(
+        0.5,
+        0.08,
+        "   ·   ".join(labels),
+        ha="center",
+        va="center",
+        weight="bold",
+        bbox={"boxstyle": "round,pad=0.8", "fc": "#EDF3F7", "ec": RULE},
+    )
     save("hierarchy", fig)
     fig, axes = plt.subplots(
         (len(config["indicators"]) + 1) // 2,
@@ -96,7 +226,7 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
             labels,
             np.array(r["priorities"]) * 100,
             marker="o",
-            label=(config["participants"] + ["Grupo"])[i],
+            label=(config["participants"] + ["Group" if en else "Grupo"])[i],
         )
     ax.set_ylabel("Priority (%)" if en else "Prioridade (%)")
     ax.legend()
@@ -129,7 +259,13 @@ def figures(results, matrices, performance, sensitivities, costs, config, target
                 np.array(scenario["priorities"])[:, j] * 100,
                 label=label,
             )
-        ax.axvline(group["criteria"][k] * 100, color="gray", ls="--")
+        ax.axvline(
+            group["criteria"][k] * 100,
+            color=INK,
+            ls="--",
+            lw=1,
+            label="Reference weight" if en else "Peso de referência",
+        )
         ax.set_xlabel(criteria[k] + " (%)")
         ax.set_ylabel("Priority (%)" if en else "Prioridade (%)")
         ax.legend()

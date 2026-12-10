@@ -5,33 +5,35 @@ A aplicação usa Flask no backend e HTML, CSS e JavaScript próprios, sem Strea
 sem Node e sem etapa de build do frontend. A interface é responsiva, com navegação
 lateral no desktop e navegação horizontal em telas pequenas.
 
-O motor AHP é o mesmo da CLI (`analysis.evaluate`). O adaptador HTTP fica em
+O motor AHP é o mesmo da CLI (`analysis.evaluate`). Validação de documentos não
+executa sensibilidades: importação e abertura calculam uma vez para apresentar
+resultados; salvar e listar versões apenas validam os documentos. As regras do
+manuscrito ficam em `editorial.py`, fora do motor numérico. O adaptador HTTP fica em
 `src/ahp_maize/web.py`, os arquivos visuais em `web/` e o servidor em `app.py`.
 A aplicação é local, limitada ao endereço de loopback, sem autenticação ou
 suporte de publicação para múltiplos usuários.
 
 ## Fluxo
 
-1. **Visão geral:** comece pelo `questionario.yaml`, importe a planilha do projeto,
-   envie um arquivo YAML/JSON/XLSX/XLSM ou reabra uma versão da biblioteca local.
-2. **Coleta de dados:** preencha as perguntas tipadas do YAML, os indicadores de
-   um estudo novo e confira as fontes e a caracterização importadas. Aplique os
-   participantes do YAML ao estudo aberto informando o motivo. IDs estáveis
-   preservam as respostas existentes; novos participantes começam sem respostas.
-3. **Questionários:** selecione o participante. Todas as questões são exibidas por
-   padrão, com opção A/B, escolha, intensidade de Saaty e justificativa. No estudo
-   original são 51 questões por participante. O filtro por grupo informa quantas
-   estão visíveis. As edições são mantidas na memória do navegador ao navegar;
-   não existe um botão intermediário de “aplicar respostas”.
-4. **Simulação:** escolha julgamentos registrados ou recálculo por indicadores,
-   ajuste indicadores, pesos e limites aplicáveis; informe nome e motivo e clique
-   em **Calcular cenário**. Dados incompletos ou inválidos geram erro explícito.
-5. **Resultados:** veja ranking coletivo e individual, comparação com a referência
-   ou outra versão salva, elegibilidade, pesos, consistência e sensibilidades aos
-   critérios, indicadores e participantes. As curvas e os pontos de cruzamento
-   vêm do motor Python. Os cenários complementares são identificados como tais.
-6. **Versões e arquivos:** salve rascunho/versão, baixe JSON e ranking CSV, consulte
-   origem, hash, definição congelada, alterações e participantes arquivados.
+1. **Estudo:** crie uma coleta pelo `questionario.yaml`, importe YAML/JSON/Excel
+   ou reabra uma versão. A seção **Versões, arquivos e histórico** reúne downloads,
+   origem, hashes, definição congelada, alterações e participantes arquivados.
+2. **Coleta:** navegue entre **Dados e fontes** e **Comparações**. Preencha a
+   caracterização, indicadores e fontes; selecione cada participante para registrar
+   preferências, intensidade de Saaty e justificativas. Todas as comparações ficam
+   disponíveis, com filtro por grupo (51 por participante no estudo original).
+   **Revisar e calcular** leva à identificação da versão e ao cálculo.
+3. **Resultados:** confira ranking coletivo e individual, comparação com outra
+   versão e elegibilidade. **Simular cenário** permite mudar premissas, pesos e
+   indicadores; a base do cálculo fica em **Configurações avançadas de cálculo**.
+   Pesos, sensibilidades e consistência ficam em uma seção expansível. As curvas
+   e os cruzamentos continuam vindo do motor Python.
+
+O cabeçalho oferece **Salvar rascunho** durante a coleta/edição e **Salvar versão**
+após o cálculo. Não é necessário sair da tela para salvar. As configurações de
+atualização do YAML e a reconciliação documental continuam disponíveis em seções
+identificadas; fontes, justificativas e registros originais são preservados.
+Links antigos para questionários, simulação e versões continuam funcionando.
 
 As versões locais ficam em `data/scenarios/`, ignoradas pelo Git. Uma gravação
 cria um novo arquivo sem sobrescrever versões; repetir uma gravação idêntica é
@@ -79,9 +81,11 @@ Os testes HTTP usam o cliente de testes Flask com armazenamento temporário.
 Cobrem importação, regressão do ranking, todas as questões, edição de Q51 e sua
 justificativa, cálculo, persistência sem sobrescrita, reabertura, coleta genérica
 sem Excel, mudança de participantes e entradas inválidas. Os testes científicos
-do projeto continuam validando o mesmo motor compartilhado. `node --check
+do projeto continuam validando o mesmo motor compartilhado. `node --experimental-default-type=module --check
 web/app.js` é uma verificação adicional de sintaxe para desenvolvimento; Node
-não é necessário para executar a aplicação.
+não é necessário para executar a aplicação. Quando Node está disponível,
+`tests/test_frontend.py` também renderiza os módulos de tela com snapshots HTTP
+reais e verifica questões, fontes, histórico e isolamento das edições.
 
 Documentação do framework:
 [Flask Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) e

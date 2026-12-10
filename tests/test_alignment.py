@@ -296,3 +296,24 @@ def test_required_context_is_checked_by_cli_and_scenarios(original, tmp_path, mo
     monkeypatch.setattr(pipeline, "read_excel", lambda *args: doc["data"])
     with pytest.raises(ValueError, match="obrigatória"):
         pipeline.run(ROOT / "Coleta AHP.xlsm", tmp_path / "out", ROOT / "config/study.yaml")
+
+
+def test_numeric_engine_is_independent_of_manuscript_rules(original, monkeypatch):
+    from ahp_maize import editorial
+    from ahp_maize.analysis import evaluate
+
+    def manuscript_must_not_run(*args, **kwargs):
+        raise AssertionError("O motor numérico chamou regras do manuscrito")
+
+    monkeypatch.setattr(editorial, "semantic_checks", manuscript_must_not_run)
+    result = evaluate(
+        original["data"], configuration(original), original["mode"], original["weights"]
+    )
+    np.testing.assert_allclose(
+        result["results"][-1]["priorities"],
+        [0.1813411433, 0.1560860130, 0.3366815160, 0.3258913278],
+        atol=1e-9,
+    )
+    # The application still applies editorial rules at its own entry point.
+    with pytest.raises(AssertionError, match="manuscrito"):
+        calculate(original)

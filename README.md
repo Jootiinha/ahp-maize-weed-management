@@ -80,10 +80,21 @@ A compilação gera um documento explicitamente identificado para revisão, incl
 make ui
 ```
 
-Abra http://127.0.0.1:8501. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+Abra http://127.0.0.1:8501. O fluxo principal é **Estudo → Coleta → Resultados**, com salvamento no cabeçalho e simulação a partir dos resultados. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
 
 ## Definição genérica do estudo
 
 O arquivo [questionario.yaml](questionario.yaml) na raiz define participantes, alternativas, critérios/subcritérios e perguntas de coleta. As comparações AHP são geradas automaticamente. Na interface, use **Novo estudo pelo YAML** ou envie outra definição YAML. Veja [como configurar](docs/questionario-yaml.md) e [um exemplo de outro estudo](examples/questionario_equipamentos.yaml).
 
 A coleta nova começa vazia e aceita rascunhos. Cenários salvos incluem sua definição; alterações futuras no YAML não mudam respostas anteriores. O Excel permanece como importador do formulário legado, e o artigo continua vinculado ao estudo original.
+
+### Apresentação visual das figuras
+
+Os gráficos e a hierarquia AHP seguem uma apresentação científica inspirada no
+PaperBanana: fundo branco, cores consistentes, valores nas barras, grades leves
+e legendas externas. A hierarquia mostra os nomes dos indicadores por critério.
+O gráfico de consistência inclui o limite de RC configurado.
+
+`make figures` regenera PNG (300 DPI), PDF e SVG em `outputs/figures` e copia
+os PDFs para `paper/generated/figures`. O estilo usa fontes locais, sem APIs
+externas nem dependências adicionais, e não modifica cálculos ou dados.

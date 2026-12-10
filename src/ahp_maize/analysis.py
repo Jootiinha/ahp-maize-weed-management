@@ -1,15 +1,14 @@
 """Motor numérico compartilhado pela CLI e pela interface, sem dependência de UI."""
 
-from .validation import validate_performance, saaty, eligibility
+from .validation import validate_performance, saaty, eligibility, number
 from .pairwise import matrix, convert
 from .aggregation import aggregate_hierarchy
 from .priorities import synthesize
 from .sensitivity import criteria_sensitivity, indicator_sensitivity, participant_sensitivity
-from .latex_export import semantic_checks
 from .provenance import documentary_warnings, validate_provenance, validate_reviews
 
 
-def evaluate(data, config, mode="recorded", weights=None):
+def validate_inputs(data, config, mode="recorded", weights=None):
     if mode not in {"recorded", "computed"}:
         raise ValueError("Modo inválido")
     data = dict(data)
@@ -19,6 +18,14 @@ def evaluate(data, config, mode="recorded", weights=None):
     validate_reviews(data)
     if len(data["judgments"]) != len(config["participants"]):
         raise ValueError("Quantidade de participantes incompatível")
+    weights = weights if weights is not None else config["participant_weights"]
+    weights = [number(w, "Peso do participante") for w in weights]
+    if (
+        len(weights) != len(config["participants"])
+        or any(w < 0 for w in weights)
+        or sum(weights) <= 0
+    ):
+        raise ValueError("Pesos dos participantes inválidos")
     from .definition import matrix_plan
 
     plan = matrix_plan(config)
@@ -35,9 +42,16 @@ def evaluate(data, config, mode="recorded", weights=None):
             for value in q[preferences:]:
                 if value is not None:
                     saaty(value)
+    return data, dict(config, effective_weights=weights)
+
+
+def evaluate(data, config, mode="recorded", weights=None):
+    data, config = validate_inputs(data, config, mode, weights)
+    from .definition import matrix_plan
+
+    plan = matrix_plan(config)
+    weights = config["effective_weights"]
     performance = data["performance"]
-    weights = weights or config["participant_weights"]
-    config = dict(config, effective_weights=weights)
     computed = [
         convert(v, s["benefit"], s["ordinal"])
         for v, s in zip(performance, config["indicators"], strict=True)
@@ -61,15 +75,7 @@ def evaluate(data, config, mode="recorded", weights=None):
         )["priorities"]
         for ms in matrices
     ]
-    warnings = (
-        (
-            semantic_checks(results, performance, config, all_matrices)
-            if config.get("profile", "maize") == "maize"
-            else []
-        )
-        + data.get("warnings", [])
-        + documentary_warnings(data)
-    )
+    warnings = data.get("warnings", []) + documentary_warnings(data)
     if data["reconstructed"]:
         warnings.append(
             "DEMONSTRAÇÃO RECONSTRUÍDA: não é planilha primária; Q10–Q51 computacionais, sem comprovação documental da validação individual"
