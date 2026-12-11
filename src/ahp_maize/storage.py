@@ -25,7 +25,7 @@ class StudyStore:
         with self.connection() as db:
             db.execute("PRAGMA journal_mode=WAL")
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 2:
+            if version > 3:
                 raise ValueError("Banco criado por uma versão mais recente do sistema")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS studies (
@@ -46,7 +46,10 @@ class StudyStore:
                     id TEXT PRIMARY KEY, payload TEXT NOT NULL, revision INTEGER NOT NULL,
                     updated_utc TEXT NOT NULL, workspace_id TEXT REFERENCES workspaces(id)
                 );
-                PRAGMA user_version=2;
+                CREATE TABLE IF NOT EXISTS deleted_documents (
+                    id TEXT PRIMARY KEY, deleted_utc TEXT NOT NULL
+                );
+                PRAGMA user_version=3;
             """)
 
     @contextmanager
@@ -61,6 +64,7 @@ class StudyStore:
             db.close()
 
     def _study(self, db, document):
+        self._check_deleted(db, document["id"])
         existing = db.execute(
             "SELECT study_id FROM versions WHERE id=?", (document["id"],)
         ).fetchone()
@@ -77,6 +81,7 @@ class StudyStore:
         return sid
 
     def _version(self, db, document, sid):
+        self._check_deleted(db, document["id"])
         encoded = scenarios.encode(document)
         existing = db.execute(
             "SELECT document FROM versions WHERE id=?", (document["id"],)
@@ -97,6 +102,76 @@ class StudyStore:
             sid = self._study(db, document)
             self._version(db, document, sid)
         return document["id"]
+
+    def _check_deleted(self, db, identifier):
+        if db.execute("SELECT 1 FROM deleted_documents WHERE id=?", (identifier,)).fetchone():
+            raise ConflictError("Este cenário ou versão foi excluído; atualize a lista de cenários")
+
+    def delete(self, kind, identifier, updated_utc):
+        """Remove o item confirmado e seus dependentes em uma única transação."""
+        tables = {"study": "workspaces", "version": "versions", "setup": "setup_drafts"}
+        if kind not in tables:
+            raise ValueError("Tipo de exclusão inválido")
+        removed = {"workspaces": [], "versions": [], "setups": []}
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(f"SELECT * FROM {tables[kind]} WHERE id=?", (identifier,)).fetchone()
+            if row is None:
+                raise KeyError("Item não encontrado")
+            timestamp = row["created_utc"] if kind == "version" else row["updated_utc"]
+            if updated_utc != timestamp:
+                raise ConflictError(
+                    "O item foi alterado em outra aba; atualize a lista antes de excluir"
+                )
+            if kind == "setup":
+                if row["workspace_id"]:
+                    raise ConflictError("Este cadastro já criou um cenário; atualize a lista")
+                db.execute("DELETE FROM setup_drafts WHERE id=?", (identifier,))
+                removed["setups"] = [identifier]
+            elif kind == "version":
+                if db.execute("SELECT 1 FROM workspaces WHERE base_id=?", (identifier,)).fetchone():
+                    raise ConflictError(
+                        "Esta versão está aberta como cenário; exclua o cenário pela lista"
+                    )
+                db.execute(
+                    "INSERT OR IGNORE INTO deleted_documents VALUES (?,?)", (identifier, now())
+                )
+                db.execute("DELETE FROM versions WHERE id=?", (identifier,))
+                removed["versions"] = [identifier]
+                db.execute(
+                    "DELETE FROM studies WHERE id=? AND NOT EXISTS (SELECT 1 FROM versions WHERE study_id=?) "
+                    "AND NOT EXISTS (SELECT 1 FROM workspaces WHERE study_id=?)",
+                    (row["study_id"], row["study_id"], row["study_id"]),
+                )
+            else:
+                sid = row["study_id"]
+                workspaces = db.execute(
+                    "SELECT id,base_id FROM workspaces WHERE study_id=?", (sid,)
+                ).fetchall()
+                removed["workspaces"] = [w["id"] for w in workspaces]
+                removed["versions"] = [
+                    r[0] for r in db.execute("SELECT id FROM versions WHERE study_id=?", (sid,))
+                ]
+                removed["setups"] = [
+                    r[0]
+                    for r in db.execute(
+                        "SELECT id FROM setup_drafts WHERE workspace_id IN (SELECT id FROM workspaces WHERE study_id=?)",
+                        (sid,),
+                    )
+                ]
+                document_ids = set(removed["versions"]) | {w["base_id"] for w in workspaces}
+                db.executemany(
+                    "INSERT OR IGNORE INTO deleted_documents VALUES (?,?)",
+                    [(i, now()) for i in document_ids],
+                )
+                db.execute(
+                    "DELETE FROM setup_drafts WHERE workspace_id IN (SELECT id FROM workspaces WHERE study_id=?)",
+                    (sid,),
+                )
+                db.execute("DELETE FROM workspaces WHERE study_id=?", (sid,))
+                db.execute("DELETE FROM versions WHERE study_id=?", (sid,))
+                db.execute("DELETE FROM studies WHERE id=?", (sid,))
+        return removed
 
     def register(self, document, setup=None):
         document = scenarios.decode(scenarios.encode(document))
@@ -235,6 +310,10 @@ class StudyStore:
                 doc = scenarios.decode(path.read_text(encoding="utf-8"))
                 with self.connection() as db:
                     db.execute("BEGIN IMMEDIATE")
+                    if db.execute(
+                        "SELECT 1 FROM deleted_documents WHERE id=?", (doc["id"],)
+                    ).fetchone():
+                        continue
                     sid = self._study(db, doc)
                     self._version(db, doc, sid)
                 if sid not in latest or doc["created_utc"] > latest[sid]["created_utc"]:

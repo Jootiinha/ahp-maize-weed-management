@@ -1,90 +1,112 @@
-# Revisão científica e editorial — 10/12/2026
+# Revisão científica e editorial
 
-**Atualização após recebimento da fonte:** `Coleta AHP.xlsm` foi disponibilizada durante a implementação. O adaptador `native_excel.py` lê o formulário real sem alterá-lo: 28 indicadores, 153 comparações com escolha/intensidade/justificativa, limites em Fazenda!B34:B35. Há divergências de proveniência: abas de participantes B3 e Dados!D32:D33. A fotografia permanece ausente. Os trechos abaixo sobre ausência inicial descrevem a primeira inspeção, não o estado final. O comando de análise padrão agora lê esse arquivo da raiz.
-## Inventário confirmado
+Atualização documental: 10/12/2026. Este documento reúne o estado editorial,
+as limitações e as pendências antes da submissão. Registros de resultados e
+validações anteriores não substituem uma nova execução do projeto.
 
-O artigo original foi lido integralmente e copiado sem edição para `paper/original/artigo_original.tex`. SHA-256: `17af511bbf63628661906fe19e3f33d5013f235e71013af080f799636b2f7dd7`. A cópia duplicada da raiz foi removida na limpeza do legado; a fonte original permanece em `paper/original/`. O repositório tinha o script legado, 27 registros CSV (Q01–Q09), dois CSVs derivados e seis PNGs. Matrizes e CSVs foram lidos numericamente nos testes; os gráficos legados foram tratados como artefatos, não como fonte de dados, e removidos na limpeza posterior. Não havia planilha Excel, fotografia ou registros agronômicos brutos.
+## Fontes e rastreabilidade
 
-## Divergências e correções
+- `Coleta AHP.xlsm` é a fonte primária do estudo do milho. O adaptador abre a
+  planilha somente para leitura: 28 valores de indicadores e 153 comparações, com escolha,
+  intensidade, justificativa e endereço de origem. O mapeamento está em
+  [Contrato Excel](input-schema.md). A identificação fiscal não é exportada.
+- `paper/original/artigo_original.tex` preserva o manuscrito original. O SHA-256
+  registrado na entrega anterior é
+  `17af511bbf63628661906fe19e3f33d5013f235e71013af080f799636b2f7dd7`.
+- `paper/main.tex` é a versão para revisão; tabelas, macros e figuras são geradas
+  pelo pipeline. O portal é um produto complementar, desenvolvido depois do
+  material original; sua usabilidade e seus efeitos sobre decisões reais não
+  foram avaliados.
+- `outputs/metadata/manifest.json` registra entrada, hashes, dependências,
+  configuração efetiva, pesos, avisos e arquivos da execução. Consulte esse
+  manifesto e os relatórios para identificar os resultados efetivamente usados.
 
-1. O manuscrito afirma leitura de 153 comparações; o script só lê 27 e calcula as demais. Implementados modos distintos e aviso de reconstrução. Não afirmar validação documental de Q10–Q51 sem planilha.
-2. Resumo, abstract, pesos, prioridades, RC, custos e limiares estavam escritos manualmente. Tabelas quantitativas substituídas por arquivos gerados; prioridades e parte dos resultados em prosa usam macros. Premissas e observações relatadas permanecem texto científico. A revisão integral da prosa quantitativa ainda requer planilha e autor: não tratar esta versão como final.
-3. Limiares antigos são aproximações de grade. O novo cálculo obtém todos os cruzamentos por interseções analíticas de funções afins; exporta intervalos e grades para conferência. Essa alteração está explicitada no texto.
-4. O custo detalhado do robô é 153,925 BRL/ha, enquanto a entrada legada arredonda para 153,93. O AHP mantém o indicador de entrada; não substitui silenciosamente pelo total detalhado. A diferença de 0,005 é arredondamento.
-5. Energia final do robô usa uma recarga nominal de 1,2 kWh com eficiência assumida 80%, resultando 1,5 kWh de rede e 5,4 MJ/ha. Isso é premissa de custo, não medição de consumo nem potência nominal dos motores.
-6. A vida de 2.500 ha é premissa econômica. Eficácia 95%, danos 3% e 6 h/ha são observações relatadas; sem registros brutos ou protocolo disponível, não são ensaio comparativo controlado.
-7. A fotografia referenciada não existe: substituída por nota de ausência na versão de revisão, sem imagem artificial. Inserção final depende da imagem original.
-8. Elegibilidade é verificada na base e nos cenários. Alternativas inelegíveis permanecem no diagnóstico, com alerta; não se realiza exclusão e renormalização sem decisão metodológica.
-9. Sensibilidade aos pesos dos participantes, exclusão individual, depreciação, manutenção e outros indicadores são extensões complementares. Não foram incorporadas automaticamente às conclusões originais.
-10. Coautoria proposta de Cecilia é preservada, sujeita à aprovação; não foram atribuídas novas contribuições.
+## Referência numérica registrada
 
-## Bibliografia
+A entrega anterior registrou os resultados abaixo para a planilha de SHA-256
+`8a59bee2dbfe2c02de18ff914fb9ebf2fac42eddbc989c14b8e11730d936a761`.
+Eles não foram recalculados nesta atualização documental.
 
-Seis entradas migradas para `paper/references.bib`, com chaves autor-data natbib, sem criação de DOI/ORCID. Metadados são transcritos do manuscrito. A página editorial MDPI confirmou título, autores, ano, volume e páginas de Vahdanjoo et al. (2023): https://www.mdpi.com/2624-7402/5/1/20 . O DOI de Saaty redirecionou ao editor, mas o conteúdo foi insuficiente para revisão integral. A resolução externa dos outros quatro DOIs não retornou conteúdo acessível nesta sessão; verificação bibliográfica completa permanece pendente. `others` preserva os et al. de Leinecker e Upadhyay sem inventar coautores. Não foi alegada revisão sistemática.
+| Alternativa | Prioridade agregada |
+|---|---:|
+| Química | 33,66815160% |
+| Robô | 32,58913278% |
+| Manual | 18,13411433% |
+| Mecânica | 15,60860130% |
 
-## Bloqueio editorial
+Foram registradas 44 matrizes (33 individuais e 11 agregadas), todas com
+RC <= 0,10; RC máxima de 2,24618621%. Matrizes de ordem dois são consistentes
+por construção. A igualdade registrada entre os modos `recorded` e `computed`
+não comprova coleta independente nem validade empírica dos indicadores.
 
-`paper/generated/review.json` registra alertas e hash da entrada. O PDF final exige ausência de alertas críticos e `config/editorial_review.json` com `approved: true`, `input_hash` e `config_hash` correspondentes, produzido somente após revisão humana do artigo e dos dados. Essa confirmação não é criada pelo pipeline. A versão `--draft` é explicitamente para revisão e não satisfaz aceite científico final. Não sobrescreve o original.
+## Limitações que devem acompanhar os resultados
 
-Pendências: planilha primária, seu mapeamento real, justificativas individuais, fotografia, confirmação de unidades/fontes e limites, revisão completa das afirmações condicionadas aos dados, autoria e bibliografia. Não há evidência suficiente no projeto para afirmar validação desses itens.
+- As abas dos participantes classificam Q10–Q51 como simulação; o pesquisador
+  relata validação pessoal posterior. Ambas as declarações devem ser preservadas
+  até a reconciliação documental.
+- Os valores de 95% de controle, 3% de danos e 6 h/ha do robô são observações
+  informadas, sem protocolo ou registros brutos disponíveis. Dados!D32:D33
+  classificam controle e danos como hipóteses.
+- A vida útil de 2.500 ha é premissa econômica. A recarga de 1,2 kWh com eficiência
+  assumida de 80% representa 1,5 kWh de rede e 5,4 MJ/ha; não é medição de consumo.
+- O custo detalhado do robô de 153,925 BRL/ha não substitui silenciosamente o
+  indicador de entrada de 153,93 BRL/ha.
+- Energia final não inclui fabricação/metabolismo; massa de ingrediente ativo
+  não mede toxicidade. Controle mínimo de 80% e dano máximo de 10% são limites
+  assumidos, sem validação agronômica independente.
+- Sensibilidades são cenários condicionais, sem aprovação fitossanitária.
+  Alternativas inelegíveis permanecem no diagnóstico; não há exclusão e
+  renormalização automáticas. A prioridade AHP não comprova superioridade causal.
 
-## Política de compilação atualizada
+## Compilação e revisão humana
 
-A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
+`make reproduce` verifica o lock, executa lint e testes, processa a entrada e
+compila o artigo. Requer a planilha e um compilador LaTeX disponível. O PDF
+`paper/build/artigo_cientifico.pdf` continua identificado como documento para revisão.
 
-## Correções de alinhamento entre aplicação e manuscrito
+`paper/generated/review.json` registra avisos, reconciliações e os hashes da
+entrada e do contexto. `scripts/build_paper.py` bloqueia a compilação regular
+quando `semantic_blocked` é verdadeiro. O comando
+`poetry run python scripts/build_paper.py --draft` permite inspecionar uma versão
+com incompatibilidades editoriais, após gerar os arquivos do artigo.
 
-- Novas coletas pelo YAML mantêm os limites agronômicos declarados; estudos livres
-  sem filtro indicam elegibilidade não avaliada. A vinculação ao artigo original
-  permanece separada da criação de uma nova coleta.
-- A caracterização foi ampliada de três para 23 perguntas a partir dos campos
-  não fiscais do formulário. Foram acrescentados registro e validação da origem
-  por indicador/alternativa e reconciliações documentais versionadas.
-- Os bloqueios semânticos agora incluem a ordem dos critérios, indicador dominante,
-  lideranças individuais, pesos iguais, matrizes de alternativas comuns,
-  elegibilidade e as afirmações de sensibilidade de eficácia, capacidade e custo.
-  A regressão em que o operacional passa a 53,33% agora gera alerta explícito.
-- O SHA-256 da fonte do manuscrito é registrado em `paper/claims.yaml`. Outra
-  entrada não reutiliza silenciosamente a interpretação científica do texto:
-  o relatório identifica a mudança e a compilação regular exige revisão.
-  Não se trata de aprovação científica automática ou de alteração do original.
-- O artigo passa a consumir uma tabela gerada com os estados de reconciliação.
-  As cinco divergências detectadas permanecem pendentes nesta entrega. Não foram
-  criados comprovantes, datas de validação ou registros experimentais.
+Os controles em `editorial.py` verificam lideranças, menor custo, consistência,
+ordem dos critérios, indicador dominante, pesos dos participantes, matrizes de
+alternativas comuns, elegibilidade e afirmações de sensibilidade da prosa.
+`paper/claims.yaml` identifica a entrada de referência e seu contexto; os hashes
+não identificam o arquivo LaTeX nem atestam aprovação científica. Outra entrada
+ou contexto exige revisão da prosa. Divergências documentais são expostas nos
+relatórios e no artigo, mas não bloqueiam por si sós a compilação técnica.
 
-Essas mudanças corrigem mecanismos de coleta e controle; a conciliação factual
-entre o conteúdo original do Excel e os relatos do pesquisador continua dependendo
-de documentação fornecida pelos responsáveis.
+O build não exige arquivo externo de aprovação editorial. Compilar, passar nos
+testes ou registrar uma reconciliação não equivale à aprovação científica.
 
-A caracterização declarativa é lida por um único adaptador compartilhado pela CLI e pela interface. Campos obrigatórios ausentes impedem resultados completos; a importação pela interface permite continuar como rascunho.
+## Pendências antes da submissão
 
-## Inclusão do portal no artigo
+1. Reconciliar B3 das três abas de participantes e Dados!D32:D33 com os relatos
+   posteriores. Na interface, registrar decisão, responsável, data e evidência
+   em **Reconciliação documental**, sem alterar a fonte primária.
+2. Disponibilizar a fotografia original. O artigo indica sua ausência; não deve
+   receber uma imagem experimental inventada.
+3. Confirmar fontes do cenário químico, equivalência das operações, unidades,
+   limites de elegibilidade e adequação agronômica das comparações.
+4. Conferir integralmente as seis referências de `paper/references.bib`.
+   O registro anterior de conferência editorial de Vahdanjoo et al. (2023) não
+   foi revalidado nesta atualização. A checagem completa das demais referências
+   permanece pendente; listas de autores abreviadas não devem ser completadas
+   por suposição. Não há DOI, ORCID ou publicação do próprio projeto confirmados.
+5. Revisar metodologia, interpretação, prosa quantitativa e conclusões com os
+   responsáveis; confirmar a coautoria proposta de Cecilia Toledo Hernandez.
+   Consentimento relatado não comprova aprovação ética institucional.
+6. Definir o licenciamento de código, dados, manuscrito e fotografia com os
+   titulares, conforme a pendência registrada em `LICENSE`.
+7. Conferir os arquivos efetivamente publicados e as execuções no GitHub antes
+   de declarar reprodução remota. Esta atualização documental não verificou CI
+   remoto nem realizou publicação.
 
-A subseção 3.5, “Implementação computacional e portal web”, descreve a execução
-local, Python/Flask, a interface HTML/CSS/JavaScript, as bibliotecas científicas,
-o gerenciamento de dependências por Poetry e o motor AHP compartilhado com a CLI.
-Explica a definição YAML, importação/coleta, modos recorded/computed, indicadores,
-comparações, rastreabilidade, versões JSON e reconciliação documental.
+## Verificação técnica
 
-Foi incluído um diagrama vetorial do fluxo funcional, construído diretamente em
-LaTeX, e indicada a URL https://github.com/Jootiinha/ahp-maize-weed-management.
-As declarações de disponibilidade remetem à subseção e condicionam a identificação
-da versão disponibilizada à conferência dos arquivos efetivamente publicados.
-A consulta externa ao endereço não retornou conteúdo acessível nesta sessão;
-não foi afirmada a publicação remota destas alterações locais.
-
-A declaração de uso de IA também registra assistência na implementação do portal e nos testes.
-
-A cronologia é explícita: o portal foi desenvolvido após o material original, e
-a planilha continua como fonte primária dos resultados apresentados. A conclusão
-identifica o portal como produto complementar e registra que usabilidade e efeitos
-sobre decisões reais não foram avaliados. Não foram alterados dados, equações,
-resultados, conclusões agronômicas, autoria ou referências bibliográficas.
-O espaçamento entre as referências foi ajustado para evitar uma página final contendo
-somente as últimas linhas de uma referência, mantendo o template de duas colunas.
-
-Validação desta inclusão: os dois checks editoriais de bibliografia/tabelas
-dinâmicas e preservação do original passaram. O PDF compilou com referências
-resolvidas e foi conferido visualmente, com sete páginas. O pacote Overleaf final
-foi extraído em diretório temporário e compilado de forma independente, sem
-executar Python no pacote e sem citações/referências indefinidas ou caixas excedentes.
+Para uma nova entrega, execute `make reproduce` e confira o PDF, os avisos e o
+manifesto. Extraia e compile `paper/build/overleaf_artigo_cientifico.zip`
+separadamente, sem executar Python no pacote. Registre os resultados dessa
+execução; relatos anteriores de sucesso não atestam o estado de uma nova versão.

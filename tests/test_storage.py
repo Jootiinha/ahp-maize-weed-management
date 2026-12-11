@@ -2,6 +2,7 @@
 
 import copy
 import sqlite3
+import uuid
 
 import pytest
 
@@ -236,3 +237,154 @@ def test_scenario_list_distinguishes_simulation_and_later_edits(tmp_path):
     assert reopened["document"] == computed["document"]
     assert reopened["result"] == computed["result"]
     assert reopened["edit"]["answers"]["local"] == "Novo contexto"
+
+
+def test_delete_study_removes_linked_data_and_preserves_other_studies(tmp_path):
+    app = create_app(tmp_path)
+    client = app.test_client()
+    store = app.extensions["study_store"]
+    setup = store.save_setup({"title": "Cadastro vinculado"})
+    doc = scenarios.new_study(definition())
+    working = store.register(doc, setup)
+    store.save_version(doc)
+    revised = copy.deepcopy(doc)
+    revised.update(id=str(uuid.uuid4()), parent_id=doc["id"])
+    latest = store.finalize(working["storage"], doc["id"], revised)
+    old_workspace = store.register(doc)
+    other = store.register(scenarios.new_study(definition()))
+    store.save_version(other["document"])
+    unrelated_setup = store.save_setup({"title": "Preservar"})
+    response = client.post(
+        "/api/delete",
+        json={
+            "kind": "study",
+            "id": latest["storage"]["workspace_id"],
+            "updated_utc": latest["storage"]["updated_utc"],
+        },
+        headers=HEADERS,
+    )
+    assert response.status_code == 200, response.json
+    assert set(response.json["deleted"]["workspaces"]) == {
+        latest["storage"]["workspace_id"],
+        old_workspace["storage"]["workspace_id"],
+    }
+    assert set(response.json["deleted"]["versions"]) == {doc["id"], revised["id"]}
+    assert response.json["deleted"]["setups"] == [setup["id"]]
+    assert store.workspace(other["storage"]["workspace_id"]) == other
+    assert store.version(other["document"]["id"]) == other["document"]
+    assert store.setup(unrelated_setup["id"])["payload"] == {"title": "Preservar"}
+    assert client.post("/api/save", json={"document": revised}, headers=HEADERS).status_code == 409
+    assert client.get(f"/api/studies/{latest['storage']['workspace_id']}").status_code == 404
+    with sqlite3.connect(store.path) as db:
+        assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+        assert not db.execute("PRAGMA foreign_key_check").fetchall()
+    restarted = create_app(tmp_path).test_client().get("/api/bootstrap").json
+    assert len(restarted["studies"]) == len(restarted["saved"]) == len(restarted["setups"]) == 1
+
+
+def test_delete_historical_version_and_legacy_restart_do_not_restore_it(tmp_path):
+    legacy = tmp_path / "legacy"
+    legacy.mkdir()
+    doc = scenarios.new_study(definition())
+    path = scenarios.save(doc, legacy)
+    original = path.read_bytes()
+    store = StudyStore(tmp_path / "test.sqlite3")
+    assert store.migrate_legacy(legacy) == []
+    working = store.workspace(store.listing()[0][0]["id"])
+    with pytest.raises(ConflictError, match="aberta"):
+        store.delete("version", doc["id"], doc["created_utc"])
+    revised = copy.deepcopy(doc)
+    revised.update(id=str(uuid.uuid4()), parent_id=doc["id"])
+    latest = store.finalize(working["storage"], doc["id"], revised)
+    removed = store.delete("version", doc["id"], doc["created_utc"])
+    assert removed == {"versions": [doc["id"]], "workspaces": [], "setups": []}
+    assert store.version(revised["id"]) == revised
+    assert store.workspace(latest["storage"]["workspace_id"]) == latest
+    assert store.migrate_legacy(legacy) == []
+    assert path.read_bytes() == original
+    with pytest.raises(KeyError):
+        store.version(doc["id"])
+    scenarios.save(revised, legacy)
+    store.delete("study", latest["storage"]["workspace_id"], latest["storage"]["updated_utc"])
+    store = StudyStore(store.path)
+    assert store.migrate_legacy(legacy) == []
+    assert store.listing() == ([], [])
+    assert path.read_bytes() == original
+
+
+def test_delete_setup_and_conflicts_preserve_data(tmp_path):
+    store = StudyStore(tmp_path / "test.sqlite3")
+    setup = store.save_setup({"title": "Rascunho"})
+    original = store.setups()[0]
+    store.save_setup({"title": "Editado"}, setup)
+    with pytest.raises(ConflictError):
+        store.delete("setup", setup["id"], original["updated_utc"])
+    current = store.setups()[0]
+    assert store.delete("setup", setup["id"], current["updated_utc"])["setups"] == [setup["id"]]
+    assert store.setups() == []
+    with pytest.raises(ConflictError):
+        store.save_setup({"title": "Aba antiga"}, setup)
+    doc = scenarios.new_study(definition())
+    working = store.register(doc)
+    store.autosave(working["storage"], doc["id"], {"name": "Alterado em outra aba"})
+    with pytest.raises(ConflictError):
+        store.delete("study", working["storage"]["workspace_id"], working["storage"]["updated_utc"])
+    assert (
+        store.workspace(working["storage"]["workspace_id"])["edit"]["name"]
+        == "Alterado em outra aba"
+    )
+
+
+def test_delete_failure_rolls_back_dependents_and_tombstones(tmp_path):
+    store = StudyStore(tmp_path / "test.sqlite3")
+    doc = scenarios.new_study(definition())
+    setup = store.save_setup({"title": "Vinculado"})
+    working = store.register(doc, setup)
+    store.save_version(doc)
+    with store.connection() as db:
+        db.execute(
+            "CREATE TRIGGER fail_delete BEFORE DELETE ON studies BEGIN SELECT RAISE(ABORT, 'disk failure'); END"
+        )
+    with pytest.raises(sqlite3.IntegrityError, match="disk failure"):
+        store.delete("study", working["storage"]["workspace_id"], working["storage"]["updated_utc"])
+    assert store.workspace(working["storage"]["workspace_id"]) == working
+    assert store.version(doc["id"]) == doc
+    with store.connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM deleted_documents").fetchone()[0] == 0
+        assert (
+            db.execute(
+                "SELECT workspace_id FROM setup_drafts WHERE id=?", (setup["id"],)
+            ).fetchone()[0]
+            == working["storage"]["workspace_id"]
+        )
+
+
+def test_delete_http_boundary_and_missing_items(tmp_path):
+    app = create_app(tmp_path)
+    client = app.test_client()
+    setup = client.post("/api/setup", json={"payload": {"title": "Teste"}}, headers=HEADERS).json
+    entry = client.get("/api/bootstrap").json["setups"][0]
+    request = {"kind": "setup", "id": setup["setup"]["id"], "updated_utc": entry["updated_utc"]}
+    assert client.post("/api/delete", json=request).status_code == 403
+    assert (
+        client.post(
+            "/api/delete", json=request, headers={**HEADERS, "Origin": "https://other.example"}
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post("/api/delete", json={**request, "id": "invalid"}, headers=HEADERS).status_code
+        == 404
+    )
+    assert (
+        client.post("/api/delete", json={**request, "kind": "unknown"}, headers=HEADERS).status_code
+        == 400
+    )
+    assert (
+        client.post(
+            "/api/delete", json={**request, "updated_utc": None}, headers=HEADERS
+        ).status_code
+        == 409
+    )
+    assert client.post("/api/delete", json=request, headers=HEADERS).status_code == 200
+    assert client.post("/api/delete", json=request, headers=HEADERS).status_code == 404

@@ -194,6 +194,19 @@ def create_app(
         body = request.get_json()
         return jsonify(setup=store.save_setup(body["payload"], body.get("setup")))
 
+    @app.post("/api/delete")
+    def delete_item():
+        body = request.get_json() or {}
+        try:
+            identifier = str(uuid.UUID(body.get("id", "")))
+        except (ValueError, AttributeError, TypeError):
+            abort(404)
+        try:
+            removed = store.delete(body.get("kind"), identifier, body.get("updated_utc"))
+        except KeyError:
+            abort(404, "Item não encontrado; atualize a lista de cenários")
+        return jsonify(deleted=removed)
+
     @app.get("/api/setups/<identifier>")
     def get_setup(identifier):
         try:

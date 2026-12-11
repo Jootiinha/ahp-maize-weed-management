@@ -2,7 +2,7 @@
 import { state, clone, payload, initialize } from "./state.js";
 import { $, $$, esc, num, button, needStudy } from "./ui.js";
 import { api } from "./api.js";
-import { overview, scenarioList, scenarioRows } from "./study.js";
+import { overview, scenarioList, scenarioRows, scenarioEntries } from "./study.js";
 import { collect, questionnaires } from "./collection.js";
 import { simulation } from "./simulation.js";
 import { results } from "./results.js";
@@ -252,10 +252,67 @@ function download(filename, content, type) {
 async function refreshLibrary() {
   state.bootstrap = await api("bootstrap");
 }
+
+async function confirmDeletion(entry) {
+  const dialog = $("#delete-dialog");
+  $("#delete-title").textContent = entry.historical
+    ? "Excluir versão salva?"
+    : entry.kind === "setup" ? "Excluir cadastro?" : "Excluir cenário?";
+  $("#delete-description").textContent = entry.historical
+    ? `A versão “${entry.name}” será removida. As demais versões e cenários serão preservados.`
+    : entry.kind === "setup"
+      ? `O cadastro em andamento “${entry.name}” será removido.`
+      : `O cenário “${entry.name}”, sua coleta e todas as versões vinculadas serão removidos, inclusive cópias abertas de suas versões.`;
+  dialog.returnValue = "";
+  dialog.showModal();
+  return new Promise((resolve) => {
+    $("#cancel-delete").onclick = () => dialog.close("cancel");
+    $("#confirm-delete").onclick = () => dialog.close("delete");
+    dialog.onclose = () => resolve(dialog.returnValue === "delete");
+  });
+}
+
+function forgetDeleted(removed) {
+  for (const wid of removed.workspaces) localStorage.removeItem(`ahp:recovery:${wid}`);
+  if (removed.workspaces.includes(localStorage.getItem("ahp:last-workspace")))
+    localStorage.removeItem("ahp:last-workspace");
+  if (removed.setups.includes(localStorage.getItem("ahp:last-setup")))
+    localStorage.removeItem("ahp:last-setup");
+  try {
+    const recovery = JSON.parse(localStorage.getItem("ahp:setup-recovery") || "null");
+    if (removed.setups.includes(recovery?.setup?.id)) localStorage.removeItem("ahp:setup-recovery");
+  } catch { /* Preserve recovery data that cannot be identified. */ }
+  const deletedSnapshot = (snapshot) => snapshot && (
+    removed.workspaces.includes(snapshot.storage?.workspace_id) ||
+    removed.versions.includes(snapshot.document.id)
+  );
+  if (deletedSnapshot(state.snapshot)) {
+    autosaver.reset();
+    state.snapshot = null;
+    state.edit = null;
+    state.recovery = null;
+    state.dirty = false;
+    state.unsaved = false;
+    autoStatus("saved");
+  }
+  if (deletedSnapshot(state.reference)) state.reference = null;
+  if (deletedSnapshot(state.comparison)) state.comparison = null;
+  if (removed.setups.includes(state.setup?.id)) {
+    setupSaver.reset();
+    state.setup = null;
+    state.builder = null;
+    state.setupRecovery = null;
+    autoStatus("saved");
+  }
+}
 document.addEventListener("click", async (event) => {
   const btn = event.target.closest("[data-action]");
   if (!btn) return;
   const name = btn.dataset.action;
+  const deleting = name === "delete-scenario"
+    ? scenarioEntries().find((entry) => entry.id === btn.dataset.id)
+    : null;
+  if (name === "delete-scenario" && (!deleting || !(await confirmDeletion(deleting)))) return;
   const navigation = {
     home: "inicio",
     collect: "coleta",
@@ -289,6 +346,25 @@ document.addEventListener("click", async (event) => {
   )
     return;
   await action(async () => {
+    if (deleting) {
+      if (!(await autosaver.flush()) || !(await setupSaver.flush()))
+        throw new Error("Não foi possível salvar as edições pendentes. Resolva o salvamento antes de excluir.");
+      try {
+        const response = await api("delete", {
+          kind: deleting.historical ? "version" : deleting.kind === "setup" ? "setup" : "study",
+          id: deleting.version_id || deleting.id,
+          updated_utc: deleting.updated_utc,
+        });
+        forgetDeleted(response.deleted);
+      } catch (error) {
+        if (error.status === 409 || error.status === 404) await refreshLibrary();
+        throw error;
+      }
+      await refreshLibrary();
+      render();
+      notify(deleting.historical ? "Versão excluída." : deleting.kind === "setup" ? "Cadastro excluído." : "Cenário excluído.");
+      return;
+    }
     if (
       ["calculate", "draft", "save", "collection", "roster"].includes(name) &&
       state.snapshot?.storage &&

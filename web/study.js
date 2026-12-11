@@ -46,7 +46,7 @@ const normalized = (text) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-function entries() {
+export function scenarioEntries() {
   const studies = (state.bootstrap?.studies || []).map((s) => ({
     ...s,
     kind: s.has_result ? (s.pending ? "pending" : "simulated") : "draft",
@@ -81,21 +81,25 @@ export function scenarioRows() {
     simulated: "Simulado",
     pending: "Simulado · dados alterados",
   };
-  const filtered = entries().filter(
+  const filtered = scenarioEntries().filter(
     (s) =>
       (!state.scenarioFilter || s.kind === state.scenarioFilter) &&
       normalized(`${s.name} ${s.title}`).includes(
         normalized(state.scenarioQuery),
       ),
   );
-  if (!filtered.length)
-    return '<p class="muted">Nenhum cenário encontrado.</p>';
-  return filtered
-    .map(
-      (s) =>
-        `<article class="version" data-scenario-id="${esc(s.id)}"><div><h2>${esc(s.name)}</h2><p class="hint">${labels[s.kind]}${s.historical ? " · Versão salva" : ""} · ${new Date(s.updated_utc).toLocaleString("pt-BR")}</p></div><div class="actions">${s.historical ? button(s.has_result ? "Ver simulação" : "Abrir rascunho", "open", s.has_result, `data-id="${esc(s.version_id)}"`) : s.kind === "setup" ? button("Continuar cadastro", "open-setup", false, `data-id="${esc(s.id)}"`) : button("Abrir cenário", "open-study", false, `data-id="${esc(s.id)}"`) + button("Simular", "run-scenario", false, `data-id="${esc(s.id)}"`) + (s.has_result ? button(s.pending ? "Ver última simulação" : "Ver simulação", "view-simulation", true, `data-id="${esc(s.id)}"`) : "")}</div></article>`,
-    )
-    .join("");
+  const rows = filtered.map((s) => {
+    const date = new Date(s.updated_utc);
+    const actions = s.historical
+      ? button(s.has_result ? "Ver simulação" : "Abrir rascunho", "open", s.has_result, `data-id="${esc(s.version_id)}"`)
+      : s.kind === "setup"
+        ? button("Continuar cadastro", "open-setup", false, `data-id="${esc(s.id)}"`)
+        : button("Abrir", "open-study", false, `data-id="${esc(s.id)}"`) +
+          button("Simular", "run-scenario", false, `data-id="${esc(s.id)}"`) +
+          (s.has_result ? button(s.pending ? "Ver última simulação" : "Ver simulação", "view-simulation", true, `data-id="${esc(s.id)}"`) : "");
+    return `<tr data-scenario-id="${esc(s.id)}"><th scope="row"><strong>${esc(s.name)}</strong>${s.title && s.title !== s.name ? `<small>${esc(s.title)}</small>` : ""}${s.historical ? '<small>Versão anterior salva</small>' : ""}</th><td><span class="badge ${s.kind === "pending" || s.kind === "setup" ? "amber" : s.kind === "simulated" ? "green" : ""}">${labels[s.kind]}</span></td><td class="scenario-date"><time datetime="${esc(s.updated_utc)}">${date.toLocaleDateString("pt-BR")}<small>${date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></time></td><td><div class="scenario-actions">${actions}<button class="danger" data-action="delete-scenario" data-id="${esc(s.id)}" aria-label="Excluir ${s.historical ? "versão" : s.kind === "setup" ? "cadastro" : "cenário"} ${esc(s.name)}">Excluir</button></div></td></tr>`;
+  }).join("");
+  return `<div class="scenario-count">${filtered.length} ${filtered.length === 1 ? "item encontrado" : "itens encontrados"}</div><div class="table-wrap scenario-table-wrap" role="region" aria-label="Lista de cenários" tabindex="0"><table class="scenario-table"><caption class="sr-only">Cenários, cadastros e versões salvas</caption><thead><tr><th scope="col">Cenário</th><th scope="col">Situação</th><th scope="col">Atualizado em</th><th scope="col">Ações</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="scenario-empty">Nenhum cenário encontrado. Ajuste os filtros ou cadastre um cenário.</td></tr>'}</tbody></table></div>`;
 }
 export function scenarioList() {
   return (
@@ -104,7 +108,7 @@ export function scenarioList() {
       "Abra um cenário, continue um cadastro ou consulte uma simulação salva.",
       button("Cadastrar cenário", "new", true),
     ) +
-    `<div class="toolbar"><label>Buscar cenário<input id="scenario-search" type="search" value="${esc(state.scenarioQuery)}" placeholder="Nome do cenário"></label><label>Situação<select id="scenario-status">${[
+    `<div class="toolbar scenario-toolbar"><label>Buscar cenário<input id="scenario-search" type="search" value="${esc(state.scenarioQuery)}" placeholder="Nome do cenário"></label><label>Situação<select id="scenario-status">${[
       ["", "Todas"],
       ["setup", "Cadastro em andamento"],
       ["draft", "Não simulado"],

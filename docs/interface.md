@@ -36,6 +36,14 @@ situação: cadastro em andamento, não simulado, simulado e dados alterados ap�
 simulação. É possível abrir o cenário, preparar uma execução ou ver a simulação
 salva. Versões anteriores continuam na mesma lista, sem duplicar a versão atual.
 
+A listagem usa uma tabela com nome, situação, atualização e ações, mantendo busca
+e filtros. **Excluir** pede confirmação: no cenário atual, remove a coleta, suas
+versões e as áreas de trabalho vinculadas; em uma versão anterior, remove apenas
+aquela versão; em um cadastro em andamento, remove apenas o cadastro. A exclusão
+é permanente no banco local, preserva outros cenários e não altera planilhas,
+JSON originais ou downloads. Itens excluídos não são restaurados pela migração de
+JSON ao reiniciar. Se o item mudar em outra aba, atualize a lista antes de excluir.
+
 O cadastro e a coleta mantêm salvamento automático e retomada após recarga.
 O cabeçalho distingue **Aguardando salvamento**, **Salvando**, **Salvo automaticamente**,
 falha e conflito. Navegar para outro cenário aguarda a gravação pendente; uma
@@ -107,7 +115,7 @@ poetry run python main.py --input caminho/versao-exportada.json --output outputs
 
 O modo e os pesos salvos são usados por padrão. `--mode` e `--weights` permitem
 substituições explícitas. Rascunhos incompletos não podem ser usados para gerar
-resultados científicos. A definição é congelada em cada versão; alterações no
+resultados científicos. A definição é congelada em cada versão; alterações em
 uma definição não modificam respostas anteriores. Estudos genéricos exportados
 usam os controles internos e não precisam de YAML. `--config` continua disponível
 para controles numéricos específicos. A [importação YAML](questionario-yaml.md)
@@ -120,8 +128,9 @@ Cobrem importação, regressão do ranking, todas as questões, edição de Q51 
 justificativa, cálculo, persistência sem sobrescrita, reabertura, coleta genérica
 sem Excel/YAML, SQLite, reinício/retomada, migração de JSON, versões imutáveis,
 conflitos de revisão, falhas de gravação, mudança de participantes e entradas inválidas. Os testes científicos
-do projeto continuam validando o mesmo motor compartilhado. `node --experimental-default-type=module --check
-web/app.js` é uma verificação adicional de sintaxe para desenvolvimento; Node
+do projeto continuam validando o mesmo motor compartilhado.
+`node --experimental-default-type=module --check web/app.js` é uma verificação
+adicional de sintaxe para desenvolvimento; Node
 não é necessário para executar a aplicação. Quando Node está disponível,
 `tests/test_frontend.py` também renderiza os módulos de tela com snapshots HTTP
 reais e verifica questões, fontes, histórico e isolamento das edições.
@@ -164,7 +173,8 @@ Uma nova coleta não recebe autorização automática para reescrever o artigo d
 referência. Os bloqueios verificam ordem dos critérios, indicador de maior peso,
 lideranças individuais/coletiva, igualdade dos pesos, matrizes de alternativas
 comuns, elegibilidade, consistência e as três afirmações de sensibilidade da
-prosa. A fonte do manuscrito é identificada por SHA-256 em `paper/claims.yaml`.
+prosa. A entrada de referência do manuscrito é identificada por SHA-256 em
+`paper/claims.yaml`; esse hash não identifica o arquivo LaTeX.
 Uma entrada diferente exige revisão da prosa; a compilação regular é bloqueada,
 mas resultados e a compilação explícita `--draft` continuam disponíveis.
-Os hashes da fonte e do contexto (hierarquia, controles e premissas) não são aprovação científica e não são atualizados automaticamente.
+Os hashes da entrada e do contexto (hierarquia, controles e premissas) não são aprovação científica e não são atualizados automaticamente.

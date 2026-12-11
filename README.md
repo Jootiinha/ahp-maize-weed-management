@@ -4,7 +4,7 @@ Projeto computacional do estudo de caso quantitativo exploratório em Lorena/SP,
 
 Autor correspondente: João Carlos Romero Monteiro — joaocrm@id.uff.br; joaocrmonteiro@gmail.com. Orientação e coautoria proposta: Cecilia Toledo Hernandez — ctoledo@id.uff.br; participação na autoria sujeita à aprovação da docente.
 
-**Estado atual:** a planilha `Coleta AHP.xlsm` foi processada diretamente, com 153 comparações e 44 matrizes. O fluxo integral e a compilação funcionam. O PDF é uma versão para revisão: faltam fotografia, reconciliação de classificações da fonte, confirmação bibliográfica completa e aprovação científica dos autores. Veja [revisão](docs/revisao.md) e [mapeamento](docs/input-schema.md).
+**Estado do estudo:** a planilha `Coleta AHP.xlsm` contém 153 comparações, usadas para formar 44 matrizes na análise individual e agregada. O PDF é uma versão para revisão: faltam fotografia, reconciliação de classificações da fonte, confirmação bibliográfica completa e aprovação científica dos autores. Veja [revisão](docs/revisao.md) e [mapeamento](docs/input-schema.md). Resultados e verificações de uma nova execução devem ser conferidos no manifesto e nos relatórios gerados.
 
 ## Instalação e execução
 
@@ -43,7 +43,6 @@ Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os
 - `src/ahp_maize/`: configuração, leitura Excel, validação, matemática AHP, sensibilidade, gráficos, exportação e pipeline.
 - `config/study.yaml`: limite RC e cenários de sensibilidade; `questionario.yaml`: coleta e hierarquia; `config/excel.yaml`: adaptador legado; `paper/claims.yaml`: expectativas do texto em revisão.
 - `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
-- `data/processed/`: reconstrução explícita para demonstração.
 - `outputs/` (resultados da análise solicitada): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
 - `paper/original/`: original preservado; `paper/main.tex`: versão em revisão com resultados dinâmicos; `paper/generated/`: tabelas, figuras e macros; `paper/build/`: PDF e ZIP.
 - `tests/`: testes sintéticos e regressão do legado; `.github/workflows/`: checks e reprodução primária (falha se os insumos estiverem ausentes).
@@ -67,11 +66,11 @@ Use `CITATION.cff` para citar o software. Não há DOI, ORCID nem publicação e
 
 Repositório: https://github.com/Jootiinha/ahp-maize-weed-management . Licenciamento de código/dados/manuscrito ainda exige escolha do titular; veja `LICENSE`.
 
-## Política de compilação atualizada
+## Compilação e revisão científica
 
-A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
+A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Incompatibilidades de resultados, entrada ou contexto com a referência de `paper/claims.yaml` bloqueiam a compilação regular e permitem inspeção com `--draft`. O build não exige arquivo externo de aprovação editorial; a submissão científica exige revisão humana das pendências registradas.
 
-`--consistency-limit` altera o limite de RC e `--sensitivity-points` a resolução da grade; os valores efetivos são registrados no manifesto. Para texto e gráficos científicos prontos para submissão, conferir as pendências em `docs/entrega.md`.
+`--consistency-limit` altera o limite de RC e `--sensitivity-points` a resolução da grade; os valores efetivos são registrados no manifesto. Antes da submissão, confira as [pendências científicas e os critérios de verificação](docs/revisao.md).
 
 ## Interface gráfica para cenários
 
