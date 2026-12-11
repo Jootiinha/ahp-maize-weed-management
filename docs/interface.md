@@ -13,42 +13,43 @@ manuscrito ficam em `editorial.py`, fora do motor numérico. O adaptador HTTP fi
 A aplicação é local, limitada ao endereço de loopback, sem autenticação ou
 suporte de publicação para múltiplos usuários.
 
-## Cadastro e coleta guiada
+## Fluxo do portal
 
-A tela inicial não carrega estudos, perguntas ou respostas de demonstração e não
-oferece importação automática da planilha do projeto. Use **Cadastrar estudo**
-para transcrever sua estrutura do Excel. As perguntas adicionais guardam o
-contexto; as comparações AHP são geradas a partir dos critérios/indicadores e
-recebem as respostas manuais de cada participante. O modo inicial mantém os
-julgamentos registrados: não calcula respostas no lugar dos usuários.
-A importação de arquivos existentes é apenas um acesso opcional recolhido.
+A navegação principal tem **Cenário**, **Simulação** e **Todos os cenários**.
 
+1. Em **Cenário → Cadastrar cenário**, informe a identificação, participantes,
+   alternativas, critérios, indicadores e perguntas. O cadastro começa vazio e
+   é salvo automaticamente. Depois preencha os dados e as respostas pela coleta
+   guiada, com acesso ao formulário completo quando necessário.
+2. Em **Simulação**, informe nome e descrição e clique em **Executar simulação**.
+   A tela informa quantos campos de coleta estão pendentes; a validação definitiva
+   é feita pelo backend. Base do cálculo, indicadores, pesos e limites ficam em
+   **Configurações avançadas**. O cálculo salva uma versão imutável.
+3. Em **Dados da simulação**, consulte ranking, elegibilidade e resultados por
+   participante. **Dados usados nesta simulação** mostra os indicadores, respostas,
+   pesos, justificativas, fontes e evidências da versão calculada. Edições posteriores
+   permanecem no rascunho e não substituem os dados apresentados nessa seção.
 
-1. **Estudo → Cadastrar estudo:** informe nome, objetivo, descrição e responsável.
-   Cadastre participantes/pesos, alternativas, critérios e indicadores. Para cada
-   indicador, informe unidade, preferência (menor/maior) e escala positiva ou
-   ordenada. Perguntas adicionais aceitam texto, número, lista e sim/não.
-   As comparações AHP são geradas automaticamente, sem editar YAML.
-2. **Coleta:** preencha uma pergunta de contexto por vez; depois percorra os
-   indicadores, registrando os valores de cada alternativa e suas fontes,
-   premissas e evidências. As comparações são apresentadas uma a uma por
-   participante; **Mostrar todas as comparações** mantém o formulário completo.
-   Os dados importados, fontes originais e reconciliação ficam disponíveis em
-   **Consultar dados completos, fontes originais e reconciliação**.
-3. **Resultados:** em **Revisar e calcular**, informe nome e motivo da análise.
-   O cálculo salva automaticamente uma versão imutável. Confira ranking,
-   elegibilidade e comparação com outras versões; simulação e detalhes de
-   sensibilidade continuam acessíveis a partir dos resultados.
+**Todos os cenários** reúne cenários atuais, cadastros em andamento e versões
+anteriores salvas. Permite busca pelo nome (sem distinguir acentos) e filtro por
+situação: cadastro em andamento, não simulado, simulado e dados alterados após a
+simulação. É possível abrir o cenário, preparar uma execução ou ver a simulação
+salva. Versões anteriores continuam na mesma lista, sem duplicar a versão atual.
 
-O cadastro em andamento e a coleta são salvos automaticamente após uma breve
-pausa na edição. O cabeçalho distingue **Aguardando salvamento**, **Salvando**,
-**Salvo automaticamente**, falha e conflito. Informações incompletas permanecem
-como rascunho e não são tratadas como resultado científico.
+O cadastro e a coleta mantêm salvamento automático e retomada após recarga.
+O cabeçalho distingue **Aguardando salvamento**, **Salvando**, **Salvo automaticamente**,
+falha e conflito. Navegar para outro cenário aguarda a gravação pendente; uma
+falha não é tratada como salvamento concluído. Informações incompletas permanecem
+como rascunho e não produzem resultados científicos.
 
-A biblioteca **Estudos neste computador** permite continuar cadastros e coletas.
-Ao recarregar, a aplicação retoma o último estudo ou cadastro deste navegador.
-**Duplicar estrutura** cria outro estudo com a mesma definição e coleta vazia;
-não reinterpreta respostas existentes em uma hierarquia diferente.
+As perguntas adicionais guardam o contexto. As comparações AHP são geradas a
+partir dos critérios e indicadores e recebem as respostas manuais de cada
+participante. O modo inicial mantém os julgamentos registrados. A importação de
+arquivos existentes fica em um acesso secundário de **Todos os cenários**.
+
+**Duplicar estrutura**, em **Estrutura e opções do cenário**, inicia outro cenário
+com a mesma definição e coleta vazia. Fontes originais, reconciliação documental,
+arquivos e histórico continuam disponíveis nas seções de detalhe.
 
 ## SQLite, versões e recuperação
 

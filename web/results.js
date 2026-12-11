@@ -36,12 +36,14 @@ export function results() {
     ...r.results.flatMap((p) => p.matrices.map((m) => m.cr)),
   );
   let html = heading(
-    "Resultados e sensibilidade",
+    "Dados da simulação",
     "Prioridades relativas do AHP, calculadas com os dados desta versão.",
-    button("Simular cenário", "simulate", true),
+    button("Executar outra simulação", "simulate", true),
   );
   html += `<div class="grid three spaced">${metric("Maior prioridade", esc(c.alternatives[sorted[0][1]]), pct(sorted[0][0]))}${metric("Maior razão de consistência", pct(maxCR), maxCR <= c.consistency_limit ? "Dentro do limite configurado" : "Revisão dos julgamentos necessária")}${metric("Elegibilidade", Object.keys(c.eligibility).length ? `${r.eligible.filter(Boolean).length} / ${c.alternatives.length}` : "Não avaliada", Object.keys(c.eligibility).length ? "Verificação dos limites da versão" : "Sem filtro configurado")}</div>`;
   html += warnings(r.warnings);
+  html += `<div class="actions">${button("Todos os cenários", "scenarios")}${button("Arquivos e histórico", "files")}</div>`;
+  html += simulationData();
   html += `<div class="grid two">${card("Ranking coletivo", bars(collective.priorities, c.alternatives))}${card(
     "Comparação com a referência",
     table(
@@ -200,4 +202,87 @@ export function results() {
     )}</details>`,
   );
   return html + "</details>";
+}
+
+function simulationData() {
+  const { document: d, config: c, questions, sources = [] } = state.snapshot;
+  const value = (v) =>
+    v == null
+      ? "—"
+      : typeof v === "boolean"
+        ? v
+          ? "Sim"
+          : "Não"
+        : typeof v === "number"
+          ? num(v, 4)
+          : esc(v);
+  const indicators = table(
+    ["Indicador", "Unidade", ...c.alternatives],
+    c.indicators.map((s, i) => [
+      esc(s.name),
+      esc(s.unit),
+      ...d.data.performance[i].map(value),
+    ]),
+  );
+  const answers = c.definition.questions || [];
+  const context = answers.length
+    ? table(
+        ["Pergunta", "Resposta"],
+        answers.map((q) => [
+          esc(q.label),
+          value(d.data.collection_answers?.[q.id]),
+        ]),
+      )
+    : "";
+  const people = table(
+    ["Participante", "Peso usado"],
+    c.participants.map((name, i) => [esc(name), value(d.weights[i])]),
+  );
+  const comparisons = questions
+    .map(
+      (rows, i) =>
+        `<details><summary>Respostas de ${esc(c.participants[i])}</summary>${table(
+          ["Questão", "Comparação", "Escolha", "Intensidade", "Justificativa"],
+          rows
+            .filter(
+              (r, k) =>
+                d.mode === "recorded" ||
+                c.question_specs[k].kind !== "alternatives",
+            )
+            .map((r) => [
+              esc(r["Questão"]),
+              `${esc(r["Opção A"])} / ${esc(r["Opção B"])}`,
+              esc(r.Escolha),
+              value(r.Intensidade),
+              esc(r.Justificativa),
+            ]),
+        )}</details>`,
+    )
+    .join("");
+  const provenance = sources.length
+    ? `<details><summary>Fontes, premissas e evidências</summary>${table(
+        [
+          "Alternativa",
+          "Indicador",
+          "Classificação",
+          "Fonte",
+          "Premissas / observações",
+          "Data de referência",
+          "Evidência",
+        ],
+        sources.map((s) => [
+          esc(c.alternatives[s.alternative]),
+          esc(s.indicator),
+          esc(s.classification),
+          esc(s.source),
+          esc(s.notes),
+          esc(s.reference_date),
+          esc(s.evidence),
+        ]),
+      )}</details>`
+    : "";
+  return card(
+    "Dados usados nesta simulação",
+    `<p><strong>${esc(d.name)}</strong> · ${new Date(d.created_utc).toLocaleString("pt-BR")}</p><p class="hint">${d.mode === "recorded" ? "Cálculo com as respostas registradas dos participantes." : "Cálculo por indicadores; as comparações de critérios e subcritérios foram mantidas."}</p><details data-section="simulation-inputs"><summary>Consultar indicadores e respostas usados no cálculo</summary>${indicators}${context}${people}${comparisons}${provenance}</details>`,
+  );
 }

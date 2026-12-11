@@ -7,78 +7,119 @@ import {
   metric,
   warnings,
   uploadBox,
-  library,
 } from "./ui.js";
-import { bars } from "./charts.js";
 import { versions } from "./versions.js";
 
 export function overview() {
-  let content = heading(
-    "Estudos e cenários",
-    "Colete dados, compare alternativas e acompanhe suas versões.",
-  );
-  if (!state.snapshot) {
-    content += `<section class="hero"><div><h2>Começar um estudo</h2><p>Cadastre suas perguntas e registre manualmente as respostas dos participantes. Nenhuma resposta vem preenchida.</p></div><div class="actions">${button("Cadastrar estudo", "new", true)}</div></section>`;
-    content += `<div>${card(
-      "Do cadastro à simulação",
-      `<ol class="flow-list">${[
-        [
-          "Defina o estudo",
-          "Participantes, alternativas e critérios pela tela.",
-        ],
-        [
-          "Registre a coleta",
-          "Valores dos indicadores e respostas de cada participante.",
-        ],
-        ["Explore cenários", "Mude premissas e confira o ranking."],
-        ["Continue quando quiser", "A coleta é salva automaticamente."],
-      ]
-        .map(
-          (x, i) =>
-            `<li><span class="flow-num">0${i + 1}</span><div>${x[0]}<small>${x[1]}</small></div></li>`,
-        )
-        .join("")}</ol>`,
-    )}</div>`;
-  } else {
-    const { config: c, document: d, result: r } = state.snapshot;
-    content = heading(
-      "Estudo",
-      esc(d.name),
-      `${button("Duplicar estrutura", "duplicate-study")}${button("Coletar dados", "collect")}${button("Ver resultados", "results", true)}`,
+  if (!state.snapshot)
+    return (
+      heading(
+        "Cenário",
+        "Cadastre os dados, execute a simulação e consulte os resultados.",
+      ) +
+      card(
+        "Começar",
+        '<p>Cadastre seu cenário e preencha as respostas dos participantes.</p><div class="actions">' +
+          button("Cadastrar cenário", "new", true) +
+          button("Todos os cenários", "scenarios") +
+          "</div>",
+      )
     );
-    content += `<div class="grid four spaced">${metric("Participantes", c.participants.length, "Pesos configuráveis")}${metric("Alternativas", c.alternatives.length, "Tecnologias em comparação")}${metric("Critérios", c.criteria.length, `${c.indicators.length} indicadores de desempenho`)}${metric("Comparações por participante", c.question_specs.length, "Todas disponíveis no questionário")}</div>`;
-    content += `<div class="grid two">${card("Estrutura da decisão", `<div class="hierarchy">${c.definition.criteria.map((k) => `<div class="hierarchy-row"><strong>${esc(k.label)}</strong><small>${k.indicators.map((s) => esc(s.label)).join(" · ")}</small></div>`).join("")}</div>`)}${card("Resultado da última versão calculada", r ? bars(r.results.at(-1).priorities, c.alternatives) : '<p class="muted">A coleta ainda não foi concluída. Nenhum ranking é apresentado para dados incompletos.</p>', r ? '<a href="#resultados">Ver resultados →</a>' : '<a href="#coleta">Continuar coleta →</a>')}</div>`;
-    content += warnings(r ? r.warnings : d.data.warnings || []);
-    content += card(
-      "Abrir outro estudo",
-      `<div class="actions spaced">${button("Cadastrar estudo", "new")}</div>`,
-    );
-  }
-  const studies = state.bootstrap?.studies || [];
-  const setups = state.bootstrap?.setups || [];
-  const libraryContent = studies
-    .map(
-      (s) =>
-        `<div class="version"><div><strong>${esc(s.name)}</strong><small>${esc(s.title)} · ${s.draft ? "Coleta em andamento" : "Resultado calculado"} · ${new Date(s.updated_utc).toLocaleString("pt-BR")}</small></div>${button("Continuar", "open-study", false, `data-id="${esc(s.id)}"`)}</div>`,
-    )
-    .join("");
-  const setupsContent = setups
-    .map(
-      (s) =>
-        `<div class="version"><div><strong>${esc(s.title)}</strong><small>Cadastro em andamento</small></div>${button("Continuar cadastro", "open-setup", false, `data-id="${esc(s.id)}"`)}</div>`,
-    )
-    .join("");
+  const { config: c, document: d, result: r } = state.snapshot;
   return (
-    content +
-    `<details class="secondary-section" data-section="study-import"><summary>Importar dados existentes (opcional)</summary>${uploadBox()}</details>` +
-    card(
-      "Estudos neste computador",
-      libraryContent + setupsContent ||
-        "<p>Nenhum estudo cadastrado ainda.</p>",
+    heading(
+      esc(state.edit.name || d.name),
+      "Cenário aberto. Continue o cadastro ou execute uma simulação.",
+      button("Todos os cenários", "scenarios"),
     ) +
-    (state.snapshot
-      ? `<details class="secondary-section" data-section="study-1"><summary>Versões, arquivos e histórico</summary>${versions()}</details>`
-      : card("Versões locais", library())) +
-    warnings(state.bootstrap?.warnings || [])
+    card(
+      "Cenário",
+      `<div class="grid three">${metric("Participantes", c.participants.length, "Respostas individuais")}${metric("Alternativas", c.alternatives.length, "Opções comparadas")}${metric("Indicadores", c.indicators.length, `${c.criteria.length} critérios`)}</div><div class="actions spaced">${button("Preencher dados", "collect")}${button("Executar simulação", "simulate", true)}${r ? button("Ver dados da simulação", "results") : ""}</div><p class="hint">${state.dirty ? (r ? "Há alterações posteriores à última simulação." : "Cadastro em andamento; este cenário ainda não foi simulado.") : r ? "Este cenário possui uma simulação salva." : "Este cenário ainda não foi simulado."}</p>`,
+    ) +
+    `<details class="secondary-section" data-section="scenario-structure"><summary>Estrutura e opções do cenário</summary><ul>${c.definition.criteria.map((k) => `<li><strong>${esc(k.label)}</strong>: ${k.indicators.map((s) => esc(s.label)).join(" · ")}</li>`).join("")}</ul>${button("Cadastrar outro cenário", "new")}${button("Duplicar estrutura", "duplicate-study")}</details>` +
+    `<details class="secondary-section" data-section="study-1"><summary>Versões, arquivos e histórico</summary>${versions()}</details>`
+  );
+}
+
+const normalized = (text) =>
+  String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+function entries() {
+  const studies = (state.bootstrap?.studies || []).map((s) => ({
+    ...s,
+    kind: s.has_result ? (s.pending ? "pending" : "simulated") : "draft",
+  }));
+  const currentVersions = new Set(studies.map((s) => s.latest_version_id));
+  const history = (state.bootstrap?.saved || [])
+    .filter((v) => !currentVersions.has(v.id))
+    .map((v) => ({
+      ...v,
+      id: `version-${v.id}`,
+      version_id: v.id,
+      title: v.name,
+      updated_utc: v.created_utc,
+      kind: v.draft ? "draft" : "simulated",
+      has_result: !v.draft,
+      historical: true,
+    }));
+  return [
+    ...studies,
+    ...history,
+    ...(state.bootstrap?.setups || []).map((s) => ({
+      ...s,
+      name: s.title,
+      kind: "setup",
+    })),
+  ].sort((a, b) => b.updated_utc.localeCompare(a.updated_utc));
+}
+export function scenarioRows() {
+  const labels = {
+    setup: "Cadastro em andamento",
+    draft: "Não simulado",
+    simulated: "Simulado",
+    pending: "Simulado · dados alterados",
+  };
+  const filtered = entries().filter(
+    (s) =>
+      (!state.scenarioFilter || s.kind === state.scenarioFilter) &&
+      normalized(`${s.name} ${s.title}`).includes(
+        normalized(state.scenarioQuery),
+      ),
+  );
+  if (!filtered.length)
+    return '<p class="muted">Nenhum cenário encontrado.</p>';
+  return filtered
+    .map(
+      (s) =>
+        `<article class="version" data-scenario-id="${esc(s.id)}"><div><h2>${esc(s.name)}</h2><p class="hint">${labels[s.kind]}${s.historical ? " · Versão salva" : ""} · ${new Date(s.updated_utc).toLocaleString("pt-BR")}</p></div><div class="actions">${s.historical ? button(s.has_result ? "Ver simulação" : "Abrir rascunho", "open", s.has_result, `data-id="${esc(s.version_id)}"`) : s.kind === "setup" ? button("Continuar cadastro", "open-setup", false, `data-id="${esc(s.id)}"`) : button("Abrir cenário", "open-study", false, `data-id="${esc(s.id)}"`) + button("Simular", "run-scenario", false, `data-id="${esc(s.id)}"`) + (s.has_result ? button(s.pending ? "Ver última simulação" : "Ver simulação", "view-simulation", true, `data-id="${esc(s.id)}"`) : "")}</div></article>`,
+    )
+    .join("");
+}
+export function scenarioList() {
+  return (
+    heading(
+      "Todos os cenários",
+      "Abra um cenário, continue um cadastro ou consulte uma simulação salva.",
+      button("Cadastrar cenário", "new", true),
+    ) +
+    `<div class="toolbar"><label>Buscar cenário<input id="scenario-search" type="search" value="${esc(state.scenarioQuery)}" placeholder="Nome do cenário"></label><label>Situação<select id="scenario-status">${[
+      ["", "Todas"],
+      ["setup", "Cadastro em andamento"],
+      ["draft", "Não simulado"],
+      ["simulated", "Simulado"],
+      ["pending", "Dados alterados após simulação"],
+    ]
+      .map(
+        ([value, label]) =>
+          `<option value="${value}" ${state.scenarioFilter === value ? "selected" : ""}>${label}</option>`,
+      )
+      .join(
+        "",
+      )}</select></label>${button("Atualizar", "refresh-scenarios")}</div>` +
+    `<section id="scenario-items" aria-live="polite">${scenarioRows()}</section>` +
+    warnings(state.bootstrap?.warnings || []) +
+    `<details class="secondary-section" data-section="study-import"><summary>Importar dados existentes</summary>${uploadBox()}</details>`
   );
 }

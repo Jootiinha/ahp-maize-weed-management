@@ -72,3 +72,86 @@ assert.ok(
   ),
 );
 assert.deepEqual(blank.questions, []);
+
+// All scenarios includes drafts, completed simulations, pending edits and unfinished registrations.
+const { scenarioList, scenarioRows } = await import("../web/study.js");
+state.bootstrap = {
+  studies: [
+    {
+      id: "pending",
+      name: "Revisão futura",
+      title: "Experimento",
+      updated_utc: "2026-12-10",
+      has_result: true,
+      pending: true,
+    },
+    {
+      id: "done",
+      name: "Cenário agrícola",
+      title: "Experimento",
+      updated_utc: "2026-12-09",
+      has_result: true,
+      pending: false,
+    },
+    {
+      id: "draft",
+      name: "Coleta inicial",
+      title: "Experimento",
+      updated_utc: "2026-12-08",
+      has_result: false,
+    },
+  ],
+  setups: [
+    { id: "setup", title: "Cadastro em andamento", updated_utc: "2026-12-07" },
+  ],
+  saved: [],
+};
+state.scenarioQuery = "";
+state.scenarioFilter = "";
+assert.equal((scenarioList().match(/data-scenario-id=/g) || []).length, 4);
+assert.match(scenarioList(), /Todos os cenários/);
+state.scenarioQuery = "AGRICOLA";
+assert.match(scenarioRows(), /data-scenario-id="done"/);
+assert.doesNotMatch(scenarioRows(), /data-scenario-id="pending"/);
+state.scenarioQuery = "";
+state.scenarioFilter = "pending";
+assert.match(scenarioRows(), /Ver última simulação/);
+assert.doesNotMatch(scenarioRows(), /data-scenario-id="done"/);
+state.scenarioFilter = "simulated";
+assert.match(scenarioRows(), /data-scenario-id="done"/);
+state.scenarioQuery = "inexistente";
+assert.match(scenarioRows(), /Nenhum cenário encontrado/);
+state.scenarioQuery = "";
+state.scenarioFilter = "";
+// Simulation inputs come from the calculated snapshot, even when a newer draft is being edited.
+if (snapshot.result) {
+  initialize(snapshot);
+  state.edit.performance[0][0] = 987654321;
+  const rendered = results();
+  assert.match(rendered, /Dados usados nesta simulação/);
+  assert.doesNotMatch(rendered, /987[.,]?654[.,]?321/);
+  assert.match(rendered, /Consultar indicadores e respostas usados no cálculo/);
+}
+
+// Previous simulations remain in the same listing, without duplicating the current version.
+state.scenarioQuery = "";
+state.scenarioFilter = "";
+state.bootstrap.studies[1].latest_version_id = "latest";
+state.bootstrap.saved = [
+  {
+    id: "latest",
+    name: "Cenário agrícola",
+    created_utc: "2026-12-09",
+    draft: false,
+  },
+  {
+    id: "previous",
+    name: "Simulação anterior",
+    created_utc: "2026-12-01",
+    draft: false,
+  },
+];
+const fullList = scenarioRows();
+assert.equal((fullList.match(/data-scenario-id=/g) || []).length, 5);
+assert.match(fullList, /data-id="previous"/);
+assert.doesNotMatch(fullList, /data-scenario-id="version-latest"/);

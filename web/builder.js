@@ -142,10 +142,10 @@ export function builder() {
         'data-list="questions"',
       );
   if (d.step === 5)
-    content = `<h2>${esc(d.title || "Informe o nome do estudo")}</h2><p>${esc(d.objective || "")}</p><p>${d.participants.length} participante(s) · ${d.alternatives.length} alternativas · ${d.criteria.length} critérios</p><ul>${d.criteria.map((c) => `<li><strong>${esc(c.label)}</strong>: ${c.indicators.map((s) => `${esc(s.label)} (${esc(s.unit)})`).join(", ")}</li>`).join("")}</ul><p>As comparações AHP serão geradas a partir dos critérios e indicadores cadastrados. Na coleta, registre as escolhas, intensidades e justificativas de cada participante, conforme suas respostas no Excel. Nenhuma resposta é gerada automaticamente.</p>${button("Criar estudo e iniciar coleta", "builder-create", true)}`;
+    content = `<h2>${esc(d.title || "Informe o nome do estudo")}</h2><p>${esc(d.objective || "")}</p><p>${d.participants.length} participante(s) · ${d.alternatives.length} alternativas · ${d.criteria.length} critérios</p><ul>${d.criteria.map((c) => `<li><strong>${esc(c.label)}</strong>: ${c.indicators.map((s) => `${esc(s.label)} (${esc(s.unit)})`).join(", ")}</li>`).join("")}</ul><p>As comparações AHP serão geradas a partir dos critérios e indicadores cadastrados. Na coleta, registre as escolhas, intensidades e justificativas de cada participante, conforme suas respostas no Excel. Nenhuma resposta é gerada automaticamente.</p>${button("Salvar cenário e preencher dados", "builder-create", true)}`;
   return (
     heading(
-      "Cadastrar estudo",
+      "Cadastrar cenário",
       "Cadastre a estrutura e as perguntas do seu estudo. Depois, lance as respostas de cada participante. O cadastro é salvo automaticamente.",
     ) +
     `<div class="section-tabs" role="group" aria-label="Etapas do cadastro">${builderSteps.map((label, i) => `<button data-action="builder-step" data-index="${i}" ${i === d.step ? 'aria-current="step"' : ""}>${i + 1}. ${label}</button>`).join("")}</div>` +

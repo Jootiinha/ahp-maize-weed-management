@@ -2,7 +2,7 @@
 import { state, clone, payload, initialize } from "./state.js";
 import { $, $$, esc, num, button, needStudy } from "./ui.js";
 import { api } from "./api.js";
-import { overview } from "./study.js";
+import { overview, scenarioList, scenarioRows } from "./study.js";
 import { collect, questionnaires } from "./collection.js";
 import { simulation } from "./simulation.js";
 import { results } from "./results.js";
@@ -17,12 +17,13 @@ import {
 import { createAutosaver } from "./autosave.js";
 
 const titles = {
-  inicio: "Estudo",
-  cadastro: "Cadastrar estudo",
+  inicio: "Cenário",
+  cenarios: "Todos os cenários",
+  cadastro: "Cadastrar cenário",
   coleta: "Coleta",
   questionarios: "Comparações",
-  simulacao: "Simular cenário",
-  resultados: "Resultados",
+  simulacao: "Executar simulação",
+  resultados: "Dados da simulação",
   versoes: "Versões e arquivos",
 };
 let noticeTimer;
@@ -125,9 +126,9 @@ function dirty() {
 
 function updateStatus() {
   $("#work-actions").innerHTML =
-    state.snapshot && page() !== "cadastro"
+    state.snapshot && !["cadastro", "cenarios"].includes(page())
       ? (state.dirty || state.snapshot.document.draft
-          ? button("Revisar e calcular", "simulate", true)
+          ? button("Executar simulação", "simulate", true)
           : "") +
         button(
           state.dirty || state.snapshot.document.draft
@@ -137,9 +138,10 @@ function updateStatus() {
         )
       : "";
   const node = $("#status");
+  node.hidden = page() === "cenarios";
   node.textContent =
-    !state.snapshot && page() !== "cadastro"
-      ? "Nenhum estudo aberto"
+    !state.snapshot && !["cadastro", "cenarios"].includes(page())
+      ? "Nenhum cenário aberto"
       : {
           pending: "Aguardando salvamento…",
           saving: "Salvando…",
@@ -172,8 +174,9 @@ function render() {
   const primary =
     {
       cadastro: "inicio",
-      questionarios: "coleta",
-      simulacao: "resultados",
+      coleta: "inicio",
+      questionarios: "inicio",
+      resultados: "simulacao",
       versoes: "inicio",
     }[current] || current;
   $$(".sidebar nav a").forEach((link) => {
@@ -187,17 +190,19 @@ function render() {
   let view =
     current === "inicio"
       ? overview()
-      : current === "cadastro"
-        ? builder()
-        : !state.snapshot
-          ? needStudy()
-          : {
-              coleta: collect,
-              questionarios: questionnaires,
-              simulacao: simulation,
-              resultados: results,
-              versoes: versions,
-            }[current]();
+      : current === "cenarios"
+        ? scenarioList()
+        : current === "cadastro"
+          ? builder()
+          : !state.snapshot
+            ? needStudy()
+            : {
+                coleta: collect,
+                questionarios: questionnaires,
+                simulacao: simulation,
+                resultados: results,
+                versoes: versions,
+              }[current]();
   if (state.snapshot && ["coleta", "questionarios"].includes(current)) {
     view =
       `<div class="section-tabs" role="group" aria-label="Etapas da coleta">
@@ -210,8 +215,10 @@ function render() {
     (state.error
       ? `<div role="alert" class="alert error">${esc(state.error)}</div>`
       : "") +
-    (state.dirty && current !== "inicio"
-      ? '<div class="alert info">Há alterações em andamento. Recalcule para atualizar os resultados ou salve um rascunho para continuar depois.</div>'
+    (state.dirty && !["inicio", "cadastro", "cenarios"].includes(current)
+      ? state.snapshot.result
+        ? '<div class="alert info">Os dados foram editados após a última simulação. Execute novamente para atualizar os resultados.</div>'
+        : '<div class="alert info">Há dados em preenchimento. Complete o cenário para executar a simulação.</div>'
       : "") +
     view;
   $$("details[data-section]").forEach((section) => {
@@ -219,8 +226,10 @@ function render() {
   });
 }
 
-function allowReplacement() {
-  if (!state.dirty && !state.unsaved) return Promise.resolve(true);
+async function allowReplacement() {
+  if (state.snapshot?.storage && autosaver.pending()) await autosaver.flush();
+  if (setupSaver.pending()) await setupSaver.flush();
+  if (!state.unsaved && !(state.dirty && !state.snapshot?.storage)) return true;
   const dialog = $("#discard-dialog");
   dialog.returnValue = "";
   dialog.showModal();
@@ -253,6 +262,8 @@ document.addEventListener("click", async (event) => {
     questions: "questionarios",
     simulate: "simulacao",
     results: "resultados",
+    scenarios: "cenarios",
+    files: "versoes",
   };
   if (navigation[name]) {
     go(navigation[name]);
@@ -265,9 +276,15 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (
-    ["new", "open", "open-study", "open-setup", "duplicate-study"].includes(
-      name,
-    ) &&
+    [
+      "new",
+      "open",
+      "open-study",
+      "open-setup",
+      "duplicate-study",
+      "view-simulation",
+      "run-scenario",
+    ].includes(name) &&
     !(await allowReplacement())
   )
     return;
@@ -281,9 +298,21 @@ document.addEventListener("click", async (event) => {
         state.autoError ||
           "Não foi possível salvar a coleta. Tente novamente antes de continuar.",
       );
-    if (name === "open-study") {
+    if (["open-study", "view-simulation", "run-scenario"].includes(name)) {
       load(await api(`studies/${btn.dataset.id}`), true, true);
-      go("coleta");
+      go(
+        name === "view-simulation"
+          ? "resultados"
+          : name === "run-scenario"
+            ? "simulacao"
+            : "inicio",
+      );
+    }
+    if (name === "refresh-scenarios") {
+      if (state.snapshot?.storage) await autosaver.flush();
+      if (setupSaver.pending()) await setupSaver.flush();
+      await refreshLibrary();
+      render();
     }
     if (name === "open-setup") {
       const setup = await api(`setups/${btn.dataset.id}`);
@@ -323,7 +352,7 @@ document.addEventListener("click", async (event) => {
       load(snapshot, true, true);
       await refreshLibrary();
       go("coleta");
-      notify("Estudo cadastrado. Sua coleta será salva automaticamente.");
+      notify("Cenário cadastrado. Seus dados serão salvos automaticamente.");
     }
     if (name === "collection-step") {
       state.collectionStep = btn.dataset.step;
@@ -417,11 +446,13 @@ document.addEventListener("click", async (event) => {
       go("cadastro");
     }
     if (name === "open") {
-      load(await api(`scenarios/${btn.dataset.id}`), true, true);
-      go("inicio");
+      const snapshot = await api(`scenarios/${btn.dataset.id}`);
+      load(snapshot, true, true);
+      go(snapshot.result ? "resultados" : "inicio");
     }
     if (name === "calculate") {
       load(await api("calculate", payload()), false, true);
+      await refreshLibrary();
       go("resultados");
       notify("Resultado calculado e versão salva no banco.");
     }
@@ -511,6 +542,11 @@ document.addEventListener("click", async (event) => {
 });
 $("#main").addEventListener("input", (event) => {
   const el = event.target;
+  if (el.id === "scenario-search") {
+    state.scenarioQuery = el.value;
+    $("#scenario-items").innerHTML = scenarioRows();
+    return;
+  }
   if (el.dataset.build) {
     setBuilderValue(
       el.dataset.build,
@@ -611,6 +647,11 @@ $("#main").addEventListener("input", (event) => {
 });
 $("#main").addEventListener("change", async (event) => {
   const el = event.target;
+  if (el.id === "scenario-status") {
+    state.scenarioFilter = el.value;
+    $("#scenario-items").innerHTML = scenarioRows();
+    return;
+  }
   if (el.id === "guided-indicator") {
     state.guidedIndicator = Number(el.value);
     autosaver.schedule();
@@ -659,7 +700,14 @@ $("#main").addEventListener("change", async (event) => {
     });
   }
 });
-window.addEventListener("hashchange", () => {
+window.addEventListener("hashchange", async () => {
+  if (page() === "cenarios") {
+    await action(async () => {
+      if (state.snapshot?.storage) await autosaver.flush();
+      if (setupSaver.pending()) await setupSaver.flush();
+      await refreshLibrary();
+    });
+  }
   render();
   localStorage.setItem("ahp:last-screen", page());
   window.scrollTo(0, 0);
@@ -672,6 +720,10 @@ window.addEventListener("beforeunload", (event) => {
 });
 action(async () => {
   await refreshLibrary();
+  if (page() === "cenarios") {
+    render();
+    return;
+  }
   const last = localStorage.getItem("ahp:last-workspace");
   const setup = localStorage.getItem("ahp:last-setup");
   if (localStorage.getItem("ahp:last-screen") === "cadastro") {

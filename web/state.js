@@ -2,6 +2,8 @@
 export const clone = (value) => structuredClone(value);
 export const state = {
   bootstrap: null,
+  scenarioQuery: "",
+  scenarioFilter: "",
   builder: null,
   setup: null,
   setupRecovery: null,

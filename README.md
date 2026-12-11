@@ -79,11 +79,11 @@ A compilação gera um documento explicitamente identificado para revisão, incl
 make ui
 ```
 
-Abra http://127.0.0.1:8501. O fluxo é **Estudo → Coleta → Resultados**.
+Abra http://127.0.0.1:8501. O portal tem **Cenário**, **Simulação** e **Todos os cenários**.
 A tela inicial começa sem exemplos e sem respostas preenchidas.
-Use **Cadastrar estudo** para definir participantes, alternativas, critérios,
+Use **Cadastrar cenário** para definir participantes, alternativas, critérios,
 indicadores e perguntas diretamente pela tela. A coleta é guiada por pergunta,
-indicador e comparação, com salvamento automático e retomada após recarga.
+indicador e comparação, com salvamento automático e retomada após recarga. Em **Simulação**, execute a análise e consulte os dados usados no cálculo. **Todos os cenários** reúne cadastros e simulações salvas, com busca e filtro por situação.
 
 Os dados ficam em **`data/studies.sqlite3`**, criado automaticamente com SQLite
 nativo do Python. O banco mantém cadastros, respostas, fontes, justificativas e
@@ -96,7 +96,7 @@ Consulte [o fluxo, recuperação e backup](docs/interface.md).
 O cadastro visual gera a hierarquia e as comparações AHP. Perguntas de contexto
 aceitam texto, número, opções e sim/não; os indicadores têm unidade, preferência
 e escala. A coleta começa vazia, aceita pendências e só produz resultados após
-validação. **Duplicar estrutura** permite iniciar outro estudo com coleta vazia.
+validação. **Duplicar estrutura** permite iniciar outro cenário com coleta vazia.
 
 Excel, JSON e [YAML](docs/questionario-yaml.md) continuam como importadores opcionais.
 O fluxo genérico não consulta arquivos YAML; o estudo original do milho e seu

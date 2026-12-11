@@ -40,8 +40,9 @@ Versão identificada dos dados, preferências e premissas de uma definição de 
 - `web/app.js`: eventos, recuperação e navegação; não contém os templates das telas.
 - `web/builder.js`: cadastro visual; `web/autosave.js`: fila serial de salvamento e recuperação local.
 
-A navegação principal é Estudo → Coleta → Resultados. Simulação, detalhes de
-análise e rastreabilidade são acessos secundários. A coleta é guiada e salva automaticamente no SQLite; o cabeçalho mostra a confirmação.
+A navegação principal é Cenário, Simulação e Todos os cenários. A lista reúne
+áreas de trabalho, cadastros e versões anteriores, com busca e filtro. Dados
+exibidos nos resultados pertencem à versão calculada, não às edições pendentes. A coleta é guiada e salva automaticamente no SQLite; o cabeçalho mostra a confirmação.
 A organização preserva os contratos JSON, o Excel de origem e as versões locais.
 
 

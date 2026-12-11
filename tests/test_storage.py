@@ -204,3 +204,35 @@ def test_generic_json_pipeline_uses_internal_defaults_without_yaml(tmp_path, mon
     path.write_text(scenarios.encode(doc))
     result = pipeline.run(path, tmp_path / "output", None)
     assert result["results"][-1]["priorities"] == pytest.approx([0.75, 0.25])
+
+
+def test_scenario_list_distinguishes_simulation_and_later_edits(tmp_path):
+    client = create_app(tmp_path).test_client()
+    snapshot = client.post("/api/new", json={"definition": definition()}, headers=HEADERS).json
+    listed = client.get("/api/bootstrap").json["studies"][0]
+    assert not listed["has_result"]
+    request = body(snapshot)
+    request["answers"] = {"local": "Laboratório"}
+    request["performance"] = [[10, 20]]
+    request["questions"][0][0].update(Escolha="A", Intensidade=3)
+    computed = client.post("/api/calculate", json=request, headers=HEADERS).json
+    listed = client.get("/api/bootstrap").json["studies"][0]
+    assert listed["has_result"] and not listed["pending"]
+    assert listed["latest_version_id"] == computed["document"]["id"]
+    progress = body(computed)
+    progress["answers"] = computed["document"]["data"]["collection_answers"]
+    progress.update(dirty=False, collection_state={"step": "review"})
+    saved = client.post("/api/autosave", json=progress, headers=HEADERS)
+    assert saved.status_code == 200
+    listed = client.get("/api/bootstrap").json["studies"][0]
+    assert listed["has_result"] and not listed["pending"]
+    progress["storage"] = saved.json["storage"]
+    progress["dirty"] = True
+    progress["answers"] = {"local": "Novo contexto"}
+    assert client.post("/api/autosave", json=progress, headers=HEADERS).status_code == 200
+    listed = client.get("/api/bootstrap").json["studies"][0]
+    assert listed["has_result"] and listed["pending"]
+    reopened = client.get(f"/api/studies/{listed['id']}").json
+    assert reopened["document"] == computed["document"]
+    assert reopened["result"] == computed["result"]
+    assert reopened["edit"]["answers"]["local"] == "Novo contexto"

@@ -46,7 +46,7 @@ export function warnings(items) {
 }
 
 export function needStudy() {
-  return `<section class="card empty"><h2>Abra um estudo para continuar</h2><p>Importe seus dados ou cadastre um estudo diretamente no sistema.</p>${button("Ir para estudo", "home", true)}</section>`;
+  return `<section class="card empty"><h2>Abra um cenário para continuar</h2><p>Cadastre um cenário ou abra um cenário salvo.</p>${button("Todos os cenários", "scenarios", true)}</section>`;
 }
 
 export function uploadBox() {

@@ -182,7 +182,9 @@ class StudyStore:
                     name=(edit or {}).get("name") or doc["name"],
                     updated_utc=row["updated_utc"],
                     draft=bool((edit and edit.get("dirty", True)) or doc.get("draft")),
-                    pending=edit is not None,
+                    pending=bool(edit and edit.get("dirty", True)),
+                    has_result=not doc.get("draft", False),
+                    latest_version_id=doc["id"],
                 )
             )
         return studies, saved

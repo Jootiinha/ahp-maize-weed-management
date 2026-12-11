@@ -257,7 +257,7 @@ def test_complete_documents_are_calculated_once_per_response(client, imported, m
     assert calls == []
 
 
-def test_static_modules_and_three_primary_steps(client):
+def test_static_modules_and_primary_sections(client):
     page = client.get("/").text
     assert 'type="module"' in page
     assert page.count("data-page=") == 3
