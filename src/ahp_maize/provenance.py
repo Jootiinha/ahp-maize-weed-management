@@ -32,6 +32,7 @@ def source_entries(data, config):
                     indicator=indicator["id"],
                     value=data["performance"][i][a],
                     cell=record.get("cell", ""),
+                    classification_cell=record.get("classification_cell", ""),
                     value_status="scenario"
                     if record and record.get("value") != data["performance"][i][a]
                     else "collected",
@@ -62,7 +63,15 @@ def validate_provenance(data, config, complete=False):
     options = policy.get("classifications", [])
     for entry in source_entries(data, config):
         if options and entry["classification"] and entry["classification"] not in options:
-            raise ValueError(f"Classificação inválida: {entry['key']}")
+            location = entry["key"]
+            if "classification" not in overrides.get(entry["key"], {}):
+                cell = entry["classification_cell"] or entry["cell"].replace("!C", "!D", 1)
+                if cell:
+                    location = f"{cell} ({location})"
+            raise ValueError(
+                f"Classificação inválida em {location}: {entry['classification']!r}. "
+                f"Opções aceitas: {', '.join(options)}"
+            )
         if complete and policy.get("required"):
             for field in ["classification", "source", "notes"]:
                 if not entry[field].strip():

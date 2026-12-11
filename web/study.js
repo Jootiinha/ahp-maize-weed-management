@@ -7,6 +7,7 @@ import {
   metric,
   warnings,
   uploadBox,
+  backupControls,
 } from "./ui.js";
 import { versions } from "./versions.js";
 
@@ -124,6 +125,7 @@ export function scenarioList() {
       )}</select></label>${button("Atualizar", "refresh-scenarios")}</div>` +
     `<section id="scenario-items" aria-live="polite">${scenarioRows()}</section>` +
     warnings(state.bootstrap?.warnings || []) +
-    `<details class="secondary-section" data-section="study-import"><summary>Importar dados existentes</summary>${uploadBox()}</details>`
+    `<details class="secondary-section" data-section="study-import"><summary>Importar dados existentes</summary>${uploadBox()}</details>` +
+    `<details class="secondary-section" data-section="library-backup"><summary>Backup e restauração</summary>${backupControls()}</details>`
   );
 }

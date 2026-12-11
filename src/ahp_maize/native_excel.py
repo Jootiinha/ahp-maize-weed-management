@@ -48,6 +48,7 @@ def read_native(book, config, mode):
                 "indicator": sid,
                 "value": data[k, aid],
                 "classification": kind,
+                "classification_cell": f"Dados!D{row[0].row}",
                 "source": source,
                 "notes": note,
                 "cell": f"Dados!C{row[0].row}",

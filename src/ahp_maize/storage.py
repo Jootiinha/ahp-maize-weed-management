@@ -9,6 +9,8 @@ from pathlib import Path
 
 from . import scenarios
 
+BACKUP_TABLES = ("studies", "versions", "workspaces", "setup_drafts", "deleted_documents")
+
 
 class ConflictError(ValueError):
     """Uma edição concorrente precisa ser recuperada antes de continuar."""
@@ -62,6 +64,113 @@ class StudyStore:
                 yield db
         finally:
             db.close()
+
+    def backup(self):
+        """Snapshot transacional, inclusive edições no WAL e cadastros incompletos."""
+        with self.connection() as db:
+            db.execute("BEGIN")
+            return {
+                "format": "ahp-library-backup",
+                "version": 1,
+                "schema_version": db.execute("PRAGMA user_version").fetchone()[0],
+                "created_utc": now(),
+                "tables": {
+                    table: [dict(row) for row in db.execute(f"SELECT * FROM {table} ORDER BY id")]
+                    for table in BACKUP_TABLES
+                },
+            }
+
+    def restore_backup(self, backup, validate_edits):
+        """Acrescenta uma biblioteca sem substituir registros; qualquer conflito faz rollback."""
+        if (
+            not isinstance(backup, dict)
+            or backup.get("format") != "ahp-library-backup"
+            or type(backup.get("version")) is not int
+            or backup["version"] != 1
+            or type(backup.get("schema_version")) is not int
+            or backup["schema_version"] != 3
+            or not isinstance(backup.get("tables"), dict)
+            or set(backup["tables"]) != set(BACKUP_TABLES)
+        ):
+            raise ValueError("Backup inválido ou incompatível; selecione um backup completo do portal")
+        counts = {table: 0 for table in BACKUP_TABLES}
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            for table in BACKUP_TABLES:
+                rows = backup["tables"][table]
+                if not isinstance(rows, list):
+                    raise ValueError("Tabela de backup inválida")
+                columns = [r["name"] for r in db.execute(f"PRAGMA table_info({table})")]
+                seen = set()
+                for row in rows:
+                    if not isinstance(row, dict) or set(row) != set(columns):
+                        raise ValueError(f"Registro de backup inválido: {table}")
+                    try:
+                        for field in ["id", "study_id", "base_id", "workspace_id"]:
+                            if field in row and row[field] is not None:
+                                if str(uuid.UUID(row[field])) != row[field]:
+                                    raise ValueError("Identificador inválido")
+                        for field in ["created_utc", "updated_utc", "deleted_utc"]:
+                            if field in row and not datetime.fromisoformat(row[field]).tzinfo:
+                                raise ValueError("Data sem fuso")
+                        if "revision" in row and (
+                            type(row["revision"]) is not int or row["revision"] < 0
+                        ):
+                            raise ValueError("Revisão inválida")
+                        if table == "studies" and (
+                            not isinstance(row["title"], str) or not row["title"].strip()
+                        ):
+                            raise ValueError("Título inválido")
+                        if table in {"versions", "workspaces"}:
+                            doc = scenarios.decode(row["document"])
+                            expected = row["base_id"] if table == "workspaces" else row["id"]
+                            if doc["id"] != expected:
+                                raise ValueError("Documento com identificador diferente")
+                            self._check_deleted(db, doc["id"])
+                            if table == "workspaces" and row["edits"] is not None:
+                                edits = json.loads(row["edits"])
+                                if not isinstance(edits, dict):
+                                    raise ValueError("Edições inválidas")
+                                validate_edits(doc, edits)
+                        if table == "setup_drafts" and not isinstance(json.loads(row["payload"]), dict):
+                            raise ValueError("Cadastro inválido")
+                    except ConflictError:
+                        raise
+                    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                        raise ValueError(f"Registro inválido no backup ({table}): {exc}") from exc
+                    if row["id"] in seen:
+                        raise ValueError(f"Identificador duplicado no backup: {table}")
+                    seen.add(row["id"])
+                    existing = db.execute(f"SELECT * FROM {table} WHERE id=?", (row["id"],)).fetchone()
+                    if existing:
+                        # JSON equivalent documents do not depend on indentation/key order.
+                        old = dict(existing)
+                        for field in ["document", "edits", "payload"]:
+                            if field in row and row[field] is not None and old[field] is not None:
+                                old[field] = json.loads(old[field])
+                        incoming = dict(row)
+                        for field in ["document", "edits", "payload"]:
+                            if field in incoming and incoming[field] is not None:
+                                incoming[field] = json.loads(incoming[field])
+                        if old != incoming:
+                            raise ConflictError(
+                                "O backup contém um registro que já foi alterado neste computador. "
+                                "Nada foi restaurado e os dados atuais foram preservados."
+                            )
+                        continue
+                    db.execute(
+                        f"INSERT INTO {table} ({','.join(columns)}) VALUES ({','.join('?' for _ in columns)})",
+                        [row[c] for c in columns],
+                    )
+                    counts[table] += 1
+            if db.execute("PRAGMA foreign_key_check").fetchone():
+                raise ValueError("Backup com vínculos incompletos")
+            if db.execute(
+                "SELECT 1 FROM deleted_documents d WHERE EXISTS (SELECT 1 FROM versions v WHERE v.id=d.id) "
+                "OR EXISTS (SELECT 1 FROM workspaces w WHERE w.base_id=d.id)"
+            ).fetchone():
+                raise ConflictError("O backup conflita com uma exclusão; nenhum dado foi restaurado")
+        return counts
 
     def _study(self, db, document):
         self._check_deleted(db, document["id"])

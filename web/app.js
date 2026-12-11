@@ -4,7 +4,7 @@ import { $, $$, esc, num, button, needStudy } from "./ui.js";
 import { api } from "./api.js";
 import { overview, scenarioList, scenarioRows, scenarioEntries } from "./study.js";
 import { collect, questionnaires } from "./collection.js";
-import { simulation } from "./simulation.js";
+import { simulation, pendingItems } from "./simulation.js";
 import { results } from "./results.js";
 import { versions } from "./versions.js";
 import {
@@ -224,6 +224,47 @@ function render() {
   $$("details[data-section]").forEach((section) => {
     section.open = Boolean(state.sections[section.dataset.section]);
   });
+  if (state.focusTarget) {
+    const target = $(state.focusTarget, $("#main"));
+    if (target) {
+      let parent = target.parentElement;
+      while (parent) {
+        if (parent.tagName === "DETAILS") parent.open = true;
+        parent = parent.parentElement;
+      }
+      target.focus();
+      target.scrollIntoView({ block: "center" });
+    }
+    state.focusTarget = null;
+  }
+}
+
+function reviewQuestion(participant, question) {
+  state.participant = participant;
+  state.questionIndex = question;
+  state.group = "";
+  state.allQuestions = false;
+  const row = state.edit.questions[participant][question];
+  state.focusTarget = `#${row.Escolha != null && row.Intensidade == null ? "intensity" : "choice"}-${question}`;
+  autosaver.schedule();
+  go("questionarios");
+}
+
+function reviewField(item) {
+  if (item.kind === "comparison") return reviewQuestion(item.participant, item.index);
+  state.collectionStep = item.kind === "context" ? "context" : "indicators";
+  if (item.kind === "context") {
+    state.contextIndex = item.index;
+    const id = state.snapshot.config.definition.questions[item.index].id;
+    state.focusTarget = `#guided-answer-${CSS.escape(id)}`;
+  } else {
+    state.guidedIndicator = item.index;
+    state.focusTarget = item.kind === "source"
+      ? `[data-sourcekey="${CSS.escape(item.key)}"][data-sourcefield="${item.field}"]`
+      : `[data-perf="${item.index},${item.alternative}"]`;
+  }
+  autosaver.schedule();
+  go("coleta");
 }
 
 async function allowReplacement() {
@@ -309,6 +350,19 @@ document.addEventListener("click", async (event) => {
   const btn = event.target.closest("[data-action]");
   if (!btn) return;
   const name = btn.dataset.action;
+  if (name === "pending-field") {
+    const item = pendingItems(state.snapshot, state.edit)[Number(btn.dataset.index)];
+    if (item) reviewField(item);
+    return;
+  }
+  if (name === "review-question") {
+    reviewQuestion(Number(btn.dataset.profile), Number(btn.dataset.question));
+    return;
+  }
+  if (name === "review-indicator") {
+    reviewField({ kind: "performance", index: Number(btn.dataset.index), alternative: 0 });
+    return;
+  }
   const deleting = name === "delete-scenario"
     ? scenarioEntries().find((entry) => entry.id === btn.dataset.id)
     : null;
@@ -346,6 +400,14 @@ document.addEventListener("click", async (event) => {
   )
     return;
   await action(async () => {
+    if (name === "backup-library") {
+      if (!(await autosaver.flush()) || !(await setupSaver.flush()))
+        throw new Error("Resolva o salvamento pendente antes de baixar o backup completo.");
+      const backup = await api("backup");
+      download(`biblioteca-ahp-${backup.created_utc.slice(0, 10)}.ahp-backup.json`, JSON.stringify(backup, null, 2), "application/json");
+      notify("Backup completo da biblioteca baixado.");
+      return;
+    }
     if (deleting) {
       if (!(await autosaver.flush()) || !(await setupSaver.flush()))
         throw new Error("Não foi possível salvar as edições pendentes. Resolva o salvamento antes de excluir.");
@@ -723,6 +785,36 @@ $("#main").addEventListener("input", (event) => {
 });
 $("#main").addEventListener("change", async (event) => {
   const el = event.target;
+  if (el.id === "restore-backup" && el.files.length) {
+    const file = el.files[0];
+    el.value = "";
+    if (file.size > 32 * 1024 * 1024) {
+      notify("O backup deve ter até 32 MB.", true);
+      return;
+    }
+    const dialog = $("#restore-dialog");
+    $("#restore-description").textContent = `Arquivo selecionado: ${file.name}. O backup inclui cenários, versões, respostas, fontes, cadastros e exclusões registradas.`;
+    dialog.returnValue = "";
+    dialog.showModal();
+    const confirmed = await new Promise((resolve) => {
+      $("#cancel-restore").onclick = () => dialog.close("cancel");
+      $("#confirm-restore").onclick = () => dialog.close("restore");
+      dialog.onclose = () => resolve(dialog.returnValue === "restore");
+    });
+    if (!confirmed) return;
+    await action(async () => {
+      if (!(await autosaver.flush()) || !(await setupSaver.flush()))
+        throw new Error("Resolva o salvamento pendente antes de restaurar o backup.");
+      const form = new FormData();
+      form.append("file", file);
+      const response = await api("restore", form, true);
+      await refreshLibrary();
+      render();
+      const count = Object.values(response.restored).reduce((sum, n) => sum + n, 0);
+      notify(count ? `Backup restaurado: ${count} registro(s) acrescentado(s).` : "Este backup já está presente na biblioteca. Nenhum registro foi alterado.");
+    });
+    return;
+  }
   if (el.id === "scenario-status") {
     state.scenarioFilter = el.value;
     $("#scenario-items").innerHTML = scenarioRows();

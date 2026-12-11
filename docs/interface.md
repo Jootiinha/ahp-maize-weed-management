@@ -23,12 +23,27 @@ A navegação principal tem **Cenário**, **Simulação** e **Todos os cenários
    guiada, com acesso ao formulário completo quando necessário.
 2. Em **Simulação**, informe nome e descrição e clique em **Executar simulação**.
    A tela informa quantos campos de coleta estão pendentes; a validação definitiva
-   é feita pelo backend. Base do cálculo, indicadores, pesos e limites ficam em
+   é feita pelo backend. **Pendências da coleta** identifica cada pergunta, valor,
+   fonte ou comparação ausente. Selecione um item para abrir e focar seu campo,
+   incluindo o participante correspondente. Base do cálculo, indicadores, pesos e limites ficam em
    **Configurações avançadas**. O cálculo salva uma versão imutável.
 3. Em **Dados da simulação**, consulte ranking, elegibilidade e resultados por
    participante. **Dados usados nesta simulação** mostra os indicadores, respostas,
    pesos, justificativas, fontes e evidências da versão calculada. Edições posteriores
    permanecem no rascunho e não substituem os dados apresentados nessa seção.
+
+A comparação de versões só apresenta diferenças numéricas quando objetivo,
+alternativas, identificadores, hierarquia, unidades e escalas são compatíveis.
+Versões incompatíveis continuam selecionáveis, com explicação do impedimento.
+Mudanças de participantes, pesos, modo, limites, indicadores e julgamentos são
+explicitadas nas comparações compatíveis.
+
+**Revisar inconsistências** apresenta as tríades em ordem decrescente de desvio,
+por matriz e participante, incluindo o coletivo. Os atalhos abrem as comparações
+individuais correspondentes; matrizes recalculadas remetem aos indicadores.
+São diagnósticos da última simulação, sem ajuste automático de respostas.
+O histórico mostra campo, valor anterior e novo valor, mantendo justificativas,
+fontes e evidências. O registro original em JSON continua disponível.
 
 **Todos os cenários** reúne cenários atuais, cadastros em andamento e versões
 anteriores salvas. Permite busca pelo nome (sem distinguir acentos) e filtro por
@@ -88,11 +103,25 @@ novamente ou baixar a recuperação. Uma gravação só é anunciada como conclu
 após a confirmação do backend. Edições ainda não confirmadas acionam o aviso de
 saída. A cópia do navegador é uma proteção adicional; não substitui o banco.
 
-Para backup completo, encerre a aplicação e copie `data/studies.sqlite3`. Não
-copie somente o arquivo principal enquanto houver gravações: SQLite pode usar os
-arquivos `-wal` e `-shm`. O banco e esses auxiliares são ignorados pelo Git, e
-`make clean` os preserva. A aplicação continua local e sem sincronização entre
-computadores.
+Em **Todos os cenários → Backup e restauração**, ou em **Versões e arquivos**,
+use **Baixar backup completo**. O portal aguarda o salvamento pendente e gera um
+snapshot transacional da biblioteca em `.ahp-backup.json`, incluindo versões,
+áreas de trabalho com respostas ainda não simuladas, cadastros e exclusões.
+Gravações já confirmadas no WAL também entram; não é necessário encerrar o servidor.
+Arquivos citados nos campos de evidência e planilhas externas não são anexados.
+
+**Restaurar backup da biblioteca** aceita esse arquivo de até 32 MB e pede
+confirmação. Acrescenta registros ausentes e mantém registros idênticos.
+Se houver qualquer registro divergente, vínculo inválido ou conflito com exclusão,
+toda a restauração é cancelada, preservando os dados atuais. Assim, um backup
+antigo não sobrescreve uma coleta mais recente. Em uma biblioteca vazia, recupera
+integralmente o estado salvo, inclusive o progresso da coleta. O backup da
+biblioteca é diferente do JSON de uma única versão, usado na CLI.
+
+Como alternativa manual, encerre a aplicação antes de copiar `data/studies.sqlite3`.
+Não copie somente o arquivo principal durante gravações: SQLite pode usar `-wal`
+e `-shm`. O banco e esses auxiliares são ignorados pelo Git, e `make clean` os
+preserva. A aplicação continua local e sem sincronização automática entre computadores.
 
 ## Modos
 
@@ -134,6 +163,9 @@ adicional de sintaxe para desenvolvimento; Node
 não é necessário para executar a aplicação. Quando Node está disponível,
 `tests/test_frontend.py` também renderiza os módulos de tela com snapshots HTTP
 reais e verifica questões, fontes, histórico e isolamento das edições.
+As regressões de revisão usam matrizes inconsistentes calculadas pelo motor real.
+Os testes de backup cobrem WAL, retomada, idempotência, conflitos, entradas
+inválidas e rollback integral, com armazenamento temporário.
 
 Documentação do framework:
 [Flask Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) e

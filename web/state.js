@@ -28,6 +28,7 @@ export const state = {
   comparison: null,
   sourceAlternative: 0,
   error: "",
+  focusTarget: null,
 };
 
 export function payload() {
@@ -94,6 +95,7 @@ export function initialize(snapshot, resetReference = true, saved = false) {
   state.contextIndex = Number(progress.context) || 0;
   state.participant = Number(progress.participant) || 0;
   state.error = "";
+  state.focusTarget = null;
   if (resetReference) {
     state.reference = snapshot;
     state.comparison = null;

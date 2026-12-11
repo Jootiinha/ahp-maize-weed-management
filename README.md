@@ -90,6 +90,11 @@ versões calculadas. JSON antigos de `data/scenarios/` são migrados sem alterar
 originais. Uma edição concorrente em outra aba é detectada, sem sobrescrita.
 Consulte [o fluxo, recuperação e backup](docs/interface.md).
 
+A simulação oferece pendências com acesso direto aos campos e revisão das
+tríades inconsistentes. Comparações de versões verificam compatibilidade da
+estrutura, e o histórico apresenta valores anteriores e novos. O backup completo
+e a restauração sem sobrescrita ficam em **Todos os cenários → Backup e restauração**.
+
 ## Estudos genéricos sem Excel ou YAML
 
 O cadastro visual gera a hierarquia e as comparações AHP. Perguntas de contexto

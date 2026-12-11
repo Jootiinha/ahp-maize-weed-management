@@ -12,6 +12,58 @@ import {
 } from "./ui.js";
 import { bars, curve } from "./charts.js";
 
+export function comparisonCompatibility(current, reference) {
+  const issues = [], differences = [];
+  if (!reference?.result) return { compatible: false, issues: ["A referência não possui resultado calculado."], differences };
+  const c = current.config, b = reference.config;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const d = c.definition, old = b.definition;
+  if (d.id !== old.id || (d.objective || d.title) !== (old.objective || old.title))
+    issues.push("Objetivo ou identificação do estudo diferente.");
+  if (!same(d.alternatives, old.alternatives) || !same(c.alternatives, b.alternatives))
+    issues.push("Alternativas, identificadores ou ordem diferentes.");
+  if (!same(d.criteria, old.criteria) || !same(c.indicators, b.indicators))
+    issues.push("Critérios, indicadores, unidades ou escalas diferentes.");
+  if (!same(c.question_specs.map((q) => q.key), b.question_specs.map((q) => q.key)))
+    issues.push("Estrutura das comparações diferente.");
+  if (!same(d.participants, old.participants)) differences.push("Composição dos participantes");
+  const normalized = (weights) => weights.map((w) => w / weights.reduce((s, v) => s + v, 0));
+  if (!same(normalized(current.document.weights), normalized(reference.document.weights))) differences.push("Pesos dos participantes");
+  if (current.document.mode !== reference.document.mode) differences.push("Modo de cálculo");
+  if (!same(c.eligibility, b.eligibility)) differences.push("Limites de elegibilidade");
+  if (c.consistency_limit !== b.consistency_limit) differences.push("Limite de consistência");
+  if (!same(current.document.data.performance, reference.document.data.performance)) differences.push("Valores dos indicadores");
+  if (!same(current.document.data.judgments, reference.document.data.judgments)) differences.push("Julgamentos registrados");
+  return { compatible: !issues.length, issues, differences };
+}
+
+export function inconsistencyReview(snapshot) {
+  const { config: c, result: r } = snapshot;
+  if (!r) return "";
+  const entries = [];
+  r.results.forEach((profile, participant) => profile.matrices.forEach((matrix, index) => {
+    if (matrix.cr <= c.consistency_limit) return;
+    const layout = c.matrix_layout[index];
+    const specs = c.question_specs.map((spec, question) => ({ ...spec, question })).filter((q) => q.matrix === layout.id);
+    const elements = [...new Map(specs.flatMap((q) => [[q.left_id, q.left], [q.right_id, q.right]])).keys()];
+    const name = c.participants[participant] || "Coletivo";
+    const locked = snapshot.document.mode === "computed" && layout.kind === "alternatives";
+    const rows = matrix.triads.map((triad) => {
+      const ids = triad.indices.map((i) => elements[i]);
+      const questions = specs.filter((q) => ids.includes(q.left_id) && ids.includes(q.right_id));
+      const links = locked
+        ? button("Revisar indicadores", "review-indicator", false, `data-index="${layout.indicator}"`)
+        : questions.map((q) => {
+          const profiles = participant < c.participants.length ? [participant] : c.participants.map((_, i) => i);
+          return `<div>${esc(q.left)} / ${esc(q.right)}<div class="actions">${profiles.map((p) => button(`${esc(q.id)} · ${esc(c.participants[p])}`, "review-question", false, `data-profile="${p}" data-question="${q.question}"`)).join("")}</div></div>`;
+        }).join("");
+      return [questions.map((q) => esc(q.id)).join(" · "), num(triad.log_residual, 4), links];
+    });
+    entries.push(`<details class="source-record"><summary>${esc(name)} · ${esc(specs[0]?.group || layout.id)} · RC ${pct(matrix.cr)}</summary><p>Tríades ordenadas do maior para o menor desvio. A revisão depende do participante; nenhuma resposta será ajustada automaticamente.${locked ? " Esta matriz é calculada pelos indicadores e não aceita edição manual." : ""}</p>${table(["Comparações", "Desvio logarítmico", "Revisar"], rows)}</details>`);
+  }));
+  return entries.length ? card("Revisar inconsistências", "<p>Abra uma matriz para localizar os julgamentos que mais divergem entre si. Os valores pertencem à última simulação calculada.</p>" + entries.join("")) : "";
+}
+
 export function results() {
   const { config: c, result: r } = state.snapshot;
   if (!r)
@@ -29,6 +81,7 @@ export function results() {
   const collective = r.results.at(-1),
     baseline = state.comparison || state.reference;
   const previous = baseline?.result?.results.at(-1)?.priorities;
+  const compatibility = comparisonCompatibility(state.snapshot, baseline);
   const sorted = collective.priorities
     .map((p, i) => [p, i])
     .sort((a, b) => b[0] - a[0]);
@@ -42,6 +95,7 @@ export function results() {
   );
   html += `<div class="grid three spaced">${metric("Maior prioridade", esc(c.alternatives[sorted[0][1]]), pct(sorted[0][0]))}${metric("Maior razão de consistência", pct(maxCR), maxCR <= c.consistency_limit ? "Dentro do limite configurado" : "Revisão dos julgamentos necessária")}${metric("Elegibilidade", Object.keys(c.eligibility).length ? `${r.eligible.filter(Boolean).length} / ${c.alternatives.length}` : "Não avaliada", Object.keys(c.eligibility).length ? "Verificação dos limites da versão" : "Sem filtro configurado")}</div>`;
   html += warnings(r.warnings);
+  html += inconsistencyReview(state.snapshot);
   html += `<div class="actions">${button("Todos os cenários", "scenarios")}${button("Arquivos e histórico", "files")}</div>`;
   html += simulationData();
   html += `<div class="grid two">${card("Ranking coletivo", bars(collective.priorities, c.alternatives))}${card(
@@ -51,16 +105,17 @@ export function results() {
       sorted.map(([p, i]) => [
         esc(c.alternatives[i]),
         pct(p),
-        previous &&
-        baseline.config.alternatives.join("|") === c.alternatives.join("|")
+        previous && compatibility.compatible
           ? pct(previous[i])
           : "—",
-        previous &&
-        baseline.config.alternatives.join("|") === c.alternatives.join("|")
+        previous && compatibility.compatible
           ? `${p - previous[i] >= 0 ? "+" : ""}${num((p - previous[i]) * 100)} p.p.`
           : "—",
       ]),
     ) +
+      (compatibility.compatible
+        ? `<p class="hint">${compatibility.differences.length ? `Diferenças entre versões: ${compatibility.differences.map(esc).join("; ")}.` : "Mesma estrutura e mesmos dados de cálculo."}</p>`
+        : `<div class="alert" role="status"><strong>Comparação indisponível</strong><ul>${compatibility.issues.map((issue) => `<li>${esc(issue)}</li>`).join("")}</ul></div>`) +
       `<p class="hint">${esc(baseline?.document?.name || "Sem referência")}</p><label for="compare-version" class="hint">Comparar com versão salva</label><select id="compare-version"><option value="">Referência aberta ao iniciar</option>${(
         state.bootstrap?.saved || []
       )

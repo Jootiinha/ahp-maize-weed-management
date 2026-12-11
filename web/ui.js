@@ -53,6 +53,10 @@ export function uploadBox() {
   return `<div class="upload-card"><h3>Importar um arquivo</h3><p class="hint spaced">Planilha Excel, cenário JSON ou definição YAML.</p><label for="upload" class="hint">Arquivo do estudo</label><input class="file-input" id="upload" type="file" accept=".xlsx,.xlsm,.json,.yaml,.yml"><p class="hint">Até 32 MB · O arquivo original é preservado.</p></div>`;
 }
 
+export function backupControls() {
+  return card("Backup da biblioteca", `<p>Baixe todos os cenários, versões, coletas em andamento e cadastros deste computador.</p><div class="actions">${button("Baixar backup completo", "backup-library")}</div><label for="restore-backup">Restaurar backup da biblioteca</label><input id="restore-backup" type="file" accept=".json"><p class="hint">Selecione o arquivo .ahp-backup.json baixado pelo portal (até 32 MB). A restauração acrescenta registros sem substituir os atuais. Havendo conflito, nenhum dado é restaurado.</p>`);
+}
+
 export function library() {
   const saved = state.bootstrap?.saved || [];
   return saved.length

@@ -308,6 +308,11 @@ dialog p { color: var(--muted); font-size: 13px; }
 .check-field input { width: auto; }
 .section-tabs button[aria-current="step"] { border-bottom: 2px solid var(--ink); font-weight: 600; }
 .autosave-error { color: #9b2727; }
+.review-list { list-style: none; padding: 0; max-height: 420px; overflow: auto; }
+.review-list li { margin: 8px 0; }
+.review-list button { text-align: left; width: 100%; overflow-wrap: anywhere; }
+.history-values td, .history-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.history-values td { min-width: 150px; max-width: 420px; vertical-align: top; }
 
 /* Lista de cenários: colunas estáveis e ações compactas. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

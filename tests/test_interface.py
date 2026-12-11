@@ -286,3 +286,28 @@ def test_default_start_is_empty_and_requires_manual_definition(client):
     response = client.post("/api/new", json={}, headers=HEADERS)
     assert response.status_code == 400
     assert client.get("/api/bootstrap").json["studies"] == []
+
+
+def test_import_preserves_published_study_and_reports_unknown_classification(client, tmp_path):
+    from openpyxl import load_workbook
+
+    source = ROOT / "Coleta AHP.xlsm"
+    if not source.exists():
+        pytest.skip("Fonte não distribuída")
+    original = source.read_bytes()
+    book = load_workbook(source, data_only=True)
+    book["Dados"]["D28"] = "Estudo publicado"
+    path = tmp_path / "coleta.xlsx"
+    book.save(path)
+    response = client.post("/api/import", headers=HEADERS, data={"file": (io.BytesIO(path.read_bytes()), path.name)})
+    assert response.status_code == 200, response.json
+    entry = next(r for r in response.json["sources"] if r["key"] == "A3/S42")
+    assert entry["classification"] == "Estudo publicado"
+    assert entry["classification_cell"] == "Dados!D28"
+    book["Dados"]["D28"] = "Categoria desconhecida"
+    book.save(path)
+    book.close()
+    response = client.post("/api/import", headers=HEADERS, data={"file": (io.BytesIO(path.read_bytes()), path.name)})
+    assert response.status_code == 400
+    assert all(text in response.json["error"] for text in ["Dados!D28", "A3/S42", "Categoria desconhecida", "Opções aceitas", "Estudo publicado"])
+    assert source.read_bytes() == original

@@ -9,7 +9,7 @@ from zipfile import BadZipFile
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 from openpyxl.utils.exceptions import InvalidFileException
 
@@ -158,6 +158,62 @@ def create_app(
             workbook_available=workbook_path.is_file(),
             warnings=migration_warnings,
         )
+
+    @app.get("/api/backup")
+    def backup():
+        return Response(
+            scenarios.encode(store.backup()),
+            mimetype="application/json",
+            headers={"Content-Disposition": 'attachment; filename="biblioteca-ahp.ahp-backup.json"'},
+        )
+
+    @app.post("/api/restore")
+    def restore():
+        upload = request.files.get("file")
+        if not upload or not upload.filename:
+            raise ValueError("Selecione um backup completo da biblioteca")
+        try:
+            content = json.loads(upload.read().decode("utf-8-sig"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError("Arquivo de backup inválido; use o JSON completo baixado pelo portal") from exc
+
+        def validate_edits(document, edits):
+            allowed = {
+                "questions", "performance", "weights", "limits", "mode", "name", "reason",
+                "answers", "provenance", "documentary_reviews", "collection_state", "dirty",
+            }
+            if set(edits) - allowed:
+                raise ValueError("Campos de edição desconhecidos")
+            config = scenarios.configuration(document)
+            defaults = {
+                "document": document, "storage": None,
+                "questions": [question_rows(document, i) for i in range(len(config["participants"]))],
+                "performance": document["data"]["performance"], "weights": document["weights"],
+                "limits": config["eligibility"], "mode": document["mode"],
+                "name": document["name"], "reason": document["reason"],
+                "answers": document["data"].get("collection_answers", {}),
+            }
+            draft({**defaults, **edits})
+            progress = edits.get("collection_state", {})
+            if not isinstance(progress, dict):
+                raise ValueError("Progresso de coleta inválido")
+            sizes = {
+                "participant": len(config["participants"]), "question": len(config["question_specs"]),
+                "indicator": len(config["indicators"]), "context": len(config["definition"].get("questions", [])),
+            }
+            for field, size in sizes.items():
+                if field in progress and (
+                    type(progress[field]) is not int or not 0 <= progress[field] < max(1, size)
+                ):
+                    raise ValueError("Progresso de coleta fora dos limites")
+            if "step" in progress and progress["step"] not in {"context", "indicators", "comparisons", "review"}:
+                raise ValueError("Etapa de coleta inválida")
+
+        try:
+            counts = store.restore_backup(content, validate_edits)
+        except sqlite3.IntegrityError as exc:
+            raise ValueError("Backup com registros ou vínculos inválidos; nenhum dado foi restaurado") from exc
+        return jsonify(restored=counts)
 
     def workspace_snapshot(workspace):
         snapshot = present(workspace["document"])
