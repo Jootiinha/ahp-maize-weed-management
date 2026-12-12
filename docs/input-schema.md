@@ -43,10 +43,13 @@ ou campos obrigatórios, duplicações, valores não finitos, escala inválida e
 unidades incompatíveis interrompem a leitura. Vírgulas decimais são aceitas;
 separadores de milhares ambíguos não são presumidos.
 
-Declarações de simulação em B3 das abas de participantes e classificações de
-hipótese em Dados!D32:D33 permanecem separadas dos relatos posteriores do
-pesquisador. A aba `Registro revisao` não comprova consentimento ou validação
-experimental. Veja as pendências em [Revisão científica](revisao.md).
+Declarações históricas de simulação em B3 das abas de participantes e
+classificações de hipótese em Dados!D32:D33 permanecem preservadas no arquivo.
+Em 12/12/2026, o pesquisador confirmou que os dados fornecidos são concretos;
+essa confirmação é registrada no artigo e na [revisão editorial](revisao.md),
+sem alterar células, julgamentos ou registrar reconciliações automaticamente
+no banco. A classificação histórica e a confirmação posterior são informações
+de proveniência distintas. A aba `Registro revisao` não comprova aprovação ética.
 
 `config/study.yaml` contém controles de RC e sensibilidade. Premissas sem campo
 próprio na fonte ficam em `data/supplementary/prototype.yaml`. Expectativas da

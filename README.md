@@ -1,10 +1,10 @@
 # AHP aplicado ao manejo de plantas daninhas no milho
 
-Projeto computacional do estudo de caso quantitativo exploratório em Lorena/SP, Universidade Federal Fluminense (UFF). Compara manejo manual, mecânico convencional, químico e robotizado por AHP, preservando a distinção entre observações relatadas, estimativas econômicas e julgamentos.
+Projeto computacional do estudo de caso de apoio à decisão em Lorena/SP, Universidade Federal Fluminense (UFF). Compara manejo manual, mecânico convencional, químico e robotizado por AHP, com os dados concretos fornecidos pelo pesquisador e identificação dos registros locais, valores calculados, referências externas e preferências.
 
 Autor correspondente: João Carlos Romero Monteiro — joaocrm@id.uff.br; joaocrmonteiro@gmail.com. Orientação e coautoria proposta: Cecilia Toledo Hernandez — ctoledo@id.uff.br; participação na autoria sujeita à aprovação da docente.
 
-**Estado do estudo:** a planilha `Coleta AHP.xlsm` contém 153 comparações, usadas para formar 44 matrizes na análise individual e agregada. O PDF é uma versão para revisão: faltam fotografia, reconciliação de classificações da fonte, confirmação bibliográfica completa e aprovação científica dos autores. Veja [revisão](docs/revisao.md) e [mapeamento](docs/input-schema.md). Resultados e verificações de uma nova execução devem ser conferidos no manifesto e nos relatórios gerados.
+**Estado do estudo:** a planilha `Coleta AHP.xlsm` contém 153 comparações, usadas para formar 44 matrizes na análise individual e agregada. Em 12/12/2026, o pesquisador confirmou que os dados fornecidos são concretos. O artigo incorpora essa confirmação, explicita o AHP e relaciona os resultados aos seis hectares da propriedade. Os rótulos históricos da planilha e seus avisos permanecem preservados. O PDF segue para revisão dos autores; veja [estado editorial](docs/revisao.md) e [mapeamento](docs/input-schema.md).
 
 ## Instalação e execução
 
@@ -58,11 +58,13 @@ A fonte original não é substituída. A versão em revisão mantém a estrutura
 
 A prioridade AHP é condicional às preferências, aos indicadores e à discretização. Não é probabilidade, ganho causal ou comprovação da superioridade do robô. Energia final não inclui fabricação/metabolismo; massa de ingrediente ativo não mede toxicidade. Controle mínimo de 80% e dano máximo de 10% são limites assumidos, sem validação agronômica independente. Cenários não são recomendações fitossanitárias.
 
-95% de controle, 3% de danos e 6 h/ha do robô são observações informadas pelo pesquisador, sem registros brutos/protocolo disponíveis. Vida útil de 2.500 ha é premissa econômica. O custo detalhado não substitui o valor de entrada arredondado. Participantes autorizaram nomes segundo o pesquisador; não se afirma aprovação ética institucional nem entrevista independente documentada.
+95% de controle, 3% de danos e 6 h/ha do robô são dados de campo fornecidos e confirmados pelo pesquisador. Vida útil de 2.500 ha é parâmetro econômico de rateio; energia de rede é calculada a partir da bateria e da eficiência adotada. O custo detalhado não substitui o indicador de entrada arredondado. A confirmação do autor não transforma esses cálculos em medições diretas nem modifica a planilha. A autorização dos nomes e a validação dos perfis foram informadas pelo pesquisador.
+
+Na planilha atual, `recorded` e `computed` diferem nas prioridades individuais em até 7,9779 pontos percentuais. O artigo usa `recorded`, preservando as comparações registradas. Sensibilidade varia os dados ou preferências em cenários identificados; não reclassifica a base como incerta.
 
 ## Citação e referências
 
-Use `CITATION.cff` para citar o software. Não há DOI, ORCID nem publicação em periódico confirmados. Bibliografia original em `paper/references.bib`, estado de verificação em `docs/revisao.md`. Fonte metodológica: Saaty (2008), Forman e Peniwati (1998); demais fontes científicas são preservadas no manuscrito.
+Use `CITATION.cff` para citar o software. Não há DOI, ORCID nem publicação em periódico do próprio projeto confirmados. Metadados das seis referências conferidos em 12/12/2026; as listas de autores de Leinecker e Upadhyay foram completadas a partir das fontes. Veja `paper/references.bib` e o alcance da verificação em `docs/revisao.md`.
 
 Repositório: https://github.com/Jootiinha/ahp-maize-weed-management . Licenciamento de código/dados/manuscrito ainda exige escolha do titular; veja `LICENSE`.
 

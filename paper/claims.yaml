@@ -11,5 +11,5 @@ equal_participant_weights: true
 all_eligible: true
 consistency_limit: 0.10
 # Identifica a fonte da prosa revisada; não é aprovação científica.
-reference_input_sha256: 8a59bee2dbfe2c02de18ff914fb9ebf2fac42eddbc989c14b8e11730d936a761
-reference_context_sha256: 2435945badc35621c9f6918bca8cbbc9008b8d516daa8943102819f5ec1300de
+reference_input_sha256: 077d9ef7bbb2bf9de5375d8a48e8eae58fc5bb6ee600b0131d9ff788066843d6
+reference_context_sha256: f93391fd7e4f610983efbbaf7de2b4574b6f67feca48c20f7f1ea1fdea16fc21

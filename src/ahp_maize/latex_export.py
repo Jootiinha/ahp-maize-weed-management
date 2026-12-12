@@ -1,5 +1,7 @@
 """Exportação de números e tabelas para LaTeX; regras editoriais ficam em editorial."""
 
+from fractions import Fraction
+
 from .ranking import rank
 
 # Compatibility for existing callers; editorial rules live outside the exporter.
@@ -44,6 +46,13 @@ def export_latex(results, performance, sensitivities, tables, config, target):
                 commands[person + name + "Priority" + lang] = fmt(results[p]["priorities"][i] * 100)
         for k in range(4):
             commands["Criterion" + chr(65 + k) + "Weight" + lang] = fmt(r["criteria"][k] * 100)
+            robot_intervals = [
+                x for x in sensitivities["criteria"][k]["leadership"] if x["leader"] == 3
+            ]
+            if robot_intervals:
+                interval = robot_intervals[0]
+                boundary = interval["start"] if interval["start"] > 0 else interval["end"]
+                commands["Criterion" + chr(65 + k) + "RobotBoundary" + lang] = fmt(boundary * 100)
         for k in range(7):
             commands["Indicator" + chr(65 + k) + "Weight" + lang] = fmt(r["global"][k] * 100)
         ranked = rank(r["priorities"], config["alternatives"])
@@ -54,6 +63,9 @@ def export_latex(results, performance, sensitivities, tables, config, target):
         )
         commands["RobotCost" + lang] = fmt(performance[0, 3])
         commands["RobotSavings" + lang] = fmt((1 - performance[0, 3] / performance[0, 0]) * 100)
+        commands["ModeMaxDifference" + lang] = fmt(
+            max((x["max_abs_difference"] for x in tables["mode_comparison"]), default=0) * 100
+        )
     commands["TotalMatrices"] = str(sum(len(x["matrices"]) for x in results))
     commands["ConsistentMatrices"] = str(
         sum(m["cr"] <= config["consistency_limit"] for x in results for m in x["matrices"])
@@ -73,7 +85,45 @@ def export_latex(results, performance, sensitivities, tables, config, target):
         + "\n",
         encoding="utf-8",
     )
-    for name, rows in tables.items():
+    # Tabelas explicativas derivadas da mesma execução, sem modificar a análise.
+    article_tables = dict(tables)
+    article_tables["contributions"] = [
+        {
+            "Indicador": spec["name"],
+            "Química (p.p.)": r["global"][k] * r["local"][k][2] * 100,
+            "Robô (p.p.)": r["global"][k] * r["local"][k][3] * 100,
+            "Diferença": r["global"][k] * (r["local"][k][3] - r["local"][k][2]) * 100,
+        }
+        for k, spec in enumerate(config["indicators"])
+    ]
+    cost_matrix = {
+        (x["row"], x["column"]): x["value"]
+        for x in tables["matrices"]
+        if x["participant"] == "Grupo" and x["matrix"] == 5
+    }
+    article_tables["cost_matrix"] = [
+        {
+            "Alternativa": f"A{i}",
+            **{f"A{j}": str(Fraction(cost_matrix[i, j]).limit_denominator(9)) for j in range(1, 5)},
+        }
+        for i in range(1, 5)
+    ]
+    answers = {x["question"]: x["answer"] for x in tables["collection_answers"]}
+    area = answers.get("area_milho")
+    if area is not None:
+        commands_area = str(area).replace(".", ",")
+        with (target / "results.tex").open("a", encoding="utf-8") as stream:
+            stream.write("\\newcommand{\\FarmArea}{" + commands_area + "}\n")
+        article_tables["farm_totals"] = [
+            {
+                "Alternativa": name,
+                "Custo (R$)": f"{area * performance[0, i]:.2f}".replace(".", ","),
+                "Operação (h)": f"{area / performance[1, i]:.1f}".replace(".", ","),
+                "Trabalho (h-p)": f"{area * performance[2, i]:.1f}".replace(".", ","),
+            }
+            for i, name in enumerate(config["alternatives"])
+        ]
+    for name, rows in article_tables.items():
         if not rows or name in {
             "matrices",
             "sensitivity_grid",
@@ -135,13 +185,23 @@ def export_latex(results, performance, sensitivities, tables, config, target):
         if name == "indicator_scenarios":
             rows = [
                 {
-                    "indicator": x["indicator"],
-                    "value": x["value"],
+                    "Indicador": x["indicator"],
+                    "Valor": x["value"],
+                    "Elegível": "Sim" if x["eligible"][3] else "Não",
                     "Química (%)": x["priorities"][2] * 100,
                     "Robô (%)": x["priorities"][3] * 100,
                 }
                 for x in rows
                 if x["indicator"] in {"S11", "S21", "S31"} and x["alternative"] == 3
+            ]
+        if name == "performance":
+            rows = [
+                {
+                    "Indicador": spec["name"],
+                    "Unidade": spec["unit"],
+                    **{f"A{i + 1}": float(v) for i, v in enumerate(performance[k])},
+                }
+                for k, spec in enumerate(config["indicators"])
             ]
         if name == "leadership":
             rows = [

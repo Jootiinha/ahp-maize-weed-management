@@ -214,6 +214,48 @@ def test_bibliography_and_dynamic_tables():
     assert "33,67" not in text and "32,59" not in text
 
 
+@pytest.mark.parametrize("area", [3, 6])
+def test_article_explanatory_tables_follow_the_run(tmp_path, area):
+    import copy
+    import re
+
+    from ahp_maize.analysis import evaluate
+    from ahp_maize.latex_export import export_latex
+    from ahp_maize.reporting import build_tables
+
+    path = ROOT / "Coleta AHP.xlsm"
+    if not path.exists():
+        pytest.skip("Fonte primária não distribuída")
+    config = load_config()
+    data = read_excel(path, config)
+    config.update(data["study"])
+    data["collection_answers"]["area_milho"] = area
+    original = copy.deepcopy(data)
+    calculation = evaluate(data, config)
+    tables = build_tables(data, calculation, config)
+    export_latex(
+        calculation["results"], data["performance"], calculation["sensitivity"], tables,
+        config, tmp_path,
+    )
+    totals = (tmp_path / "tables/farm_totals.tex").read_text()
+    robot_cost = f"{area * data['performance'][0, 3]:.2f}".replace(".", ",")
+    assert f"Robô & {robot_cost}" in totals
+    assert f"Manual & {area * 450:.2f}".replace(".", ",") in totals
+    contribution_text = (tmp_path / "tables/contributions.tex").read_text()
+    values = [
+        [float(x.replace(",", ".")) for x in line.split(" & ")[1:]]
+        for line in re.findall(r"^(.+?) \\\\\n", contribution_text, re.M)
+    ]
+    sums = np.array(values).sum(axis=0)
+    group = calculation["results"][-1]["priorities"]
+    assert sums == pytest.approx([group[2] * 100, group[3] * 100, (group[3] - group[2]) * 100], abs=1e-4)
+    scenario_text = (tmp_path / "tables/indicator_scenarios.tex").read_text()
+    assert "S31 & 47,5 & Não" in scenario_text
+    assert "S31 & 95 & Sim" in scenario_text
+    assert data["sources"] == original["sources"]
+    assert data["judgments"] == original["judgments"]
+
+
 def test_native_invalid_choice(tmp_path):
     path = ROOT / "Coleta AHP.xlsm"
     if not path.exists():
