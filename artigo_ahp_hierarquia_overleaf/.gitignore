@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+build/*.aux
+build/*.log
+build/*.out
+build/*.synctex.gz

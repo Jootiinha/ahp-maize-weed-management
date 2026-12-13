@@ -1,0 +1,4 @@
+numpy
+openpyxl
+matplotlib
+seaborn>=0.13
