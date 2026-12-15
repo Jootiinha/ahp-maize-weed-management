@@ -5,13 +5,42 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from modelo import J, K, N, X, amostrar, operacao_robo, run
+from modelo import HA_ANO, HORAS_LIMPEZA, J, K, N, X, amostrar, operacao_robo, run
 
 METODOS = ("discreto", "continuo", "hibrido")
 LIMITES = [(75, 10), (80, 10), (85, 10), (80, 8), (80, 12)]
 
 
+def limiares_operacionais(destino):
+    """M2 com duas passadas, controle e dano fixos. Varia uma duração por vez."""
+    linhas = []
+    for indicador, lo in (("operacao", 8.), ("supervisao", 0.)):
+        def avaliar(h):
+            x = X.copy()
+            if indicador == "operacao":
+                x[3, [0, 1, 2, 5]] = operacao_robo(horas=h)
+            else:
+                x[3, 2] = h
+                x[3, 0] -= (HORAS_LIMPEZA - h) * 18.75
+            return x[3, 0], run(x, "principal", "continuo")[1]
+
+        hi = HORAS_LIMPEZA
+        assert avaliar(lo)[1].argmax() == 2 and avaliar(hi)[1].argmax() == 1
+        for _ in range(45):
+            h = (lo + hi) / 2
+            custo, notas = avaliar(h)
+            if notas[2] > notas[1]:
+                lo = h
+            else:
+                hi = h
+        assert np.isclose(notas[1], notas[2]) and notas[1] > notas[0]
+        linhas.append((indicador, h, custo, *notas))
+    pd.DataFrame(linhas, columns=["variavel", "h_ha", "custo", *N[[0, 1, 3]]]).to_csv(
+        destino / "limiares_operacionais.csv", index=False)
+
+
 def deterministico(destino):
+    limiares_operacionais(destino)
     parcelas = {}
     ids, v = run(X, "principal", "continuo", contributions=parcelas)
     assert np.allclose(sum(parcelas.values()), v)
@@ -24,7 +53,7 @@ def deterministico(destino):
         x[3, 4] = dano
         return run(x, "principal", "continuo")[1]
 
-    lo, hi = 3., 4.
+    lo, hi = 1., 4.
     assert dano_robo(lo).argmax() == 2 and dano_robo(hi).argmax() == 1
     for _ in range(45):
         meio = (lo + hi) / 2
@@ -35,7 +64,7 @@ def deterministico(destino):
             hi = meio
     print("Empate robô/mecânico em M2, dano (%):", meio)
     casos = []
-    for i, h, valores in [(0, 0, [450, 449.99]), (3, 4, [3, 3.5, meio, 4]),
+    for i, h, valores in [(0, 0, [450, 449.99]), (3, 0, [449.99, 450, 450.01]), (3, 4, [2, 2.5, 3, 3.5, meio, 4]),
                           (3, 3, [80, 85, 89.9, 90])]:
         for valor in valores:
             x = X.copy()
@@ -43,11 +72,11 @@ def deterministico(destino):
             for metodo in METODOS:
                 ids, v = run(x, "principal", metodo)
                 casos.append((metodo, N[i], K[h], valor, *v))
-            if h == 0:
-                # Apenas a comparação entre os dois custos convencionais é afetada.
+            if h == 0 and i == 0:
+                # Teste de proximidade dos custos em relação ao mecânico.
                 ajustado = x.copy()
-                if abs(valor - x[1, 0]) <= 0.01 * x[1, 0]:
-                    ajustado[0, 0] = x[1, 0]
+                proximos = np.abs(x[:, 0] - x[1, 0]) <= 0.01 * x[1, 0]
+                ajustado[proximos, 0] = x[1, 0]
                 ids, v = run(ajustado, "principal", "discreto")
                 casos.append(("discreto_faixa_1pct", N[i], K[h], valor, *v))
             if h == 3:
@@ -62,10 +91,11 @@ def deterministico(destino):
     pd.DataFrame(casos, columns=["metodo", "alternativa", "indicador", "valor",
                                 *N[ids]]).to_csv(destino / "variacao_local.csv", index=False)
     custos = []
-    for vida in (30, 60, 100, 120, 300, 500):
+    for anos in (1, 1.5, 2, 2.5, 3, 4, 5, 6):
+        vida = HA_ANO * anos
         custo = operacao_robo(vida=vida)[0]
-        custos.append((vida, vida / (6 * 2), custo, 450 - custo, (450 - custo) / 36))
-    pd.DataFrame(custos, columns=["ha", "anos_12ha", "custo", "economia", "equilibrio_pct"]
+        custos.append((vida, anos, custo, 450 - custo, (450 - custo) / 36))
+    pd.DataFrame(custos, columns=["ha", "anos", "custo", "economia", "equilibrio_pct"]
                  ).to_csv(destino / "utilizacao.csv", index=False)
 
 
@@ -75,10 +105,28 @@ def simulacao(destino, seed):
     dano = np.empty_like(controle)
     contagens = {(bloco, m): np.zeros(3, dtype=int)
                  for bloco in ("preferencias", "desempenhos", "ambos") for m in METODOS}
+    # Índices 0, 1 e 3 de N, mais uma posição para nenhuma opção.
+    vitorias = {(c, d, m): np.zeros(5, dtype=int)
+                for c, d in LIMITES for m in METODOS}
     for i in range(len(controle)):
         x, j = amostrar(rng)
         controle[i] = x[[0, 1, 3], 3]
         dano[i] = x[[0, 1, 3], 4]
+        # Dentro do mesmo sorteio, filtros com o mesmo conjunto elegível
+        # produzem os mesmos escores. Reutiliza apenas esse resultado.
+        lideres = {}
+        for c, d in LIMITES:
+            elegiveis = tuple(np.flatnonzero((controle[i] >= c) & (dano[i] <= d)))
+            for m in METODOS:
+                chave = (elegiveis, m)
+                if chave not in lideres:
+                    if len(elegiveis) <= 1:
+                        lideres[chave] = (0, 1, 3)[elegiveis[0]] if elegiveis else 4
+                    else:
+                        opcoes, notas = run(x, "principal", m, j, filtering=True,
+                                            threshold=c, damage=d)
+                        lideres[chave] = opcoes[notas.argmax()]
+                vitorias[c, d, m][lideres[chave]] += 1
         if i < 10000:
             for (bloco, m), totais in contagens.items():
                 ids, v = run(X if bloco == "preferencias" else x, "principal", m,
@@ -87,6 +135,9 @@ def simulacao(destino, seed):
     pd.DataFrame([(*chave, *totais) for chave, totais in contagens.items()],
                  columns=["bloco", "metodo", *N[ids]]).to_csv(
                      destino / "fontes_variacao.csv", index=False)
+    pd.DataFrame([(*chave, *totais[[0, 1, 3, 4]]) for chave, totais in vitorias.items()],
+                 columns=["controle", "dano", "metodo", *N[[0, 1, 3]], "Nenhuma"]).to_csv(
+                     destino / "lideranca_limites.csv", index=False)
     linhas = []
     for c, d in LIMITES:
         mask = (controle >= c) & (dano <= d)

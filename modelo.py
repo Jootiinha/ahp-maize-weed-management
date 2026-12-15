@@ -6,6 +6,7 @@ from pathlib import Path
 
 P = Path(__file__).parent
 # Q01–Q09 transcritos das três planilhas coincidentes; valores orientados esquerda/direita
+# Linhas na ordem dos formulários: João, Henrique e Luiz.
 J = np.array(
     [
         [1, 1 / 3, 3, 1 / 3, 3, 9, 5, 3, 1 / 3],
@@ -38,9 +39,22 @@ HORAS_LIMPEZA = 12  # Total por hectare físico, já inclui as duas passadas.
 CONTROLE_ROBO = 80  # Estimativa de campo do autor após a limpeza completa.
 
 
-def operacao_robo(horas=HORAS_LIMPEZA, vida=300, manutencao=0.50):
+AREA_HA = 6
+SAFRAS_ANO = 2
+LIMPEZAS_SAFRA = 1  # Rateio informado para a área integral.
+VIDA_ANOS = 2  # Estimativa local com manutenção preventiva a cada safra.
+HA_ANO = AREA_HA * SAFRAS_ANO * LIMPEZAS_SAFRA
+VIDA_HA = VIDA_ANOS * HA_ANO
+MANUTENCAO_SAFRA = 100  # Reais, estimativa local por safra.
+AUTONOMIA_H = 8  # Relato do produtor para uma bateria por vez.
+KWH_NOMINAIS = 12 * 9 / 1000  # Pioneiro MBR 9A-YS, capacidade C10.
+RENDIMENTO_RECARGA = 0.80  # Hipótese ilustrativa, sem medição na tomada.
+
+
+def operacao_robo(horas=HORAS_LIMPEZA, vida=VIDA_HA, manutencao_safra=MANUTENCAO_SAFRA):
     """Custo, capacidade, supervisão e energia por hectare físico concluído."""
-    energia = 5.4 * horas / 8
+    manutencao = manutencao_safra / (AREA_HA * LIMPEZAS_SAFRA)
+    energia = KWH_NOMINAIS / RENDIMENTO_RECARGA * 3.6 * horas / AUTONOMIA_H
     custo = horas * 18.75 + 5000 / vida + energia / 3.6 * 0.95 + manutencao
     return custo, 1 / horas, horas, energia
 
@@ -71,8 +85,8 @@ def amostrar(rng):
     x[:, 4] = rng.triangular([1, 3, 1, 1], X[:, 4], [8, 15, 8, 10])
     x[3, [0, 1, 2, 5]] = operacao_robo(
         rng.triangular(8, HORAS_LIMPEZA, 18),
-        rng.triangular(100, 300, 500),
-        rng.triangular(0.5, 2, 15),
+        HA_ANO * rng.triangular(1, VIDA_ANOS, 3),
+        MANUTENCAO_SAFRA * rng.triangular(0.8, 1, 1.3),
     )
     j = J * np.exp(rng.normal(0, 0.15, J.shape))
     return x, np.clip(j, 1 / 9, 9)
@@ -193,10 +207,10 @@ def main():
     ):
         for name, j in [
             ("Grupo", J),
-            ("Joao", J[:1]),
+            ("João", J[:1]),
             ("Henrique", J[1:2]),
             ("Luiz", J[2:]),
-            ("Sem Joao", J[1:]),
+            ("Sem João", J[1:]),
             ("Sem Henrique", J[[0, 2]]),
             ("Sem Luiz", J[:2]),
         ]:

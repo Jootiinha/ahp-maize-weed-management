@@ -5,12 +5,12 @@ principal,discreto,True,True,Grupo,Custo,3,0.0
 principal,discreto,True,True,Grupo,Capacidade,3,0.015771299387613607
 principal,discreto,True,True,Grupo,Eficácia,3,0.0
 principal,discreto,True,True,Grupo,Dano,3,0.04622549644738945
-principal,discreto,True,True,Joao,criterios,3,0.0
-principal,discreto,True,True,Joao,Q08,2,
-principal,discreto,True,True,Joao,Custo,3,0.0
-principal,discreto,True,True,Joao,Capacidade,3,0.015771299387613607
-principal,discreto,True,True,Joao,Eficácia,3,0.0
-principal,discreto,True,True,Joao,Dano,3,0.04622549644738945
+principal,discreto,True,True,João,criterios,3,0.0
+principal,discreto,True,True,João,Q08,2,
+principal,discreto,True,True,João,Custo,3,0.0
+principal,discreto,True,True,João,Capacidade,3,0.015771299387613607
+principal,discreto,True,True,João,Eficácia,3,0.0
+principal,discreto,True,True,João,Dano,3,0.04622549644738945
 principal,discreto,True,True,Henrique,criterios,3,0.007933373029550743
 principal,discreto,True,True,Henrique,Q08,2,
 principal,discreto,True,True,Henrique,Custo,3,0.0
@@ -23,12 +23,12 @@ principal,discreto,True,True,Luiz,Custo,3,0.0
 principal,discreto,True,True,Luiz,Capacidade,3,0.015771299387613607
 principal,discreto,True,True,Luiz,Eficácia,3,0.0
 principal,discreto,True,True,Luiz,Dano,3,0.04622549644738945
-principal,discreto,True,True,Sem Joao,criterios,3,0.001982203809124356
-principal,discreto,True,True,Sem Joao,Q08,2,
-principal,discreto,True,True,Sem Joao,Custo,3,0.0
-principal,discreto,True,True,Sem Joao,Capacidade,3,0.015771299387613607
-principal,discreto,True,True,Sem Joao,Eficácia,3,0.0
-principal,discreto,True,True,Sem Joao,Dano,3,0.04622549644738945
+principal,discreto,True,True,Sem João,criterios,3,0.001982203809124356
+principal,discreto,True,True,Sem João,Q08,2,
+principal,discreto,True,True,Sem João,Custo,3,0.0
+principal,discreto,True,True,Sem João,Capacidade,3,0.015771299387613607
+principal,discreto,True,True,Sem João,Eficácia,3,0.0
+principal,discreto,True,True,Sem João,Dano,3,0.04622549644738945
 principal,discreto,True,True,Sem Henrique,criterios,3,0.0
 principal,discreto,True,True,Sem Henrique,Q08,2,
 principal,discreto,True,True,Sem Henrique,Custo,3,0.0
@@ -48,13 +48,13 @@ principal,discreto,True,False,Grupo,Capacidade,3,0.015771299387613607
 principal,discreto,True,False,Grupo,Eficácia,3,0.0
 principal,discreto,True,False,Grupo,Dano,3,0.04622549644738945
 principal,discreto,True,False,Grupo,Energia,3,0.0
-principal,discreto,True,False,Joao,criterios,4,3.289549702593056e-16
-principal,discreto,True,False,Joao,Q08,2,
-principal,discreto,True,False,Joao,Custo,3,0.0
-principal,discreto,True,False,Joao,Capacidade,3,0.015771299387613607
-principal,discreto,True,False,Joao,Eficácia,3,0.0
-principal,discreto,True,False,Joao,Dano,3,0.04622549644738945
-principal,discreto,True,False,Joao,Energia,3,0.0
+principal,discreto,True,False,João,criterios,4,3.289549702593056e-16
+principal,discreto,True,False,João,Q08,2,
+principal,discreto,True,False,João,Custo,3,0.0
+principal,discreto,True,False,João,Capacidade,3,0.015771299387613607
+principal,discreto,True,False,João,Eficácia,3,0.0
+principal,discreto,True,False,João,Dano,3,0.04622549644738945
+principal,discreto,True,False,João,Energia,3,0.0
 principal,discreto,True,False,Henrique,criterios,4,0.007826048723908524
 principal,discreto,True,False,Henrique,Q08,2,
 principal,discreto,True,False,Henrique,Custo,3,0.0
@@ -69,13 +69,13 @@ principal,discreto,True,False,Luiz,Capacidade,3,0.015771299387613607
 principal,discreto,True,False,Luiz,Eficácia,3,0.0
 principal,discreto,True,False,Luiz,Dano,3,0.04622549644738945
 principal,discreto,True,False,Luiz,Energia,3,0.0
-principal,discreto,True,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,discreto,True,False,Sem Joao,Q08,2,
-principal,discreto,True,False,Sem Joao,Custo,3,0.0
-principal,discreto,True,False,Sem Joao,Capacidade,3,0.015771299387613607
-principal,discreto,True,False,Sem Joao,Eficácia,3,0.0
-principal,discreto,True,False,Sem Joao,Dano,3,0.04622549644738945
-principal,discreto,True,False,Sem Joao,Energia,3,0.0
+principal,discreto,True,False,Sem João,criterios,4,0.0015057964605330802
+principal,discreto,True,False,Sem João,Q08,2,
+principal,discreto,True,False,Sem João,Custo,3,0.0
+principal,discreto,True,False,Sem João,Capacidade,3,0.015771299387613607
+principal,discreto,True,False,Sem João,Eficácia,3,0.0
+principal,discreto,True,False,Sem João,Dano,3,0.04622549644738945
+principal,discreto,True,False,Sem João,Energia,3,0.0
 principal,discreto,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,discreto,True,False,Sem Henrique,Q08,2,
 principal,discreto,True,False,Sem Henrique,Custo,3,0.0
@@ -98,14 +98,14 @@ principal,discreto,False,True,Grupo,Capacidade,3,0.015771299387613607
 principal,discreto,False,True,Grupo,Trabalho,3,0.007933373029550743
 principal,discreto,False,True,Grupo,Eficácia,3,0.0
 principal,discreto,False,True,Grupo,Dano,3,0.04622549644738945
-principal,discreto,False,True,Joao,criterios,3,0.0
-principal,discreto,False,True,Joao,Q07,2,
-principal,discreto,False,True,Joao,Q08,2,
-principal,discreto,False,True,Joao,Custo,3,0.0
-principal,discreto,False,True,Joao,Capacidade,3,0.015771299387613607
-principal,discreto,False,True,Joao,Trabalho,3,0.007933373029550743
-principal,discreto,False,True,Joao,Eficácia,3,0.0
-principal,discreto,False,True,Joao,Dano,3,0.04622549644738945
+principal,discreto,False,True,João,criterios,3,0.0
+principal,discreto,False,True,João,Q07,2,
+principal,discreto,False,True,João,Q08,2,
+principal,discreto,False,True,João,Custo,3,0.0
+principal,discreto,False,True,João,Capacidade,3,0.015771299387613607
+principal,discreto,False,True,João,Trabalho,3,0.007933373029550743
+principal,discreto,False,True,João,Eficácia,3,0.0
+principal,discreto,False,True,João,Dano,3,0.04622549644738945
 principal,discreto,False,True,Henrique,criterios,3,0.007933373029550743
 principal,discreto,False,True,Henrique,Q07,2,
 principal,discreto,False,True,Henrique,Q08,2,
@@ -122,14 +122,14 @@ principal,discreto,False,True,Luiz,Capacidade,3,0.015771299387613607
 principal,discreto,False,True,Luiz,Trabalho,3,0.007933373029550743
 principal,discreto,False,True,Luiz,Eficácia,3,0.0
 principal,discreto,False,True,Luiz,Dano,3,0.04622549644738945
-principal,discreto,False,True,Sem Joao,criterios,3,0.001982203809124356
-principal,discreto,False,True,Sem Joao,Q07,2,
-principal,discreto,False,True,Sem Joao,Q08,2,
-principal,discreto,False,True,Sem Joao,Custo,3,0.0
-principal,discreto,False,True,Sem Joao,Capacidade,3,0.015771299387613607
-principal,discreto,False,True,Sem Joao,Trabalho,3,0.007933373029550743
-principal,discreto,False,True,Sem Joao,Eficácia,3,0.0
-principal,discreto,False,True,Sem Joao,Dano,3,0.04622549644738945
+principal,discreto,False,True,Sem João,criterios,3,0.001982203809124356
+principal,discreto,False,True,Sem João,Q07,2,
+principal,discreto,False,True,Sem João,Q08,2,
+principal,discreto,False,True,Sem João,Custo,3,0.0
+principal,discreto,False,True,Sem João,Capacidade,3,0.015771299387613607
+principal,discreto,False,True,Sem João,Trabalho,3,0.007933373029550743
+principal,discreto,False,True,Sem João,Eficácia,3,0.0
+principal,discreto,False,True,Sem João,Dano,3,0.04622549644738945
 principal,discreto,False,True,Sem Henrique,criterios,3,0.0
 principal,discreto,False,True,Sem Henrique,Q07,2,
 principal,discreto,False,True,Sem Henrique,Q08,2,
@@ -155,15 +155,15 @@ principal,discreto,False,False,Grupo,Trabalho,3,0.007933373029550743
 principal,discreto,False,False,Grupo,Eficácia,3,0.0
 principal,discreto,False,False,Grupo,Dano,3,0.04622549644738945
 principal,discreto,False,False,Grupo,Energia,3,0.0
-principal,discreto,False,False,Joao,criterios,4,3.289549702593056e-16
-principal,discreto,False,False,Joao,Q07,2,
-principal,discreto,False,False,Joao,Q08,2,
-principal,discreto,False,False,Joao,Custo,3,0.0
-principal,discreto,False,False,Joao,Capacidade,3,0.015771299387613607
-principal,discreto,False,False,Joao,Trabalho,3,0.007933373029550743
-principal,discreto,False,False,Joao,Eficácia,3,0.0
-principal,discreto,False,False,Joao,Dano,3,0.04622549644738945
-principal,discreto,False,False,Joao,Energia,3,0.0
+principal,discreto,False,False,João,criterios,4,3.289549702593056e-16
+principal,discreto,False,False,João,Q07,2,
+principal,discreto,False,False,João,Q08,2,
+principal,discreto,False,False,João,Custo,3,0.0
+principal,discreto,False,False,João,Capacidade,3,0.015771299387613607
+principal,discreto,False,False,João,Trabalho,3,0.007933373029550743
+principal,discreto,False,False,João,Eficácia,3,0.0
+principal,discreto,False,False,João,Dano,3,0.04622549644738945
+principal,discreto,False,False,João,Energia,3,0.0
 principal,discreto,False,False,Henrique,criterios,4,0.007826048723908524
 principal,discreto,False,False,Henrique,Q07,2,
 principal,discreto,False,False,Henrique,Q08,2,
@@ -182,15 +182,15 @@ principal,discreto,False,False,Luiz,Trabalho,3,0.007933373029550743
 principal,discreto,False,False,Luiz,Eficácia,3,0.0
 principal,discreto,False,False,Luiz,Dano,3,0.04622549644738945
 principal,discreto,False,False,Luiz,Energia,3,0.0
-principal,discreto,False,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,discreto,False,False,Sem Joao,Q07,2,
-principal,discreto,False,False,Sem Joao,Q08,2,
-principal,discreto,False,False,Sem Joao,Custo,3,0.0
-principal,discreto,False,False,Sem Joao,Capacidade,3,0.015771299387613607
-principal,discreto,False,False,Sem Joao,Trabalho,3,0.007933373029550743
-principal,discreto,False,False,Sem Joao,Eficácia,3,0.0
-principal,discreto,False,False,Sem Joao,Dano,3,0.04622549644738945
-principal,discreto,False,False,Sem Joao,Energia,3,0.0
+principal,discreto,False,False,Sem João,criterios,4,0.0015057964605330802
+principal,discreto,False,False,Sem João,Q07,2,
+principal,discreto,False,False,Sem João,Q08,2,
+principal,discreto,False,False,Sem João,Custo,3,0.0
+principal,discreto,False,False,Sem João,Capacidade,3,0.015771299387613607
+principal,discreto,False,False,Sem João,Trabalho,3,0.007933373029550743
+principal,discreto,False,False,Sem João,Eficácia,3,0.0
+principal,discreto,False,False,Sem João,Dano,3,0.04622549644738945
+principal,discreto,False,False,Sem João,Energia,3,0.0
 principal,discreto,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,discreto,False,False,Sem Henrique,Q07,2,
 principal,discreto,False,False,Sem Henrique,Q08,2,
@@ -211,115 +211,115 @@ principal,discreto,False,False,Sem Luiz,Dano,3,0.04622549644738945
 principal,discreto,False,False,Sem Luiz,Energia,3,0.0
 principal,continuo,True,True,Grupo,criterios,3,0.0008808857145201556
 principal,continuo,True,True,Grupo,Q08,2,
-principal,continuo,True,True,Grupo,Custo,3,0.0
+principal,continuo,True,True,Grupo,Custo,3,7.656710514656253e-16
 principal,continuo,True,True,Grupo,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,True,Grupo,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,True,Grupo,Dano,3,3.8283552573281263e-16
-principal,continuo,True,True,Joao,criterios,3,0.0
-principal,continuo,True,True,Joao,Q08,2,
-principal,continuo,True,True,Joao,Custo,3,0.0
-principal,continuo,True,True,Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,True,True,Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,True,True,Joao,Dano,3,3.8283552573281263e-16
+principal,continuo,True,True,João,criterios,3,0.0
+principal,continuo,True,True,João,Q08,2,
+principal,continuo,True,True,João,Custo,3,7.656710514656253e-16
+principal,continuo,True,True,João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,True,True,João,Eficácia,3,7.656710514656253e-16
+principal,continuo,True,True,João,Dano,3,3.8283552573281263e-16
 principal,continuo,True,True,Henrique,criterios,3,0.007933373029550743
 principal,continuo,True,True,Henrique,Q08,2,
-principal,continuo,True,True,Henrique,Custo,3,0.0
+principal,continuo,True,True,Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,True,True,Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,True,Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,True,Henrique,Dano,3,3.8283552573281263e-16
 principal,continuo,True,True,Luiz,criterios,3,0.0
 principal,continuo,True,True,Luiz,Q08,2,
-principal,continuo,True,True,Luiz,Custo,3,0.0
+principal,continuo,True,True,Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,True,True,Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,True,Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,True,Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,True,True,Sem Joao,criterios,3,0.001982203809124356
-principal,continuo,True,True,Sem Joao,Q08,2,
-principal,continuo,True,True,Sem Joao,Custo,3,0.0
-principal,continuo,True,True,Sem Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,True,True,Sem Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,True,True,Sem Joao,Dano,3,3.8283552573281263e-16
+principal,continuo,True,True,Sem João,criterios,3,0.001982203809124356
+principal,continuo,True,True,Sem João,Q08,2,
+principal,continuo,True,True,Sem João,Custo,3,7.656710514656253e-16
+principal,continuo,True,True,Sem João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,True,True,Sem João,Eficácia,3,7.656710514656253e-16
+principal,continuo,True,True,Sem João,Dano,3,3.8283552573281263e-16
 principal,continuo,True,True,Sem Henrique,criterios,3,0.0
 principal,continuo,True,True,Sem Henrique,Q08,2,
-principal,continuo,True,True,Sem Henrique,Custo,3,0.0
+principal,continuo,True,True,Sem Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,True,True,Sem Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,True,Sem Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,True,Sem Henrique,Dano,3,3.8283552573281263e-16
 principal,continuo,True,True,Sem Luiz,criterios,3,0.001982203809124356
 principal,continuo,True,True,Sem Luiz,Q08,2,
-principal,continuo,True,True,Sem Luiz,Custo,3,0.0
+principal,continuo,True,True,Sem Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,True,True,Sem Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,True,Sem Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,True,Sem Luiz,Dano,3,3.8283552573281263e-16
 principal,continuo,True,False,Grupo,criterios,4,0.0006690513613731523
 principal,continuo,True,False,Grupo,Q08,2,
-principal,continuo,True,False,Grupo,Custo,3,0.0
+principal,continuo,True,False,Grupo,Custo,3,7.656710514656253e-16
 principal,continuo,True,False,Grupo,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,False,Grupo,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,False,Grupo,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Grupo,Energia,3,0.0
-principal,continuo,True,False,Joao,criterios,4,3.289549702593056e-16
-principal,continuo,True,False,Joao,Q08,2,
-principal,continuo,True,False,Joao,Custo,3,0.0
-principal,continuo,True,False,Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,True,False,Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,True,False,Joao,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Joao,Energia,3,0.0
+principal,continuo,True,False,Grupo,Energia,3,3.8283552573281263e-16
+principal,continuo,True,False,João,criterios,4,3.289549702593056e-16
+principal,continuo,True,False,João,Q08,2,
+principal,continuo,True,False,João,Custo,3,7.656710514656253e-16
+principal,continuo,True,False,João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,True,False,João,Eficácia,3,7.656710514656253e-16
+principal,continuo,True,False,João,Dano,3,3.8283552573281263e-16
+principal,continuo,True,False,João,Energia,3,3.8283552573281263e-16
 principal,continuo,True,False,Henrique,criterios,4,0.007826048723908524
 principal,continuo,True,False,Henrique,Q08,2,
-principal,continuo,True,False,Henrique,Custo,3,0.0
+principal,continuo,True,False,Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,True,False,Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,False,Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,False,Henrique,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Henrique,Energia,3,0.0
+principal,continuo,True,False,Henrique,Energia,3,3.8283552573281263e-16
 principal,continuo,True,False,Luiz,criterios,4,0.0005140465011547972
 principal,continuo,True,False,Luiz,Q08,2,
-principal,continuo,True,False,Luiz,Custo,3,0.0
+principal,continuo,True,False,Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,True,False,Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,False,Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,False,Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Luiz,Energia,3,0.0
-principal,continuo,True,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,continuo,True,False,Sem Joao,Q08,2,
-principal,continuo,True,False,Sem Joao,Custo,3,0.0
-principal,continuo,True,False,Sem Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,True,False,Sem Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,True,False,Sem Joao,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Sem Joao,Energia,3,0.0
+principal,continuo,True,False,Luiz,Energia,3,3.8283552573281263e-16
+principal,continuo,True,False,Sem João,criterios,4,0.0015057964605330802
+principal,continuo,True,False,Sem João,Q08,2,
+principal,continuo,True,False,Sem João,Custo,3,7.656710514656253e-16
+principal,continuo,True,False,Sem João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,True,False,Sem João,Eficácia,3,7.656710514656253e-16
+principal,continuo,True,False,Sem João,Dano,3,3.8283552573281263e-16
+principal,continuo,True,False,Sem João,Energia,3,3.8283552573281263e-16
 principal,continuo,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,continuo,True,False,Sem Henrique,Q08,2,
-principal,continuo,True,False,Sem Henrique,Custo,3,0.0
+principal,continuo,True,False,Sem Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,True,False,Sem Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,False,Sem Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,False,Sem Henrique,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Sem Henrique,Energia,3,0.0
+principal,continuo,True,False,Sem Henrique,Energia,3,3.8283552573281263e-16
 principal,continuo,True,False,Sem Luiz,criterios,4,0.0019513944472419834
 principal,continuo,True,False,Sem Luiz,Q08,2,
-principal,continuo,True,False,Sem Luiz,Custo,3,0.0
+principal,continuo,True,False,Sem Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,True,False,Sem Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,True,False,Sem Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,True,False,Sem Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,True,False,Sem Luiz,Energia,3,0.0
+principal,continuo,True,False,Sem Luiz,Energia,3,3.8283552573281263e-16
 principal,continuo,False,True,Grupo,criterios,3,0.0008808857145201556
 principal,continuo,False,True,Grupo,Q07,2,
 principal,continuo,False,True,Grupo,Q08,2,
-principal,continuo,False,True,Grupo,Custo,3,0.0
+principal,continuo,False,True,Grupo,Custo,3,7.656710514656253e-16
 principal,continuo,False,True,Grupo,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,True,Grupo,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,True,Grupo,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,True,Grupo,Dano,3,3.8283552573281263e-16
-principal,continuo,False,True,Joao,criterios,3,0.0
-principal,continuo,False,True,Joao,Q07,2,
-principal,continuo,False,True,Joao,Q08,2,
-principal,continuo,False,True,Joao,Custo,3,0.0
-principal,continuo,False,True,Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,False,True,Joao,Trabalho,3,1.1485065771984378e-15
-principal,continuo,False,True,Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,False,True,Joao,Dano,3,3.8283552573281263e-16
+principal,continuo,False,True,João,criterios,3,0.0
+principal,continuo,False,True,João,Q07,2,
+principal,continuo,False,True,João,Q08,2,
+principal,continuo,False,True,João,Custo,3,7.656710514656253e-16
+principal,continuo,False,True,João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,False,True,João,Trabalho,3,1.1485065771984378e-15
+principal,continuo,False,True,João,Eficácia,3,7.656710514656253e-16
+principal,continuo,False,True,João,Dano,3,3.8283552573281263e-16
 principal,continuo,False,True,Henrique,criterios,3,0.007933373029550743
 principal,continuo,False,True,Henrique,Q07,2,
 principal,continuo,False,True,Henrique,Q08,2,
-principal,continuo,False,True,Henrique,Custo,3,0.0
+principal,continuo,False,True,Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,False,True,Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,True,Henrique,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,True,Henrique,Eficácia,3,7.656710514656253e-16
@@ -327,23 +327,23 @@ principal,continuo,False,True,Henrique,Dano,3,3.8283552573281263e-16
 principal,continuo,False,True,Luiz,criterios,3,0.0
 principal,continuo,False,True,Luiz,Q07,2,
 principal,continuo,False,True,Luiz,Q08,2,
-principal,continuo,False,True,Luiz,Custo,3,0.0
+principal,continuo,False,True,Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,False,True,Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,True,Luiz,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,True,Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,True,Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,False,True,Sem Joao,criterios,3,0.001982203809124356
-principal,continuo,False,True,Sem Joao,Q07,2,
-principal,continuo,False,True,Sem Joao,Q08,2,
-principal,continuo,False,True,Sem Joao,Custo,3,0.0
-principal,continuo,False,True,Sem Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,False,True,Sem Joao,Trabalho,3,1.1485065771984378e-15
-principal,continuo,False,True,Sem Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,False,True,Sem Joao,Dano,3,3.8283552573281263e-16
+principal,continuo,False,True,Sem João,criterios,3,0.001982203809124356
+principal,continuo,False,True,Sem João,Q07,2,
+principal,continuo,False,True,Sem João,Q08,2,
+principal,continuo,False,True,Sem João,Custo,3,7.656710514656253e-16
+principal,continuo,False,True,Sem João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,False,True,Sem João,Trabalho,3,1.1485065771984378e-15
+principal,continuo,False,True,Sem João,Eficácia,3,7.656710514656253e-16
+principal,continuo,False,True,Sem João,Dano,3,3.8283552573281263e-16
 principal,continuo,False,True,Sem Henrique,criterios,3,0.0
 principal,continuo,False,True,Sem Henrique,Q07,2,
 principal,continuo,False,True,Sem Henrique,Q08,2,
-principal,continuo,False,True,Sem Henrique,Custo,3,0.0
+principal,continuo,False,True,Sem Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,False,True,Sem Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,True,Sem Henrique,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,True,Sem Henrique,Eficácia,3,7.656710514656253e-16
@@ -351,7 +351,7 @@ principal,continuo,False,True,Sem Henrique,Dano,3,3.8283552573281263e-16
 principal,continuo,False,True,Sem Luiz,criterios,3,0.001982203809124356
 principal,continuo,False,True,Sem Luiz,Q07,2,
 principal,continuo,False,True,Sem Luiz,Q08,2,
-principal,continuo,False,True,Sem Luiz,Custo,3,0.0
+principal,continuo,False,True,Sem Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,False,True,Sem Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,True,Sem Luiz,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,True,Sem Luiz,Eficácia,3,7.656710514656253e-16
@@ -359,78 +359,78 @@ principal,continuo,False,True,Sem Luiz,Dano,3,3.8283552573281263e-16
 principal,continuo,False,False,Grupo,criterios,4,0.0006690513613731523
 principal,continuo,False,False,Grupo,Q07,2,
 principal,continuo,False,False,Grupo,Q08,2,
-principal,continuo,False,False,Grupo,Custo,3,0.0
+principal,continuo,False,False,Grupo,Custo,3,7.656710514656253e-16
 principal,continuo,False,False,Grupo,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,False,Grupo,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,False,Grupo,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,False,Grupo,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Grupo,Energia,3,0.0
-principal,continuo,False,False,Joao,criterios,4,3.289549702593056e-16
-principal,continuo,False,False,Joao,Q07,2,
-principal,continuo,False,False,Joao,Q08,2,
-principal,continuo,False,False,Joao,Custo,3,0.0
-principal,continuo,False,False,Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,False,False,Joao,Trabalho,3,1.1485065771984378e-15
-principal,continuo,False,False,Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,False,False,Joao,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Joao,Energia,3,0.0
+principal,continuo,False,False,Grupo,Energia,3,3.8283552573281263e-16
+principal,continuo,False,False,João,criterios,4,3.289549702593056e-16
+principal,continuo,False,False,João,Q07,2,
+principal,continuo,False,False,João,Q08,2,
+principal,continuo,False,False,João,Custo,3,7.656710514656253e-16
+principal,continuo,False,False,João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,False,False,João,Trabalho,3,1.1485065771984378e-15
+principal,continuo,False,False,João,Eficácia,3,7.656710514656253e-16
+principal,continuo,False,False,João,Dano,3,3.8283552573281263e-16
+principal,continuo,False,False,João,Energia,3,3.8283552573281263e-16
 principal,continuo,False,False,Henrique,criterios,4,0.007826048723908524
 principal,continuo,False,False,Henrique,Q07,2,
 principal,continuo,False,False,Henrique,Q08,2,
-principal,continuo,False,False,Henrique,Custo,3,0.0
+principal,continuo,False,False,Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,False,False,Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,False,Henrique,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,False,Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,False,Henrique,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Henrique,Energia,3,0.0
+principal,continuo,False,False,Henrique,Energia,3,3.8283552573281263e-16
 principal,continuo,False,False,Luiz,criterios,4,0.0005140465011547972
 principal,continuo,False,False,Luiz,Q07,2,
 principal,continuo,False,False,Luiz,Q08,2,
-principal,continuo,False,False,Luiz,Custo,3,0.0
+principal,continuo,False,False,Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,False,False,Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,False,Luiz,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,False,Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,False,Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Luiz,Energia,3,0.0
-principal,continuo,False,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,continuo,False,False,Sem Joao,Q07,2,
-principal,continuo,False,False,Sem Joao,Q08,2,
-principal,continuo,False,False,Sem Joao,Custo,3,0.0
-principal,continuo,False,False,Sem Joao,Capacidade,3,3.8283552573281263e-16
-principal,continuo,False,False,Sem Joao,Trabalho,3,1.1485065771984378e-15
-principal,continuo,False,False,Sem Joao,Eficácia,3,7.656710514656253e-16
-principal,continuo,False,False,Sem Joao,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Sem Joao,Energia,3,0.0
+principal,continuo,False,False,Luiz,Energia,3,3.8283552573281263e-16
+principal,continuo,False,False,Sem João,criterios,4,0.0015057964605330802
+principal,continuo,False,False,Sem João,Q07,2,
+principal,continuo,False,False,Sem João,Q08,2,
+principal,continuo,False,False,Sem João,Custo,3,7.656710514656253e-16
+principal,continuo,False,False,Sem João,Capacidade,3,3.8283552573281263e-16
+principal,continuo,False,False,Sem João,Trabalho,3,1.1485065771984378e-15
+principal,continuo,False,False,Sem João,Eficácia,3,7.656710514656253e-16
+principal,continuo,False,False,Sem João,Dano,3,3.8283552573281263e-16
+principal,continuo,False,False,Sem João,Energia,3,3.8283552573281263e-16
 principal,continuo,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,continuo,False,False,Sem Henrique,Q07,2,
 principal,continuo,False,False,Sem Henrique,Q08,2,
-principal,continuo,False,False,Sem Henrique,Custo,3,0.0
+principal,continuo,False,False,Sem Henrique,Custo,3,7.656710514656253e-16
 principal,continuo,False,False,Sem Henrique,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,False,Sem Henrique,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,False,Sem Henrique,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,False,Sem Henrique,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Sem Henrique,Energia,3,0.0
+principal,continuo,False,False,Sem Henrique,Energia,3,3.8283552573281263e-16
 principal,continuo,False,False,Sem Luiz,criterios,4,0.0019513944472419834
 principal,continuo,False,False,Sem Luiz,Q07,2,
 principal,continuo,False,False,Sem Luiz,Q08,2,
-principal,continuo,False,False,Sem Luiz,Custo,3,0.0
+principal,continuo,False,False,Sem Luiz,Custo,3,7.656710514656253e-16
 principal,continuo,False,False,Sem Luiz,Capacidade,3,3.8283552573281263e-16
 principal,continuo,False,False,Sem Luiz,Trabalho,3,1.1485065771984378e-15
 principal,continuo,False,False,Sem Luiz,Eficácia,3,7.656710514656253e-16
 principal,continuo,False,False,Sem Luiz,Dano,3,3.8283552573281263e-16
-principal,continuo,False,False,Sem Luiz,Energia,3,0.0
+principal,continuo,False,False,Sem Luiz,Energia,3,3.8283552573281263e-16
 principal,hibrido,True,True,Grupo,criterios,3,0.0008808857145201556
 principal,hibrido,True,True,Grupo,Q08,2,
 principal,hibrido,True,True,Grupo,Custo,3,
 principal,hibrido,True,True,Grupo,Capacidade,3,
 principal,hibrido,True,True,Grupo,Eficácia,3,
 principal,hibrido,True,True,Grupo,Dano,3,
-principal,hibrido,True,True,Joao,criterios,3,0.0
-principal,hibrido,True,True,Joao,Q08,2,
-principal,hibrido,True,True,Joao,Custo,3,
-principal,hibrido,True,True,Joao,Capacidade,3,
-principal,hibrido,True,True,Joao,Eficácia,3,
-principal,hibrido,True,True,Joao,Dano,3,
+principal,hibrido,True,True,João,criterios,3,0.0
+principal,hibrido,True,True,João,Q08,2,
+principal,hibrido,True,True,João,Custo,3,
+principal,hibrido,True,True,João,Capacidade,3,
+principal,hibrido,True,True,João,Eficácia,3,
+principal,hibrido,True,True,João,Dano,3,
 principal,hibrido,True,True,Henrique,criterios,3,0.007933373029550743
 principal,hibrido,True,True,Henrique,Q08,2,
 principal,hibrido,True,True,Henrique,Custo,3,
@@ -443,12 +443,12 @@ principal,hibrido,True,True,Luiz,Custo,3,
 principal,hibrido,True,True,Luiz,Capacidade,3,
 principal,hibrido,True,True,Luiz,Eficácia,3,
 principal,hibrido,True,True,Luiz,Dano,3,
-principal,hibrido,True,True,Sem Joao,criterios,3,0.001982203809124356
-principal,hibrido,True,True,Sem Joao,Q08,2,
-principal,hibrido,True,True,Sem Joao,Custo,3,
-principal,hibrido,True,True,Sem Joao,Capacidade,3,
-principal,hibrido,True,True,Sem Joao,Eficácia,3,
-principal,hibrido,True,True,Sem Joao,Dano,3,
+principal,hibrido,True,True,Sem João,criterios,3,0.001982203809124356
+principal,hibrido,True,True,Sem João,Q08,2,
+principal,hibrido,True,True,Sem João,Custo,3,
+principal,hibrido,True,True,Sem João,Capacidade,3,
+principal,hibrido,True,True,Sem João,Eficácia,3,
+principal,hibrido,True,True,Sem João,Dano,3,
 principal,hibrido,True,True,Sem Henrique,criterios,3,0.0
 principal,hibrido,True,True,Sem Henrique,Q08,2,
 principal,hibrido,True,True,Sem Henrique,Custo,3,
@@ -468,13 +468,13 @@ principal,hibrido,True,False,Grupo,Capacidade,3,
 principal,hibrido,True,False,Grupo,Eficácia,3,
 principal,hibrido,True,False,Grupo,Dano,3,
 principal,hibrido,True,False,Grupo,Energia,3,
-principal,hibrido,True,False,Joao,criterios,4,3.289549702593056e-16
-principal,hibrido,True,False,Joao,Q08,2,
-principal,hibrido,True,False,Joao,Custo,3,
-principal,hibrido,True,False,Joao,Capacidade,3,
-principal,hibrido,True,False,Joao,Eficácia,3,
-principal,hibrido,True,False,Joao,Dano,3,
-principal,hibrido,True,False,Joao,Energia,3,
+principal,hibrido,True,False,João,criterios,4,3.289549702593056e-16
+principal,hibrido,True,False,João,Q08,2,
+principal,hibrido,True,False,João,Custo,3,
+principal,hibrido,True,False,João,Capacidade,3,
+principal,hibrido,True,False,João,Eficácia,3,
+principal,hibrido,True,False,João,Dano,3,
+principal,hibrido,True,False,João,Energia,3,
 principal,hibrido,True,False,Henrique,criterios,4,0.007826048723908524
 principal,hibrido,True,False,Henrique,Q08,2,
 principal,hibrido,True,False,Henrique,Custo,3,
@@ -489,13 +489,13 @@ principal,hibrido,True,False,Luiz,Capacidade,3,
 principal,hibrido,True,False,Luiz,Eficácia,3,
 principal,hibrido,True,False,Luiz,Dano,3,
 principal,hibrido,True,False,Luiz,Energia,3,
-principal,hibrido,True,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,hibrido,True,False,Sem Joao,Q08,2,
-principal,hibrido,True,False,Sem Joao,Custo,3,
-principal,hibrido,True,False,Sem Joao,Capacidade,3,
-principal,hibrido,True,False,Sem Joao,Eficácia,3,
-principal,hibrido,True,False,Sem Joao,Dano,3,
-principal,hibrido,True,False,Sem Joao,Energia,3,
+principal,hibrido,True,False,Sem João,criterios,4,0.0015057964605330802
+principal,hibrido,True,False,Sem João,Q08,2,
+principal,hibrido,True,False,Sem João,Custo,3,
+principal,hibrido,True,False,Sem João,Capacidade,3,
+principal,hibrido,True,False,Sem João,Eficácia,3,
+principal,hibrido,True,False,Sem João,Dano,3,
+principal,hibrido,True,False,Sem João,Energia,3,
 principal,hibrido,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,hibrido,True,False,Sem Henrique,Q08,2,
 principal,hibrido,True,False,Sem Henrique,Custo,3,
@@ -518,14 +518,14 @@ principal,hibrido,False,True,Grupo,Capacidade,3,
 principal,hibrido,False,True,Grupo,Trabalho,3,
 principal,hibrido,False,True,Grupo,Eficácia,3,
 principal,hibrido,False,True,Grupo,Dano,3,
-principal,hibrido,False,True,Joao,criterios,3,0.0
-principal,hibrido,False,True,Joao,Q07,2,
-principal,hibrido,False,True,Joao,Q08,2,
-principal,hibrido,False,True,Joao,Custo,3,
-principal,hibrido,False,True,Joao,Capacidade,3,
-principal,hibrido,False,True,Joao,Trabalho,3,
-principal,hibrido,False,True,Joao,Eficácia,3,
-principal,hibrido,False,True,Joao,Dano,3,
+principal,hibrido,False,True,João,criterios,3,0.0
+principal,hibrido,False,True,João,Q07,2,
+principal,hibrido,False,True,João,Q08,2,
+principal,hibrido,False,True,João,Custo,3,
+principal,hibrido,False,True,João,Capacidade,3,
+principal,hibrido,False,True,João,Trabalho,3,
+principal,hibrido,False,True,João,Eficácia,3,
+principal,hibrido,False,True,João,Dano,3,
 principal,hibrido,False,True,Henrique,criterios,3,0.007933373029550743
 principal,hibrido,False,True,Henrique,Q07,2,
 principal,hibrido,False,True,Henrique,Q08,2,
@@ -542,14 +542,14 @@ principal,hibrido,False,True,Luiz,Capacidade,3,
 principal,hibrido,False,True,Luiz,Trabalho,3,
 principal,hibrido,False,True,Luiz,Eficácia,3,
 principal,hibrido,False,True,Luiz,Dano,3,
-principal,hibrido,False,True,Sem Joao,criterios,3,0.001982203809124356
-principal,hibrido,False,True,Sem Joao,Q07,2,
-principal,hibrido,False,True,Sem Joao,Q08,2,
-principal,hibrido,False,True,Sem Joao,Custo,3,
-principal,hibrido,False,True,Sem Joao,Capacidade,3,
-principal,hibrido,False,True,Sem Joao,Trabalho,3,
-principal,hibrido,False,True,Sem Joao,Eficácia,3,
-principal,hibrido,False,True,Sem Joao,Dano,3,
+principal,hibrido,False,True,Sem João,criterios,3,0.001982203809124356
+principal,hibrido,False,True,Sem João,Q07,2,
+principal,hibrido,False,True,Sem João,Q08,2,
+principal,hibrido,False,True,Sem João,Custo,3,
+principal,hibrido,False,True,Sem João,Capacidade,3,
+principal,hibrido,False,True,Sem João,Trabalho,3,
+principal,hibrido,False,True,Sem João,Eficácia,3,
+principal,hibrido,False,True,Sem João,Dano,3,
 principal,hibrido,False,True,Sem Henrique,criterios,3,0.0
 principal,hibrido,False,True,Sem Henrique,Q07,2,
 principal,hibrido,False,True,Sem Henrique,Q08,2,
@@ -575,15 +575,15 @@ principal,hibrido,False,False,Grupo,Trabalho,3,
 principal,hibrido,False,False,Grupo,Eficácia,3,
 principal,hibrido,False,False,Grupo,Dano,3,
 principal,hibrido,False,False,Grupo,Energia,3,
-principal,hibrido,False,False,Joao,criterios,4,3.289549702593056e-16
-principal,hibrido,False,False,Joao,Q07,2,
-principal,hibrido,False,False,Joao,Q08,2,
-principal,hibrido,False,False,Joao,Custo,3,
-principal,hibrido,False,False,Joao,Capacidade,3,
-principal,hibrido,False,False,Joao,Trabalho,3,
-principal,hibrido,False,False,Joao,Eficácia,3,
-principal,hibrido,False,False,Joao,Dano,3,
-principal,hibrido,False,False,Joao,Energia,3,
+principal,hibrido,False,False,João,criterios,4,3.289549702593056e-16
+principal,hibrido,False,False,João,Q07,2,
+principal,hibrido,False,False,João,Q08,2,
+principal,hibrido,False,False,João,Custo,3,
+principal,hibrido,False,False,João,Capacidade,3,
+principal,hibrido,False,False,João,Trabalho,3,
+principal,hibrido,False,False,João,Eficácia,3,
+principal,hibrido,False,False,João,Dano,3,
+principal,hibrido,False,False,João,Energia,3,
 principal,hibrido,False,False,Henrique,criterios,4,0.007826048723908524
 principal,hibrido,False,False,Henrique,Q07,2,
 principal,hibrido,False,False,Henrique,Q08,2,
@@ -602,15 +602,15 @@ principal,hibrido,False,False,Luiz,Trabalho,3,
 principal,hibrido,False,False,Luiz,Eficácia,3,
 principal,hibrido,False,False,Luiz,Dano,3,
 principal,hibrido,False,False,Luiz,Energia,3,
-principal,hibrido,False,False,Sem Joao,criterios,4,0.0015057964605330802
-principal,hibrido,False,False,Sem Joao,Q07,2,
-principal,hibrido,False,False,Sem Joao,Q08,2,
-principal,hibrido,False,False,Sem Joao,Custo,3,
-principal,hibrido,False,False,Sem Joao,Capacidade,3,
-principal,hibrido,False,False,Sem Joao,Trabalho,3,
-principal,hibrido,False,False,Sem Joao,Eficácia,3,
-principal,hibrido,False,False,Sem Joao,Dano,3,
-principal,hibrido,False,False,Sem Joao,Energia,3,
+principal,hibrido,False,False,Sem João,criterios,4,0.0015057964605330802
+principal,hibrido,False,False,Sem João,Q07,2,
+principal,hibrido,False,False,Sem João,Q08,2,
+principal,hibrido,False,False,Sem João,Custo,3,
+principal,hibrido,False,False,Sem João,Capacidade,3,
+principal,hibrido,False,False,Sem João,Trabalho,3,
+principal,hibrido,False,False,Sem João,Eficácia,3,
+principal,hibrido,False,False,Sem João,Dano,3,
+principal,hibrido,False,False,Sem João,Energia,3,
 principal,hibrido,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 principal,hibrido,False,False,Sem Henrique,Q07,2,
 principal,hibrido,False,False,Sem Henrique,Q08,2,
@@ -635,12 +635,12 @@ ampliado,discreto,True,True,Grupo,Custo,4,0.022461862057089128
 ampliado,discreto,True,True,Grupo,Capacidade,4,0.003838111941074229
 ampliado,discreto,True,True,Grupo,Eficácia,4,0.0
 ampliado,discreto,True,True,Grupo,Dano,4,0.02246186205708781
-ampliado,discreto,True,True,Joao,criterios,3,0.0
-ampliado,discreto,True,True,Joao,Q08,2,
-ampliado,discreto,True,True,Joao,Custo,4,0.022461862057089128
-ampliado,discreto,True,True,Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,True,True,Joao,Eficácia,4,0.0
-ampliado,discreto,True,True,Joao,Dano,4,0.02246186205708781
+ampliado,discreto,True,True,João,criterios,3,0.0
+ampliado,discreto,True,True,João,Q08,2,
+ampliado,discreto,True,True,João,Custo,4,0.022461862057089128
+ampliado,discreto,True,True,João,Capacidade,4,0.003838111941074229
+ampliado,discreto,True,True,João,Eficácia,4,0.0
+ampliado,discreto,True,True,João,Dano,4,0.02246186205708781
 ampliado,discreto,True,True,Henrique,criterios,3,0.007933373029550743
 ampliado,discreto,True,True,Henrique,Q08,2,
 ampliado,discreto,True,True,Henrique,Custo,4,0.022461862057089128
@@ -653,12 +653,12 @@ ampliado,discreto,True,True,Luiz,Custo,4,0.022461862057089128
 ampliado,discreto,True,True,Luiz,Capacidade,4,0.003838111941074229
 ampliado,discreto,True,True,Luiz,Eficácia,4,0.0
 ampliado,discreto,True,True,Luiz,Dano,4,0.02246186205708781
-ampliado,discreto,True,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,discreto,True,True,Sem Joao,Q08,2,
-ampliado,discreto,True,True,Sem Joao,Custo,4,0.022461862057089128
-ampliado,discreto,True,True,Sem Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,True,True,Sem Joao,Eficácia,4,0.0
-ampliado,discreto,True,True,Sem Joao,Dano,4,0.02246186205708781
+ampliado,discreto,True,True,Sem João,criterios,3,0.001982203809124356
+ampliado,discreto,True,True,Sem João,Q08,2,
+ampliado,discreto,True,True,Sem João,Custo,4,0.022461862057089128
+ampliado,discreto,True,True,Sem João,Capacidade,4,0.003838111941074229
+ampliado,discreto,True,True,Sem João,Eficácia,4,0.0
+ampliado,discreto,True,True,Sem João,Dano,4,0.02246186205708781
 ampliado,discreto,True,True,Sem Henrique,criterios,3,0.0
 ampliado,discreto,True,True,Sem Henrique,Q08,2,
 ampliado,discreto,True,True,Sem Henrique,Custo,4,0.022461862057089128
@@ -680,15 +680,15 @@ ampliado,discreto,True,False,Grupo,Eficácia,4,0.0
 ampliado,discreto,True,False,Grupo,Dano,4,0.02246186205708781
 ampliado,discreto,True,False,Grupo,Energia,4,0.000642446798261268
 ampliado,discreto,True,False,Grupo,Herbicida,4,0.0
-ampliado,discreto,True,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,discreto,True,False,Joao,Q08,2,
-ampliado,discreto,True,False,Joao,Q09,2,
-ampliado,discreto,True,False,Joao,Custo,4,0.022461862057089128
-ampliado,discreto,True,False,Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,True,False,Joao,Eficácia,4,0.0
-ampliado,discreto,True,False,Joao,Dano,4,0.02246186205708781
-ampliado,discreto,True,False,Joao,Energia,4,0.000642446798261268
-ampliado,discreto,True,False,Joao,Herbicida,4,0.0
+ampliado,discreto,True,False,João,criterios,4,3.289549702593056e-16
+ampliado,discreto,True,False,João,Q08,2,
+ampliado,discreto,True,False,João,Q09,2,
+ampliado,discreto,True,False,João,Custo,4,0.022461862057089128
+ampliado,discreto,True,False,João,Capacidade,4,0.003838111941074229
+ampliado,discreto,True,False,João,Eficácia,4,0.0
+ampliado,discreto,True,False,João,Dano,4,0.02246186205708781
+ampliado,discreto,True,False,João,Energia,4,0.000642446798261268
+ampliado,discreto,True,False,João,Herbicida,4,0.0
 ampliado,discreto,True,False,Henrique,criterios,4,0.007826048723908524
 ampliado,discreto,True,False,Henrique,Q08,2,
 ampliado,discreto,True,False,Henrique,Q09,2,
@@ -707,15 +707,15 @@ ampliado,discreto,True,False,Luiz,Eficácia,4,0.0
 ampliado,discreto,True,False,Luiz,Dano,4,0.02246186205708781
 ampliado,discreto,True,False,Luiz,Energia,4,0.000642446798261268
 ampliado,discreto,True,False,Luiz,Herbicida,4,0.0
-ampliado,discreto,True,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,discreto,True,False,Sem Joao,Q08,2,
-ampliado,discreto,True,False,Sem Joao,Q09,2,
-ampliado,discreto,True,False,Sem Joao,Custo,4,0.022461862057089128
-ampliado,discreto,True,False,Sem Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,True,False,Sem Joao,Eficácia,4,0.0
-ampliado,discreto,True,False,Sem Joao,Dano,4,0.02246186205708781
-ampliado,discreto,True,False,Sem Joao,Energia,4,0.000642446798261268
-ampliado,discreto,True,False,Sem Joao,Herbicida,4,0.0
+ampliado,discreto,True,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,discreto,True,False,Sem João,Q08,2,
+ampliado,discreto,True,False,Sem João,Q09,2,
+ampliado,discreto,True,False,Sem João,Custo,4,0.022461862057089128
+ampliado,discreto,True,False,Sem João,Capacidade,4,0.003838111941074229
+ampliado,discreto,True,False,Sem João,Eficácia,4,0.0
+ampliado,discreto,True,False,Sem João,Dano,4,0.02246186205708781
+ampliado,discreto,True,False,Sem João,Energia,4,0.000642446798261268
+ampliado,discreto,True,False,Sem João,Herbicida,4,0.0
 ampliado,discreto,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,discreto,True,False,Sem Henrique,Q08,2,
 ampliado,discreto,True,False,Sem Henrique,Q09,2,
@@ -742,14 +742,14 @@ ampliado,discreto,False,True,Grupo,Capacidade,4,0.003838111941074229
 ampliado,discreto,False,True,Grupo,Trabalho,4,0.0029460900268101714
 ampliado,discreto,False,True,Grupo,Eficácia,4,0.0
 ampliado,discreto,False,True,Grupo,Dano,4,0.02246186205708781
-ampliado,discreto,False,True,Joao,criterios,3,0.0
-ampliado,discreto,False,True,Joao,Q07,2,
-ampliado,discreto,False,True,Joao,Q08,2,
-ampliado,discreto,False,True,Joao,Custo,4,0.022461862057089128
-ampliado,discreto,False,True,Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,False,True,Joao,Trabalho,4,0.0029460900268101714
-ampliado,discreto,False,True,Joao,Eficácia,4,0.0
-ampliado,discreto,False,True,Joao,Dano,4,0.02246186205708781
+ampliado,discreto,False,True,João,criterios,3,0.0
+ampliado,discreto,False,True,João,Q07,2,
+ampliado,discreto,False,True,João,Q08,2,
+ampliado,discreto,False,True,João,Custo,4,0.022461862057089128
+ampliado,discreto,False,True,João,Capacidade,4,0.003838111941074229
+ampliado,discreto,False,True,João,Trabalho,4,0.0029460900268101714
+ampliado,discreto,False,True,João,Eficácia,4,0.0
+ampliado,discreto,False,True,João,Dano,4,0.02246186205708781
 ampliado,discreto,False,True,Henrique,criterios,3,0.007933373029550743
 ampliado,discreto,False,True,Henrique,Q07,2,
 ampliado,discreto,False,True,Henrique,Q08,2,
@@ -766,14 +766,14 @@ ampliado,discreto,False,True,Luiz,Capacidade,4,0.003838111941074229
 ampliado,discreto,False,True,Luiz,Trabalho,4,0.0029460900268101714
 ampliado,discreto,False,True,Luiz,Eficácia,4,0.0
 ampliado,discreto,False,True,Luiz,Dano,4,0.02246186205708781
-ampliado,discreto,False,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,discreto,False,True,Sem Joao,Q07,2,
-ampliado,discreto,False,True,Sem Joao,Q08,2,
-ampliado,discreto,False,True,Sem Joao,Custo,4,0.022461862057089128
-ampliado,discreto,False,True,Sem Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,False,True,Sem Joao,Trabalho,4,0.0029460900268101714
-ampliado,discreto,False,True,Sem Joao,Eficácia,4,0.0
-ampliado,discreto,False,True,Sem Joao,Dano,4,0.02246186205708781
+ampliado,discreto,False,True,Sem João,criterios,3,0.001982203809124356
+ampliado,discreto,False,True,Sem João,Q07,2,
+ampliado,discreto,False,True,Sem João,Q08,2,
+ampliado,discreto,False,True,Sem João,Custo,4,0.022461862057089128
+ampliado,discreto,False,True,Sem João,Capacidade,4,0.003838111941074229
+ampliado,discreto,False,True,Sem João,Trabalho,4,0.0029460900268101714
+ampliado,discreto,False,True,Sem João,Eficácia,4,0.0
+ampliado,discreto,False,True,Sem João,Dano,4,0.02246186205708781
 ampliado,discreto,False,True,Sem Henrique,criterios,3,0.0
 ampliado,discreto,False,True,Sem Henrique,Q07,2,
 ampliado,discreto,False,True,Sem Henrique,Q08,2,
@@ -801,17 +801,17 @@ ampliado,discreto,False,False,Grupo,Eficácia,4,0.0
 ampliado,discreto,False,False,Grupo,Dano,4,0.02246186205708781
 ampliado,discreto,False,False,Grupo,Energia,4,0.000642446798261268
 ampliado,discreto,False,False,Grupo,Herbicida,4,0.0
-ampliado,discreto,False,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,discreto,False,False,Joao,Q07,2,
-ampliado,discreto,False,False,Joao,Q08,2,
-ampliado,discreto,False,False,Joao,Q09,2,
-ampliado,discreto,False,False,Joao,Custo,4,0.022461862057089128
-ampliado,discreto,False,False,Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,False,False,Joao,Trabalho,4,0.0029460900268101714
-ampliado,discreto,False,False,Joao,Eficácia,4,0.0
-ampliado,discreto,False,False,Joao,Dano,4,0.02246186205708781
-ampliado,discreto,False,False,Joao,Energia,4,0.000642446798261268
-ampliado,discreto,False,False,Joao,Herbicida,4,0.0
+ampliado,discreto,False,False,João,criterios,4,3.289549702593056e-16
+ampliado,discreto,False,False,João,Q07,2,
+ampliado,discreto,False,False,João,Q08,2,
+ampliado,discreto,False,False,João,Q09,2,
+ampliado,discreto,False,False,João,Custo,4,0.022461862057089128
+ampliado,discreto,False,False,João,Capacidade,4,0.003838111941074229
+ampliado,discreto,False,False,João,Trabalho,4,0.0029460900268101714
+ampliado,discreto,False,False,João,Eficácia,4,0.0
+ampliado,discreto,False,False,João,Dano,4,0.02246186205708781
+ampliado,discreto,False,False,João,Energia,4,0.000642446798261268
+ampliado,discreto,False,False,João,Herbicida,4,0.0
 ampliado,discreto,False,False,Henrique,criterios,4,0.007826048723908524
 ampliado,discreto,False,False,Henrique,Q07,2,
 ampliado,discreto,False,False,Henrique,Q08,2,
@@ -834,17 +834,17 @@ ampliado,discreto,False,False,Luiz,Eficácia,4,0.0
 ampliado,discreto,False,False,Luiz,Dano,4,0.02246186205708781
 ampliado,discreto,False,False,Luiz,Energia,4,0.000642446798261268
 ampliado,discreto,False,False,Luiz,Herbicida,4,0.0
-ampliado,discreto,False,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,discreto,False,False,Sem Joao,Q07,2,
-ampliado,discreto,False,False,Sem Joao,Q08,2,
-ampliado,discreto,False,False,Sem Joao,Q09,2,
-ampliado,discreto,False,False,Sem Joao,Custo,4,0.022461862057089128
-ampliado,discreto,False,False,Sem Joao,Capacidade,4,0.003838111941074229
-ampliado,discreto,False,False,Sem Joao,Trabalho,4,0.0029460900268101714
-ampliado,discreto,False,False,Sem Joao,Eficácia,4,0.0
-ampliado,discreto,False,False,Sem Joao,Dano,4,0.02246186205708781
-ampliado,discreto,False,False,Sem Joao,Energia,4,0.000642446798261268
-ampliado,discreto,False,False,Sem Joao,Herbicida,4,0.0
+ampliado,discreto,False,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,discreto,False,False,Sem João,Q07,2,
+ampliado,discreto,False,False,Sem João,Q08,2,
+ampliado,discreto,False,False,Sem João,Q09,2,
+ampliado,discreto,False,False,Sem João,Custo,4,0.022461862057089128
+ampliado,discreto,False,False,Sem João,Capacidade,4,0.003838111941074229
+ampliado,discreto,False,False,Sem João,Trabalho,4,0.0029460900268101714
+ampliado,discreto,False,False,Sem João,Eficácia,4,0.0
+ampliado,discreto,False,False,Sem João,Dano,4,0.02246186205708781
+ampliado,discreto,False,False,Sem João,Energia,4,0.000642446798261268
+ampliado,discreto,False,False,Sem João,Herbicida,4,0.0
 ampliado,discreto,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,discreto,False,False,Sem Henrique,Q07,2,
 ampliado,discreto,False,False,Sem Henrique,Q08,2,
@@ -873,12 +873,12 @@ ampliado,continuo,True,True,Grupo,Custo,4,0.0
 ampliado,continuo,True,True,Grupo,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,True,Grupo,Eficácia,4,0.0
 ampliado,continuo,True,True,Grupo,Dano,4,0.0
-ampliado,continuo,True,True,Joao,criterios,3,0.0
-ampliado,continuo,True,True,Joao,Q08,2,
-ampliado,continuo,True,True,Joao,Custo,4,0.0
-ampliado,continuo,True,True,Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,True,True,Joao,Eficácia,4,0.0
-ampliado,continuo,True,True,Joao,Dano,4,0.0
+ampliado,continuo,True,True,João,criterios,3,0.0
+ampliado,continuo,True,True,João,Q08,2,
+ampliado,continuo,True,True,João,Custo,4,0.0
+ampliado,continuo,True,True,João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,True,True,João,Eficácia,4,0.0
+ampliado,continuo,True,True,João,Dano,4,0.0
 ampliado,continuo,True,True,Henrique,criterios,3,0.007933373029550743
 ampliado,continuo,True,True,Henrique,Q08,2,
 ampliado,continuo,True,True,Henrique,Custo,4,0.0
@@ -891,12 +891,12 @@ ampliado,continuo,True,True,Luiz,Custo,4,0.0
 ampliado,continuo,True,True,Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,True,Luiz,Eficácia,4,0.0
 ampliado,continuo,True,True,Luiz,Dano,4,0.0
-ampliado,continuo,True,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,continuo,True,True,Sem Joao,Q08,2,
-ampliado,continuo,True,True,Sem Joao,Custo,4,0.0
-ampliado,continuo,True,True,Sem Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,True,True,Sem Joao,Eficácia,4,0.0
-ampliado,continuo,True,True,Sem Joao,Dano,4,0.0
+ampliado,continuo,True,True,Sem João,criterios,3,0.001982203809124356
+ampliado,continuo,True,True,Sem João,Q08,2,
+ampliado,continuo,True,True,Sem João,Custo,4,0.0
+ampliado,continuo,True,True,Sem João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,True,True,Sem João,Eficácia,4,0.0
+ampliado,continuo,True,True,Sem João,Dano,4,0.0
 ampliado,continuo,True,True,Sem Henrique,criterios,3,0.0
 ampliado,continuo,True,True,Sem Henrique,Q08,2,
 ampliado,continuo,True,True,Sem Henrique,Custo,4,0.0
@@ -916,17 +916,17 @@ ampliado,continuo,True,False,Grupo,Custo,4,0.0
 ampliado,continuo,True,False,Grupo,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,False,Grupo,Eficácia,4,0.0
 ampliado,continuo,True,False,Grupo,Dano,4,0.0
-ampliado,continuo,True,False,Grupo,Energia,4,3.289549702593056e-16
+ampliado,continuo,True,False,Grupo,Energia,4,0.0
 ampliado,continuo,True,False,Grupo,Herbicida,4,3.289549702593056e-16
-ampliado,continuo,True,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,continuo,True,False,Joao,Q08,2,
-ampliado,continuo,True,False,Joao,Q09,2,
-ampliado,continuo,True,False,Joao,Custo,4,0.0
-ampliado,continuo,True,False,Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,True,False,Joao,Eficácia,4,0.0
-ampliado,continuo,True,False,Joao,Dano,4,0.0
-ampliado,continuo,True,False,Joao,Energia,4,3.289549702593056e-16
-ampliado,continuo,True,False,Joao,Herbicida,4,3.289549702593056e-16
+ampliado,continuo,True,False,João,criterios,4,3.289549702593056e-16
+ampliado,continuo,True,False,João,Q08,2,
+ampliado,continuo,True,False,João,Q09,2,
+ampliado,continuo,True,False,João,Custo,4,0.0
+ampliado,continuo,True,False,João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,True,False,João,Eficácia,4,0.0
+ampliado,continuo,True,False,João,Dano,4,0.0
+ampliado,continuo,True,False,João,Energia,4,0.0
+ampliado,continuo,True,False,João,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,True,False,Henrique,criterios,4,0.007826048723908524
 ampliado,continuo,True,False,Henrique,Q08,2,
 ampliado,continuo,True,False,Henrique,Q09,2,
@@ -934,7 +934,7 @@ ampliado,continuo,True,False,Henrique,Custo,4,0.0
 ampliado,continuo,True,False,Henrique,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,False,Henrique,Eficácia,4,0.0
 ampliado,continuo,True,False,Henrique,Dano,4,0.0
-ampliado,continuo,True,False,Henrique,Energia,4,3.289549702593056e-16
+ampliado,continuo,True,False,Henrique,Energia,4,0.0
 ampliado,continuo,True,False,Henrique,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,True,False,Luiz,criterios,4,0.0005140465011547972
 ampliado,continuo,True,False,Luiz,Q08,2,
@@ -943,17 +943,17 @@ ampliado,continuo,True,False,Luiz,Custo,4,0.0
 ampliado,continuo,True,False,Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,False,Luiz,Eficácia,4,0.0
 ampliado,continuo,True,False,Luiz,Dano,4,0.0
-ampliado,continuo,True,False,Luiz,Energia,4,3.289549702593056e-16
+ampliado,continuo,True,False,Luiz,Energia,4,0.0
 ampliado,continuo,True,False,Luiz,Herbicida,4,3.289549702593056e-16
-ampliado,continuo,True,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,continuo,True,False,Sem Joao,Q08,2,
-ampliado,continuo,True,False,Sem Joao,Q09,2,
-ampliado,continuo,True,False,Sem Joao,Custo,4,0.0
-ampliado,continuo,True,False,Sem Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,True,False,Sem Joao,Eficácia,4,0.0
-ampliado,continuo,True,False,Sem Joao,Dano,4,0.0
-ampliado,continuo,True,False,Sem Joao,Energia,4,3.289549702593056e-16
-ampliado,continuo,True,False,Sem Joao,Herbicida,4,3.289549702593056e-16
+ampliado,continuo,True,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,continuo,True,False,Sem João,Q08,2,
+ampliado,continuo,True,False,Sem João,Q09,2,
+ampliado,continuo,True,False,Sem João,Custo,4,0.0
+ampliado,continuo,True,False,Sem João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,True,False,Sem João,Eficácia,4,0.0
+ampliado,continuo,True,False,Sem João,Dano,4,0.0
+ampliado,continuo,True,False,Sem João,Energia,4,0.0
+ampliado,continuo,True,False,Sem João,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,continuo,True,False,Sem Henrique,Q08,2,
 ampliado,continuo,True,False,Sem Henrique,Q09,2,
@@ -961,7 +961,7 @@ ampliado,continuo,True,False,Sem Henrique,Custo,4,0.0
 ampliado,continuo,True,False,Sem Henrique,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,False,Sem Henrique,Eficácia,4,0.0
 ampliado,continuo,True,False,Sem Henrique,Dano,4,0.0
-ampliado,continuo,True,False,Sem Henrique,Energia,4,3.289549702593056e-16
+ampliado,continuo,True,False,Sem Henrique,Energia,4,0.0
 ampliado,continuo,True,False,Sem Henrique,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,True,False,Sem Luiz,criterios,4,0.0019513944472419834
 ampliado,continuo,True,False,Sem Luiz,Q08,2,
@@ -970,7 +970,7 @@ ampliado,continuo,True,False,Sem Luiz,Custo,4,0.0
 ampliado,continuo,True,False,Sem Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,True,False,Sem Luiz,Eficácia,4,0.0
 ampliado,continuo,True,False,Sem Luiz,Dano,4,0.0
-ampliado,continuo,True,False,Sem Luiz,Energia,4,3.289549702593056e-16
+ampliado,continuo,True,False,Sem Luiz,Energia,4,0.0
 ampliado,continuo,True,False,Sem Luiz,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,False,True,Grupo,criterios,3,0.0008808857145201556
 ampliado,continuo,False,True,Grupo,Q07,2,
@@ -980,14 +980,14 @@ ampliado,continuo,False,True,Grupo,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,True,Grupo,Trabalho,4,0.0
 ampliado,continuo,False,True,Grupo,Eficácia,4,0.0
 ampliado,continuo,False,True,Grupo,Dano,4,0.0
-ampliado,continuo,False,True,Joao,criterios,3,0.0
-ampliado,continuo,False,True,Joao,Q07,2,
-ampliado,continuo,False,True,Joao,Q08,2,
-ampliado,continuo,False,True,Joao,Custo,4,0.0
-ampliado,continuo,False,True,Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,False,True,Joao,Trabalho,4,0.0
-ampliado,continuo,False,True,Joao,Eficácia,4,0.0
-ampliado,continuo,False,True,Joao,Dano,4,0.0
+ampliado,continuo,False,True,João,criterios,3,0.0
+ampliado,continuo,False,True,João,Q07,2,
+ampliado,continuo,False,True,João,Q08,2,
+ampliado,continuo,False,True,João,Custo,4,0.0
+ampliado,continuo,False,True,João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,False,True,João,Trabalho,4,0.0
+ampliado,continuo,False,True,João,Eficácia,4,0.0
+ampliado,continuo,False,True,João,Dano,4,0.0
 ampliado,continuo,False,True,Henrique,criterios,3,0.007933373029550743
 ampliado,continuo,False,True,Henrique,Q07,2,
 ampliado,continuo,False,True,Henrique,Q08,2,
@@ -1004,14 +1004,14 @@ ampliado,continuo,False,True,Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,True,Luiz,Trabalho,4,0.0
 ampliado,continuo,False,True,Luiz,Eficácia,4,0.0
 ampliado,continuo,False,True,Luiz,Dano,4,0.0
-ampliado,continuo,False,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,continuo,False,True,Sem Joao,Q07,2,
-ampliado,continuo,False,True,Sem Joao,Q08,2,
-ampliado,continuo,False,True,Sem Joao,Custo,4,0.0
-ampliado,continuo,False,True,Sem Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,False,True,Sem Joao,Trabalho,4,0.0
-ampliado,continuo,False,True,Sem Joao,Eficácia,4,0.0
-ampliado,continuo,False,True,Sem Joao,Dano,4,0.0
+ampliado,continuo,False,True,Sem João,criterios,3,0.001982203809124356
+ampliado,continuo,False,True,Sem João,Q07,2,
+ampliado,continuo,False,True,Sem João,Q08,2,
+ampliado,continuo,False,True,Sem João,Custo,4,0.0
+ampliado,continuo,False,True,Sem João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,False,True,Sem João,Trabalho,4,0.0
+ampliado,continuo,False,True,Sem João,Eficácia,4,0.0
+ampliado,continuo,False,True,Sem João,Dano,4,0.0
 ampliado,continuo,False,True,Sem Henrique,criterios,3,0.0
 ampliado,continuo,False,True,Sem Henrique,Q07,2,
 ampliado,continuo,False,True,Sem Henrique,Q08,2,
@@ -1037,19 +1037,19 @@ ampliado,continuo,False,False,Grupo,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,False,Grupo,Trabalho,4,0.0
 ampliado,continuo,False,False,Grupo,Eficácia,4,0.0
 ampliado,continuo,False,False,Grupo,Dano,4,0.0
-ampliado,continuo,False,False,Grupo,Energia,4,3.289549702593056e-16
+ampliado,continuo,False,False,Grupo,Energia,4,0.0
 ampliado,continuo,False,False,Grupo,Herbicida,4,3.289549702593056e-16
-ampliado,continuo,False,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,continuo,False,False,Joao,Q07,2,
-ampliado,continuo,False,False,Joao,Q08,2,
-ampliado,continuo,False,False,Joao,Q09,2,
-ampliado,continuo,False,False,Joao,Custo,4,0.0
-ampliado,continuo,False,False,Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,False,False,Joao,Trabalho,4,0.0
-ampliado,continuo,False,False,Joao,Eficácia,4,0.0
-ampliado,continuo,False,False,Joao,Dano,4,0.0
-ampliado,continuo,False,False,Joao,Energia,4,3.289549702593056e-16
-ampliado,continuo,False,False,Joao,Herbicida,4,3.289549702593056e-16
+ampliado,continuo,False,False,João,criterios,4,3.289549702593056e-16
+ampliado,continuo,False,False,João,Q07,2,
+ampliado,continuo,False,False,João,Q08,2,
+ampliado,continuo,False,False,João,Q09,2,
+ampliado,continuo,False,False,João,Custo,4,0.0
+ampliado,continuo,False,False,João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,False,False,João,Trabalho,4,0.0
+ampliado,continuo,False,False,João,Eficácia,4,0.0
+ampliado,continuo,False,False,João,Dano,4,0.0
+ampliado,continuo,False,False,João,Energia,4,0.0
+ampliado,continuo,False,False,João,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,False,False,Henrique,criterios,4,0.007826048723908524
 ampliado,continuo,False,False,Henrique,Q07,2,
 ampliado,continuo,False,False,Henrique,Q08,2,
@@ -1059,7 +1059,7 @@ ampliado,continuo,False,False,Henrique,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,False,Henrique,Trabalho,4,0.0
 ampliado,continuo,False,False,Henrique,Eficácia,4,0.0
 ampliado,continuo,False,False,Henrique,Dano,4,0.0
-ampliado,continuo,False,False,Henrique,Energia,4,3.289549702593056e-16
+ampliado,continuo,False,False,Henrique,Energia,4,0.0
 ampliado,continuo,False,False,Henrique,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,False,False,Luiz,criterios,4,0.0005140465011547972
 ampliado,continuo,False,False,Luiz,Q07,2,
@@ -1070,19 +1070,19 @@ ampliado,continuo,False,False,Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,False,Luiz,Trabalho,4,0.0
 ampliado,continuo,False,False,Luiz,Eficácia,4,0.0
 ampliado,continuo,False,False,Luiz,Dano,4,0.0
-ampliado,continuo,False,False,Luiz,Energia,4,3.289549702593056e-16
+ampliado,continuo,False,False,Luiz,Energia,4,0.0
 ampliado,continuo,False,False,Luiz,Herbicida,4,3.289549702593056e-16
-ampliado,continuo,False,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,continuo,False,False,Sem Joao,Q07,2,
-ampliado,continuo,False,False,Sem Joao,Q08,2,
-ampliado,continuo,False,False,Sem Joao,Q09,2,
-ampliado,continuo,False,False,Sem Joao,Custo,4,0.0
-ampliado,continuo,False,False,Sem Joao,Capacidade,4,3.289549702593056e-16
-ampliado,continuo,False,False,Sem Joao,Trabalho,4,0.0
-ampliado,continuo,False,False,Sem Joao,Eficácia,4,0.0
-ampliado,continuo,False,False,Sem Joao,Dano,4,0.0
-ampliado,continuo,False,False,Sem Joao,Energia,4,3.289549702593056e-16
-ampliado,continuo,False,False,Sem Joao,Herbicida,4,3.289549702593056e-16
+ampliado,continuo,False,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,continuo,False,False,Sem João,Q07,2,
+ampliado,continuo,False,False,Sem João,Q08,2,
+ampliado,continuo,False,False,Sem João,Q09,2,
+ampliado,continuo,False,False,Sem João,Custo,4,0.0
+ampliado,continuo,False,False,Sem João,Capacidade,4,3.289549702593056e-16
+ampliado,continuo,False,False,Sem João,Trabalho,4,0.0
+ampliado,continuo,False,False,Sem João,Eficácia,4,0.0
+ampliado,continuo,False,False,Sem João,Dano,4,0.0
+ampliado,continuo,False,False,Sem João,Energia,4,0.0
+ampliado,continuo,False,False,Sem João,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,continuo,False,False,Sem Henrique,Q07,2,
 ampliado,continuo,False,False,Sem Henrique,Q08,2,
@@ -1092,7 +1092,7 @@ ampliado,continuo,False,False,Sem Henrique,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,False,Sem Henrique,Trabalho,4,0.0
 ampliado,continuo,False,False,Sem Henrique,Eficácia,4,0.0
 ampliado,continuo,False,False,Sem Henrique,Dano,4,0.0
-ampliado,continuo,False,False,Sem Henrique,Energia,4,3.289549702593056e-16
+ampliado,continuo,False,False,Sem Henrique,Energia,4,0.0
 ampliado,continuo,False,False,Sem Henrique,Herbicida,4,3.289549702593056e-16
 ampliado,continuo,False,False,Sem Luiz,criterios,4,0.0019513944472419834
 ampliado,continuo,False,False,Sem Luiz,Q07,2,
@@ -1103,7 +1103,7 @@ ampliado,continuo,False,False,Sem Luiz,Capacidade,4,3.289549702593056e-16
 ampliado,continuo,False,False,Sem Luiz,Trabalho,4,0.0
 ampliado,continuo,False,False,Sem Luiz,Eficácia,4,0.0
 ampliado,continuo,False,False,Sem Luiz,Dano,4,0.0
-ampliado,continuo,False,False,Sem Luiz,Energia,4,3.289549702593056e-16
+ampliado,continuo,False,False,Sem Luiz,Energia,4,0.0
 ampliado,continuo,False,False,Sem Luiz,Herbicida,4,3.289549702593056e-16
 ampliado,hibrido,True,True,Grupo,criterios,3,0.0008808857145201556
 ampliado,hibrido,True,True,Grupo,Q08,2,
@@ -1111,12 +1111,12 @@ ampliado,hibrido,True,True,Grupo,Custo,4,
 ampliado,hibrido,True,True,Grupo,Capacidade,4,
 ampliado,hibrido,True,True,Grupo,Eficácia,4,
 ampliado,hibrido,True,True,Grupo,Dano,4,
-ampliado,hibrido,True,True,Joao,criterios,3,0.0
-ampliado,hibrido,True,True,Joao,Q08,2,
-ampliado,hibrido,True,True,Joao,Custo,4,
-ampliado,hibrido,True,True,Joao,Capacidade,4,
-ampliado,hibrido,True,True,Joao,Eficácia,4,
-ampliado,hibrido,True,True,Joao,Dano,4,
+ampliado,hibrido,True,True,João,criterios,3,0.0
+ampliado,hibrido,True,True,João,Q08,2,
+ampliado,hibrido,True,True,João,Custo,4,
+ampliado,hibrido,True,True,João,Capacidade,4,
+ampliado,hibrido,True,True,João,Eficácia,4,
+ampliado,hibrido,True,True,João,Dano,4,
 ampliado,hibrido,True,True,Henrique,criterios,3,0.007933373029550743
 ampliado,hibrido,True,True,Henrique,Q08,2,
 ampliado,hibrido,True,True,Henrique,Custo,4,
@@ -1129,12 +1129,12 @@ ampliado,hibrido,True,True,Luiz,Custo,4,
 ampliado,hibrido,True,True,Luiz,Capacidade,4,
 ampliado,hibrido,True,True,Luiz,Eficácia,4,
 ampliado,hibrido,True,True,Luiz,Dano,4,
-ampliado,hibrido,True,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,hibrido,True,True,Sem Joao,Q08,2,
-ampliado,hibrido,True,True,Sem Joao,Custo,4,
-ampliado,hibrido,True,True,Sem Joao,Capacidade,4,
-ampliado,hibrido,True,True,Sem Joao,Eficácia,4,
-ampliado,hibrido,True,True,Sem Joao,Dano,4,
+ampliado,hibrido,True,True,Sem João,criterios,3,0.001982203809124356
+ampliado,hibrido,True,True,Sem João,Q08,2,
+ampliado,hibrido,True,True,Sem João,Custo,4,
+ampliado,hibrido,True,True,Sem João,Capacidade,4,
+ampliado,hibrido,True,True,Sem João,Eficácia,4,
+ampliado,hibrido,True,True,Sem João,Dano,4,
 ampliado,hibrido,True,True,Sem Henrique,criterios,3,0.0
 ampliado,hibrido,True,True,Sem Henrique,Q08,2,
 ampliado,hibrido,True,True,Sem Henrique,Custo,4,
@@ -1156,15 +1156,15 @@ ampliado,hibrido,True,False,Grupo,Eficácia,4,
 ampliado,hibrido,True,False,Grupo,Dano,4,
 ampliado,hibrido,True,False,Grupo,Energia,4,
 ampliado,hibrido,True,False,Grupo,Herbicida,4,
-ampliado,hibrido,True,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,hibrido,True,False,Joao,Q08,2,
-ampliado,hibrido,True,False,Joao,Q09,2,
-ampliado,hibrido,True,False,Joao,Custo,4,
-ampliado,hibrido,True,False,Joao,Capacidade,4,
-ampliado,hibrido,True,False,Joao,Eficácia,4,
-ampliado,hibrido,True,False,Joao,Dano,4,
-ampliado,hibrido,True,False,Joao,Energia,4,
-ampliado,hibrido,True,False,Joao,Herbicida,4,
+ampliado,hibrido,True,False,João,criterios,4,3.289549702593056e-16
+ampliado,hibrido,True,False,João,Q08,2,
+ampliado,hibrido,True,False,João,Q09,2,
+ampliado,hibrido,True,False,João,Custo,4,
+ampliado,hibrido,True,False,João,Capacidade,4,
+ampliado,hibrido,True,False,João,Eficácia,4,
+ampliado,hibrido,True,False,João,Dano,4,
+ampliado,hibrido,True,False,João,Energia,4,
+ampliado,hibrido,True,False,João,Herbicida,4,
 ampliado,hibrido,True,False,Henrique,criterios,4,0.007826048723908524
 ampliado,hibrido,True,False,Henrique,Q08,2,
 ampliado,hibrido,True,False,Henrique,Q09,2,
@@ -1183,15 +1183,15 @@ ampliado,hibrido,True,False,Luiz,Eficácia,4,
 ampliado,hibrido,True,False,Luiz,Dano,4,
 ampliado,hibrido,True,False,Luiz,Energia,4,
 ampliado,hibrido,True,False,Luiz,Herbicida,4,
-ampliado,hibrido,True,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,hibrido,True,False,Sem Joao,Q08,2,
-ampliado,hibrido,True,False,Sem Joao,Q09,2,
-ampliado,hibrido,True,False,Sem Joao,Custo,4,
-ampliado,hibrido,True,False,Sem Joao,Capacidade,4,
-ampliado,hibrido,True,False,Sem Joao,Eficácia,4,
-ampliado,hibrido,True,False,Sem Joao,Dano,4,
-ampliado,hibrido,True,False,Sem Joao,Energia,4,
-ampliado,hibrido,True,False,Sem Joao,Herbicida,4,
+ampliado,hibrido,True,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,hibrido,True,False,Sem João,Q08,2,
+ampliado,hibrido,True,False,Sem João,Q09,2,
+ampliado,hibrido,True,False,Sem João,Custo,4,
+ampliado,hibrido,True,False,Sem João,Capacidade,4,
+ampliado,hibrido,True,False,Sem João,Eficácia,4,
+ampliado,hibrido,True,False,Sem João,Dano,4,
+ampliado,hibrido,True,False,Sem João,Energia,4,
+ampliado,hibrido,True,False,Sem João,Herbicida,4,
 ampliado,hibrido,True,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,hibrido,True,False,Sem Henrique,Q08,2,
 ampliado,hibrido,True,False,Sem Henrique,Q09,2,
@@ -1218,14 +1218,14 @@ ampliado,hibrido,False,True,Grupo,Capacidade,4,
 ampliado,hibrido,False,True,Grupo,Trabalho,4,
 ampliado,hibrido,False,True,Grupo,Eficácia,4,
 ampliado,hibrido,False,True,Grupo,Dano,4,
-ampliado,hibrido,False,True,Joao,criterios,3,0.0
-ampliado,hibrido,False,True,Joao,Q07,2,
-ampliado,hibrido,False,True,Joao,Q08,2,
-ampliado,hibrido,False,True,Joao,Custo,4,
-ampliado,hibrido,False,True,Joao,Capacidade,4,
-ampliado,hibrido,False,True,Joao,Trabalho,4,
-ampliado,hibrido,False,True,Joao,Eficácia,4,
-ampliado,hibrido,False,True,Joao,Dano,4,
+ampliado,hibrido,False,True,João,criterios,3,0.0
+ampliado,hibrido,False,True,João,Q07,2,
+ampliado,hibrido,False,True,João,Q08,2,
+ampliado,hibrido,False,True,João,Custo,4,
+ampliado,hibrido,False,True,João,Capacidade,4,
+ampliado,hibrido,False,True,João,Trabalho,4,
+ampliado,hibrido,False,True,João,Eficácia,4,
+ampliado,hibrido,False,True,João,Dano,4,
 ampliado,hibrido,False,True,Henrique,criterios,3,0.007933373029550743
 ampliado,hibrido,False,True,Henrique,Q07,2,
 ampliado,hibrido,False,True,Henrique,Q08,2,
@@ -1242,14 +1242,14 @@ ampliado,hibrido,False,True,Luiz,Capacidade,4,
 ampliado,hibrido,False,True,Luiz,Trabalho,4,
 ampliado,hibrido,False,True,Luiz,Eficácia,4,
 ampliado,hibrido,False,True,Luiz,Dano,4,
-ampliado,hibrido,False,True,Sem Joao,criterios,3,0.001982203809124356
-ampliado,hibrido,False,True,Sem Joao,Q07,2,
-ampliado,hibrido,False,True,Sem Joao,Q08,2,
-ampliado,hibrido,False,True,Sem Joao,Custo,4,
-ampliado,hibrido,False,True,Sem Joao,Capacidade,4,
-ampliado,hibrido,False,True,Sem Joao,Trabalho,4,
-ampliado,hibrido,False,True,Sem Joao,Eficácia,4,
-ampliado,hibrido,False,True,Sem Joao,Dano,4,
+ampliado,hibrido,False,True,Sem João,criterios,3,0.001982203809124356
+ampliado,hibrido,False,True,Sem João,Q07,2,
+ampliado,hibrido,False,True,Sem João,Q08,2,
+ampliado,hibrido,False,True,Sem João,Custo,4,
+ampliado,hibrido,False,True,Sem João,Capacidade,4,
+ampliado,hibrido,False,True,Sem João,Trabalho,4,
+ampliado,hibrido,False,True,Sem João,Eficácia,4,
+ampliado,hibrido,False,True,Sem João,Dano,4,
 ampliado,hibrido,False,True,Sem Henrique,criterios,3,0.0
 ampliado,hibrido,False,True,Sem Henrique,Q07,2,
 ampliado,hibrido,False,True,Sem Henrique,Q08,2,
@@ -1277,17 +1277,17 @@ ampliado,hibrido,False,False,Grupo,Eficácia,4,
 ampliado,hibrido,False,False,Grupo,Dano,4,
 ampliado,hibrido,False,False,Grupo,Energia,4,
 ampliado,hibrido,False,False,Grupo,Herbicida,4,
-ampliado,hibrido,False,False,Joao,criterios,4,3.289549702593056e-16
-ampliado,hibrido,False,False,Joao,Q07,2,
-ampliado,hibrido,False,False,Joao,Q08,2,
-ampliado,hibrido,False,False,Joao,Q09,2,
-ampliado,hibrido,False,False,Joao,Custo,4,
-ampliado,hibrido,False,False,Joao,Capacidade,4,
-ampliado,hibrido,False,False,Joao,Trabalho,4,
-ampliado,hibrido,False,False,Joao,Eficácia,4,
-ampliado,hibrido,False,False,Joao,Dano,4,
-ampliado,hibrido,False,False,Joao,Energia,4,
-ampliado,hibrido,False,False,Joao,Herbicida,4,
+ampliado,hibrido,False,False,João,criterios,4,3.289549702593056e-16
+ampliado,hibrido,False,False,João,Q07,2,
+ampliado,hibrido,False,False,João,Q08,2,
+ampliado,hibrido,False,False,João,Q09,2,
+ampliado,hibrido,False,False,João,Custo,4,
+ampliado,hibrido,False,False,João,Capacidade,4,
+ampliado,hibrido,False,False,João,Trabalho,4,
+ampliado,hibrido,False,False,João,Eficácia,4,
+ampliado,hibrido,False,False,João,Dano,4,
+ampliado,hibrido,False,False,João,Energia,4,
+ampliado,hibrido,False,False,João,Herbicida,4,
 ampliado,hibrido,False,False,Henrique,criterios,4,0.007826048723908524
 ampliado,hibrido,False,False,Henrique,Q07,2,
 ampliado,hibrido,False,False,Henrique,Q08,2,
@@ -1310,17 +1310,17 @@ ampliado,hibrido,False,False,Luiz,Eficácia,4,
 ampliado,hibrido,False,False,Luiz,Dano,4,
 ampliado,hibrido,False,False,Luiz,Energia,4,
 ampliado,hibrido,False,False,Luiz,Herbicida,4,
-ampliado,hibrido,False,False,Sem Joao,criterios,4,0.0015057964605330802
-ampliado,hibrido,False,False,Sem Joao,Q07,2,
-ampliado,hibrido,False,False,Sem Joao,Q08,2,
-ampliado,hibrido,False,False,Sem Joao,Q09,2,
-ampliado,hibrido,False,False,Sem Joao,Custo,4,
-ampliado,hibrido,False,False,Sem Joao,Capacidade,4,
-ampliado,hibrido,False,False,Sem Joao,Trabalho,4,
-ampliado,hibrido,False,False,Sem Joao,Eficácia,4,
-ampliado,hibrido,False,False,Sem Joao,Dano,4,
-ampliado,hibrido,False,False,Sem Joao,Energia,4,
-ampliado,hibrido,False,False,Sem Joao,Herbicida,4,
+ampliado,hibrido,False,False,Sem João,criterios,4,0.0015057964605330802
+ampliado,hibrido,False,False,Sem João,Q07,2,
+ampliado,hibrido,False,False,Sem João,Q08,2,
+ampliado,hibrido,False,False,Sem João,Q09,2,
+ampliado,hibrido,False,False,Sem João,Custo,4,
+ampliado,hibrido,False,False,Sem João,Capacidade,4,
+ampliado,hibrido,False,False,Sem João,Trabalho,4,
+ampliado,hibrido,False,False,Sem João,Eficácia,4,
+ampliado,hibrido,False,False,Sem João,Dano,4,
+ampliado,hibrido,False,False,Sem João,Energia,4,
+ampliado,hibrido,False,False,Sem João,Herbicida,4,
 ampliado,hibrido,False,False,Sem Henrique,criterios,4,0.00012848935192924618
 ampliado,hibrido,False,False,Sem Henrique,Q07,2,
 ampliado,hibrido,False,False,Sem Henrique,Q08,2,

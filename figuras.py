@@ -130,7 +130,7 @@ cores = ["#009E73" if v > 0 else "#D55E00" for v in partes] + ["#23425B"]
 barras = ax.barh(valores.index, valores, color=cores, height=0.64)
 ax.axvline(0, color="#364753", lw=0.9)
 ax.axhline(len(partes) - 0.5, color="#ABB5BE", lw=0.8)
-ax.bar_label(barras, labels=[("+" if v > 0 else "") + f(v, 2) for v in valores], padding=4)
+ax.bar_label(barras, labels=[("+" if v > 0 else "") + f(v, 4 if abs(v) < 0.005 else 2) for v in valores], padding=4)
 ax.invert_yaxis()
 ax.set(xlim=(-14, 10), xlabel="Robô menos mecânico (pontos percentuais)")
 ax.grid(axis="y", visible=False)
@@ -212,7 +212,7 @@ for ax, sc, title in zip(
         xlabel="Prioridade (%)",
         yticks=range(len(al)),
         yticklabels=al,
-        xlim=(8, 51),
+        xlim=(5, 55),
         ylim=(len(al) - 0.5, -0.5),
     )
     ticks(ax)
@@ -300,18 +300,20 @@ ax.legend(
 fig.tight_layout(rect=[0, 0.085, 1, 1])
 save(fig, "elegibilidade_estabilidade")
 # As duas passadas já estão incluídas no custo por hectare.
-fig, ax = plt.subplots(figsize=(5.7, 3.4))
-x = np.linspace(0, 8, 201)
+fig, ax = plt.subplots(figsize=(5.7, 3.9))
+x = np.linspace(-2.5, 2.5, 201)
 custos = pd.read_csv(D / "utilizacao.csv").set_index("ha")
-for vida, cor in [(60, "#D55E00"), (120, "#0072B2"), (300, "#009E73")]:
+for vida, cor in [(18, "#D55E00"), (24, "#0072B2"), (30, "#009E73")]:
     linha = custos.loc[vida]
     t = linha.equilibrio_pct
     ax.plot(x, linha.economia - 36 * x, color=cor, lw=2,
-            label=f"{vida} ha · {f(t, 2)}%")
+            label=f"{f(linha.anos, 1)} anos ({vida} ha)")
     ax.scatter([t], [0], color=cor, zorder=3, s=20)
 ax.axhline(0, color="#777", lw=1)
-ax.set(xlabel="Perda adicional (% da produção de referência)",
-       ylabel="Vantagem do robô (R$/ha)", xlim=(0, 8))
-ax.legend(frameon=False, fontsize=9, loc="lower left")
+ax.axvline(0, color="#777", lw=0.8, ls="--")
+ax.set(xlabel="Perda adicional de produção com o robô (%)",
+       ylabel="Vantagem do robô (R$/ha)", xlim=(-2.5, 2.5))
+ax.legend(frameon=False, fontsize=9, loc="lower center",
+          ncol=3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.0)
 fig.tight_layout()
 save(fig, "limiar_economico")
