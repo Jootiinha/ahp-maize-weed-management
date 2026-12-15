@@ -14,6 +14,12 @@ principal,discreto,True,True,Luiz,Robô,0.4094121861805939
 principal,discreto,True,True,Sem Joao,Manual,0.30650631933738226
 principal,discreto,True,True,Sem Joao,Mecânico,0.37710565199620794
 principal,discreto,True,True,Sem Joao,Robô,0.31638802866640975
+principal,discreto,True,True,Sem Henrique,Manual,0.32470688313398766
+principal,discreto,True,True,Sem Henrique,Mecânico,0.3269269979604936
+principal,discreto,True,True,Sem Henrique,Robô,0.3483661189055186
+principal,discreto,True,True,Sem Luiz,Manual,0.30627230069876454
+principal,discreto,True,True,Sem Luiz,Mecânico,0.4207509201125107
+principal,discreto,True,True,Sem Luiz,Robô,0.27297677918872487
 principal,discreto,True,False,Grupo,Manual,0.342918641654441
 principal,discreto,True,False,Grupo,Mecânico,0.3513269248096766
 principal,discreto,True,False,Grupo,Robô,0.3057544335358824
@@ -29,6 +35,12 @@ principal,discreto,True,False,Luiz,Robô,0.396356609485052
 principal,discreto,True,False,Sem Joao,Manual,0.3389604910949263
 principal,discreto,True,False,Sem Joao,Mecânico,0.34999365552412165
 principal,discreto,True,False,Sem Joao,Robô,0.3110458533809521
+principal,discreto,True,False,Sem Henrique,Manual,0.3487568076780831
+principal,discreto,True,False,Sem Henrique,Mecânico,0.31080359528273066
+principal,discreto,True,False,Sem Henrique,Robô,0.3404395970391862
+principal,discreto,True,False,Sem Luiz,Manual,0.3365532806782404
+principal,discreto,True,False,Sem Luiz,Mecânico,0.39214939894182355
+principal,discreto,True,False,Sem Luiz,Robô,0.27129732037993626
 principal,discreto,False,True,Grupo,Manual,0.30635541020323076
 principal,discreto,False,True,Grupo,Mecânico,0.3667767992925533
 principal,discreto,False,True,Grupo,Robô,0.3268677905042161
@@ -44,6 +56,12 @@ principal,discreto,False,True,Luiz,Robô,0.41514295504572374
 principal,discreto,False,True,Sem Joao,Manual,0.294811048327416
 principal,discreto,False,True,Sem Joao,Mecânico,0.36380004431980756
 principal,discreto,False,True,Sem Joao,Robô,0.3413889073527764
+principal,discreto,False,True,Sem Henrique,Manual,0.3220840404372738
+principal,discreto,False,True,Sem Henrique,Mecânico,0.32394301273350345
+principal,discreto,False,True,Sem Henrique,Robô,0.35397294682922253
+principal,discreto,False,True,Sem Luiz,Manual,0.29471609623980066
+principal,discreto,False,True,Sem Luiz,Mecânico,0.40760352723651727
+principal,discreto,False,True,Sem Luiz,Robô,0.29768037652368207
 principal,discreto,False,False,Grupo,Manual,0.33609798919573103
 principal,discreto,False,False,Grupo,Mecânico,0.34356712808197915
 principal,discreto,False,False,Grupo,Robô,0.32033488272228977
@@ -59,66 +77,96 @@ principal,discreto,False,False,Luiz,Robô,0.4017884779117587
 principal,discreto,False,False,Sem Joao,Manual,0.32847534582341914
 principal,discreto,False,False,Sem Joao,Mecânico,0.338064797330596
 principal,discreto,False,False,Sem Joao,Robô,0.3334598568459849
-principal,continuo,True,True,Grupo,Manual,0.3058977407575886
-principal,continuo,True,True,Grupo,Mecânico,0.36086347767202576
-principal,continuo,True,True,Grupo,Robô,0.3332387815703859
-principal,continuo,True,True,Joao,Manual,0.31191210400481334
-principal,continuo,True,True,Joao,Mecânico,0.35590835165959744
-principal,continuo,True,True,Joao,Robô,0.33217954433558927
-principal,continuo,True,True,Henrique,Manual,0.2728315281803084
-principal,continuo,True,True,Henrique,Mecânico,0.4640789275374467
-principal,continuo,True,True,Henrique,Robô,0.2630895442822449
-principal,continuo,True,True,Luiz,Manual,0.32916861702331923
-principal,continuo,True,True,Luiz,Mecânico,0.2665178531530431
-principal,continuo,True,True,Luiz,Robô,0.40431352982363766
-principal,continuo,True,True,Sem Joao,Manual,0.30231857324299427
-principal,continuo,True,True,Sem Joao,Mecânico,0.3654363400201111
-principal,continuo,True,True,Sem Joao,Robô,0.33224508673689457
-principal,continuo,True,False,Grupo,Manual,0.3237675467595714
-principal,continuo,True,False,Grupo,Mecânico,0.3340592159725438
-principal,continuo,True,False,Grupo,Robô,0.3421732372678848
-principal,continuo,True,False,Joao,Manual,0.3259486194023227
-principal,continuo,True,False,Joao,Mecânico,0.33526079500933975
-principal,continuo,True,False,Joao,Robô,0.3387905855883376
-principal,continuo,True,False,Henrique,Manual,0.2961500177692
-principal,continuo,True,False,Henrique,Mecânico,0.4225902982606739
-principal,continuo,True,False,Henrique,Robô,0.28125968397012613
-principal,continuo,True,False,Luiz,Manual,0.3430037053804949
-principal,continuo,True,False,Luiz,Mecânico,0.2509528551569156
-principal,continuo,True,False,Luiz,Robô,0.4060434394625895
-principal,continuo,True,False,Sem Joao,Manual,0.32230430596578824
-principal,continuo,True,False,Sem Joao,Mecânico,0.33503231578760173
-principal,continuo,True,False,Sem Joao,Robô,0.34266337824661003
-principal,continuo,False,True,Grupo,Manual,0.2994918109916206
-principal,continuo,False,True,Grupo,Mecânico,0.3493328040932833
-principal,continuo,False,True,Grupo,Robô,0.35117538491509637
-principal,continuo,False,True,Joao,Manual,0.3097753518680612
-principal,continuo,False,True,Joao,Mecânico,0.3520621978134436
-principal,continuo,False,True,Joao,Robô,0.33816245031849534
-principal,continuo,False,True,Henrique,Manual,0.24688852095814132
-principal,continuo,False,True,Henrique,Mecânico,0.41738151453754596
-principal,continuo,False,True,Henrique,Robô,0.33572996450431275
-principal,continuo,False,True,Luiz,Manual,0.32687923973394195
-principal,continuo,False,True,Luiz,Mecânico,0.26239697403216394
-principal,continuo,False,True,Luiz,Robô,0.4107237862338941
-principal,continuo,False,True,Sem Joao,Manual,0.2923310052174694
-principal,continuo,False,True,Sem Joao,Mecânico,0.3474587175741663
-principal,continuo,False,True,Sem Joao,Robô,0.3602102772083643
-principal,continuo,False,False,Grupo,Manual,0.3179428223601301
-principal,continuo,False,False,Grupo,Mecânico,0.3235747120535494
-principal,continuo,False,False,Grupo,Robô,0.3584824655863206
-principal,continuo,False,False,Joao,Manual,0.3239454142741176
-principal,continuo,False,False,Joao,Mecânico,0.33165502577857053
-principal,continuo,False,False,Joao,Robô,0.344399559947312
-principal,continuo,False,False,Henrique,Manual,0.27320335889543146
-principal,continuo,False,False,Henrique,Mecânico,0.38128631228789056
-principal,continuo,False,False,Henrique,Robô,0.345510328816678
-principal,continuo,False,False,Luiz,Manual,0.34083373543271794
-principal,continuo,False,False,Luiz,Mecânico,0.24704690925091702
-principal,continuo,False,False,Luiz,Robô,0.4121193553163651
-principal,continuo,False,False,Sem Joao,Manual,0.3133501653077865
-principal,continuo,False,False,Sem Joao,Mecânico,0.31891486260319857
-principal,continuo,False,False,Sem Joao,Robô,0.367734972089015
+principal,discreto,False,False,Sem Henrique,Manual,0.3462867810770692
+principal,discreto,False,False,Sem Henrique,Mecânico,0.3079934675930553
+principal,discreto,False,False,Sem Henrique,Robô,0.34571975132987537
+principal,discreto,False,False,Sem Luiz,Manual,0.32616044062826177
+principal,discreto,False,False,Sem Luiz,Mecânico,0.3803255555925965
+principal,discreto,False,False,Sem Luiz,Robô,0.293514003779142
+principal,continuo,True,True,Grupo,Manual,0.3037039725481822
+principal,continuo,True,True,Grupo,Mecânico,0.3586697094626194
+principal,continuo,True,True,Grupo,Robô,0.33762631798919857
+principal,continuo,True,True,Joao,Manual,0.30885780536227936
+principal,continuo,True,True,Joao,Mecânico,0.3528540530170635
+principal,continuo,True,True,Joao,Robô,0.3382881416206571
+principal,continuo,True,True,Henrique,Manual,0.2713198471956294
+principal,continuo,True,True,Henrique,Mecânico,0.46256724655276765
+principal,continuo,True,True,Henrique,Robô,0.2661129062516029
+principal,continuo,True,True,Luiz,Manual,0.32795659375247244
+principal,continuo,True,True,Luiz,Mecânico,0.2653058298821963
+principal,continuo,True,True,Luiz,Robô,0.40673757636533125
+principal,continuo,True,True,Sem Joao,Manual,0.3005643839287435
+principal,continuo,True,True,Sem Joao,Mecânico,0.3636821507058604
+principal,continuo,True,True,Sem Joao,Robô,0.33575346536539596
+principal,continuo,True,True,Sem Henrique,Manual,0.3183814975894087
+principal,continuo,True,True,Sem Henrique,Mecânico,0.3114909360132169
+principal,continuo,True,True,Sem Henrique,Robô,0.3701275663973742
+principal,continuo,True,True,Sem Luiz,Manual,0.29102129642330926
+principal,continuo,True,True,Sem Luiz,Mecânico,0.40180731253825164
+principal,continuo,True,True,Sem Luiz,Robô,0.3071713910384391
+principal,continuo,True,False,Grupo,Manual,0.32172782723031584
+principal,continuo,True,False,Grupo,Mecânico,0.33201949644328826
+principal,continuo,True,False,Grupo,Robô,0.3462526763263959
+principal,continuo,True,False,Joao,Manual,0.3230852144249471
+principal,continuo,True,False,Joao,Mecânico,0.3323973900319642
+principal,continuo,True,False,Joao,Robô,0.3445173955430887
+principal,continuo,True,False,Henrique,Manual,0.29468419869383017
+principal,continuo,True,False,Henrique,Mecânico,0.4211244791853041
+principal,continuo,True,False,Henrique,Robô,0.28419132212086573
+principal,continuo,True,False,Luiz,Manual,0.341884384756502
+principal,continuo,True,False,Luiz,Mecânico,0.24983353453292265
+principal,continuo,True,False,Luiz,Robô,0.40828208071057537
+principal,continuo,True,False,Sem Joao,Manual,0.32067825789160254
+principal,continuo,True,False,Sem Joao,Mecânico,0.3334062677134161
+principal,continuo,True,False,Sem Joao,Robô,0.34591547439498144
+principal,continuo,True,False,Sem Henrique,Manual,0.3325467581090115
+principal,continuo,True,False,Sem Henrique,Mecânico,0.2930491428452314
+principal,continuo,True,False,Sem Henrique,Robô,0.3744040990457569
+principal,continuo,True,False,Sem Luiz,Manual,0.31052281889698485
+principal,continuo,True,False,Sem Luiz,Mecânico,0.3705475651240287
+principal,continuo,True,False,Sem Luiz,Robô,0.31892961597898656
+principal,continuo,False,True,Grupo,Manual,0.29729804278221417
+principal,continuo,False,True,Grupo,Mecânico,0.3471390358838769
+principal,continuo,False,True,Grupo,Robô,0.35556292133390904
+principal,continuo,False,True,Joao,Manual,0.30672105322552723
+principal,continuo,False,True,Joao,Mecânico,0.3490078991709097
+principal,continuo,False,True,Joao,Robô,0.3442710476035631
+principal,continuo,False,True,Henrique,Manual,0.2453768399734623
+principal,continuo,False,True,Henrique,Mecânico,0.41586983355286694
+principal,continuo,False,True,Henrique,Robô,0.3387533264736707
+principal,continuo,False,True,Luiz,Manual,0.32566721646309515
+principal,continuo,False,True,Luiz,Mecânico,0.26118495076131715
+principal,continuo,False,True,Luiz,Robô,0.41314783277558764
+principal,continuo,False,True,Sem Joao,Manual,0.2905768159032187
+principal,continuo,False,True,Sem Joao,Mecânico,0.3457045282599156
+principal,continuo,False,True,Sem Joao,Robô,0.3637186558368657
+principal,continuo,False,True,Sem Henrique,Manual,0.3161416333031209
+principal,continuo,False,True,Sem Henrique,Mecânico,0.3074591802978989
+principal,continuo,False,True,Sem Henrique,Robô,0.37639918639897996
+principal,continuo,False,True,Sem Luiz,Manual,0.28115248893245076
+principal,continuo,False,True,Sem Luiz,Mecânico,0.38404345905470627
+principal,continuo,False,True,Sem Luiz,Robô,0.33480405201284297
+principal,continuo,False,False,Grupo,Manual,0.3159031028308745
+principal,continuo,False,False,Grupo,Mecânico,0.32153499252429385
+principal,continuo,False,False,Grupo,Robô,0.3625619046448316
+principal,continuo,False,False,Joao,Manual,0.321082009296742
+principal,continuo,False,False,Joao,Mecânico,0.328791620801195
+principal,continuo,False,False,Joao,Robô,0.35012636990206303
+principal,continuo,False,False,Henrique,Manual,0.27173753982006166
+principal,continuo,False,False,Henrique,Mecânico,0.37982049321252076
+principal,continuo,False,False,Henrique,Robô,0.3484419669674176
+principal,continuo,False,False,Luiz,Manual,0.339714414808725
+principal,continuo,False,False,Luiz,Mecânico,0.24592758862692407
+principal,continuo,False,False,Luiz,Robô,0.41435799656435096
+principal,continuo,False,False,Sem Joao,Manual,0.3117241172336008
+principal,continuo,False,False,Sem Joao,Mecânico,0.3172888145290128
+principal,continuo,False,False,Sem Joao,Robô,0.3709870682373864
+principal,continuo,False,False,Sem Henrique,Manual,0.3304373962411711
+principal,continuo,False,False,Sem Henrique,Mecânico,0.2892522914831187
+principal,continuo,False,False,Sem Henrique,Robô,0.3803103122757101
+principal,continuo,False,False,Sem Luiz,Manual,0.30164750537162
+principal,continuo,False,False,Sem Luiz,Mecânico,0.3545720007783719
+principal,continuo,False,False,Sem Luiz,Robô,0.34378049385000825
 principal,hibrido,True,True,Grupo,Manual,0.3182791536353928
 principal,hibrido,True,True,Grupo,Mecânico,0.38103853709935626
 principal,hibrido,True,True,Grupo,Robô,0.3006823092652512
@@ -134,6 +182,12 @@ principal,hibrido,True,True,Luiz,Robô,0.4098721614249564
 principal,hibrido,True,True,Sem Joao,Manual,0.3093108450273304
 principal,hibrido,True,True,Sem Joao,Mecânico,0.3812958633815104
 principal,hibrido,True,True,Sem Joao,Robô,0.3093932915911592
+principal,hibrido,True,True,Sem Henrique,Manual,0.3484843629770521
+principal,hibrido,True,True,Sem Henrique,Mecânico,0.3140551736299523
+principal,hibrido,True,True,Sem Henrique,Robô,0.3374604633929955
+principal,hibrido,True,True,Sem Luiz,Manual,0.2934263485895527
+principal,hibrido,True,True,Sem Luiz,Mecânico,0.4450403534783937
+principal,hibrido,True,True,Sem Luiz,Robô,0.2615332979320536
 principal,hibrido,True,False,Grupo,Manual,0.3311287674266776
 principal,hibrido,True,False,Grupo,Mecânico,0.35379611031962804
 principal,hibrido,True,False,Grupo,Robô,0.3150751222536944
@@ -149,6 +203,12 @@ principal,hibrido,True,False,Luiz,Robô,0.41461180630496475
 principal,hibrido,True,False,Sem Joao,Manual,0.3244232022983438
 principal,hibrido,True,False,Sem Joao,Mecânico,0.3503718377975277
 principal,hibrido,True,False,Sem Joao,Robô,0.3252049599041285
+principal,hibrido,True,False,Sem Henrique,Manual,0.3562159070724158
+principal,hibrido,True,False,Sem Henrique,Mecânico,0.29680450119476803
+principal,hibrido,True,False,Sem Henrique,Robô,0.34697959173281606
+principal,hibrido,True,False,Sem Luiz,Manual,0.309531198813866
+principal,hibrido,True,False,Sem Luiz,Mecânico,0.41149971102940874
+principal,hibrido,True,False,Sem Luiz,Robô,0.27896909015672544
 principal,hibrido,False,True,Grupo,Manual,0.30510286787677054
 principal,hibrido,False,True,Grupo,Mecânico,0.36031179545657965
 principal,hibrido,False,True,Grupo,Robô,0.3345853366666499
@@ -164,6 +224,12 @@ principal,hibrido,False,True,Luiz,Robô,0.4219885635413585
 principal,hibrido,False,True,Sem Joao,Manual,0.28876752732860633
 principal,hibrido,False,True,Sem Joao,Mecânico,0.34898053217003433
 principal,hibrido,False,True,Sem Joao,Robô,0.36225194050135934
+principal,hibrido,False,True,Sem Henrique,Manual,0.34387721101396773
+principal,hibrido,False,True,Sem Henrique,Mecânico,0.3068079682947634
+principal,hibrido,False,True,Sem Henrique,Robô,0.34931482069126873
+principal,hibrido,False,True,Sem Luiz,Manual,0.27312730811502234
+principal,hibrido,False,True,Sem Luiz,Mecânico,0.41310927857463814
+principal,hibrido,False,True,Sem Luiz,Robô,0.3137634133103395
 principal,hibrido,False,False,Grupo,Manual,0.31914795652862665
 principal,hibrido,False,False,Grupo,Mecânico,0.33494989092943567
 principal,hibrido,False,False,Grupo,Robô,0.3459021525419377
@@ -179,6 +245,12 @@ principal,hibrido,False,False,Luiz,Robô,0.42609625169968846
 principal,hibrido,False,False,Sem Joao,Manual,0.30600552986935176
 principal,hibrido,False,False,Sem Joao,Mecânico,0.3214002182463042
 principal,hibrido,False,False,Sem Joao,Robô,0.37259425188434403
+principal,hibrido,False,False,Sem Henrique,Manual,0.3518771840838089
+principal,hibrido,False,False,Sem Henrique,Mecânico,0.28997954368459994
+principal,hibrido,False,False,Sem Henrique,Robô,0.358143272231591
+principal,hibrido,False,False,Sem Luiz,Manual,0.2912756650381377
+principal,hibrido,False,False,Sem Luiz,Mecânico,0.38278314104511707
+principal,hibrido,False,False,Sem Luiz,Robô,0.3259411939167455
 ampliado,discreto,True,True,Grupo,Manual,0.19906635476960752
 ampliado,discreto,True,True,Grupo,Mecânico,0.1999089088479337
 ampliado,discreto,True,True,Grupo,Químico,0.4093314956526939
@@ -199,6 +271,14 @@ ampliado,discreto,True,True,Sem Joao,Manual,0.19059034131891642
 ampliado,discreto,True,True,Sem Joao,Mecânico,0.1914947990002093
 ampliado,discreto,True,True,Sem Joao,Químico,0.4238532796517356
 ampliado,discreto,True,True,Sem Joao,Robô,0.19406158002913879
+ampliado,discreto,True,True,Sem Henrique,Manual,0.20997935389585315
+ampliado,discreto,True,True,Sem Henrique,Mecânico,0.18951768843099087
+ampliado,discreto,True,True,Sem Henrique,Químico,0.38098222687980055
+ampliado,discreto,True,True,Sem Henrique,Robô,0.21952073079335543
+ampliado,discreto,True,True,Sem Luiz,Manual,0.1917273820189075
+ampliado,discreto,True,True,Sem Luiz,Mecânico,0.2126764639953969
+ampliado,discreto,True,True,Sem Luiz,Químico,0.4312288099872149
+ampliado,discreto,True,True,Sem Luiz,Robô,0.16436734399848074
 ampliado,discreto,True,False,Grupo,Manual,0.21247539029612253
 ampliado,discreto,True,False,Grupo,Mecânico,0.20479117217915063
 ampliado,discreto,True,False,Grupo,Químico,0.38147630382106645
@@ -219,6 +299,14 @@ ampliado,discreto,True,False,Sem Joao,Manual,0.2058598465193376
 ampliado,discreto,True,False,Sem Joao,Mecânico,0.19770908290256073
 ampliado,discreto,True,False,Sem Joao,Químico,0.3916193176245512
 ampliado,discreto,True,False,Sem Joao,Robô,0.20481175295355056
+ampliado,discreto,True,False,Sem Henrique,Manual,0.2200689175329664
+ampliado,discreto,True,False,Sem Henrique,Mecânico,0.1947419763405748
+ampliado,discreto,True,False,Sem Henrique,Químico,0.35990663565696696
+ampliado,discreto,True,False,Sem Henrique,Robô,0.22528247046949185
+ampliado,discreto,True,False,Sem Luiz,Manual,0.20695233826640647
+ampliado,discreto,True,False,Sem Luiz,Mecânico,0.21624043740229618
+ampliado,discreto,True,False,Sem Luiz,Químico,0.4004604649256768
+ampliado,discreto,True,False,Sem Luiz,Robô,0.17634675940562086
 ampliado,discreto,False,True,Grupo,Manual,0.19451004532383215
 ampliado,discreto,False,True,Grupo,Mecânico,0.20042121648175829
 ampliado,discreto,False,True,Grupo,Químico,0.4079048350069966
@@ -239,6 +327,14 @@ ampliado,discreto,False,True,Sem Joao,Manual,0.1834865402787022
 ampliado,discreto,False,True,Sem Joao,Mecânico,0.1922935444641389
 ampliado,discreto,False,True,Sem Joao,Químico,0.42162895457031835
 ampliado,discreto,False,True,Sem Joao,Robô,0.2025909606868406
+ampliado,discreto,False,True,Sem Henrique,Manual,0.20838621828904624
+ampliado,discreto,False,True,Sem Henrique,Mecânico,0.18969681926984153
+ampliado,discreto,False,True,Sem Henrique,Químico,0.3804833880935987
+ampliado,discreto,False,True,Sem Henrique,Robô,0.22143357434751348
+ampliado,discreto,False,True,Sem Luiz,Manual,0.1847080511127182
+ampliado,discreto,False,True,Sem Luiz,Mecânico,0.21346571170791034
+ampliado,discreto,False,True,Sem Luiz,Químico,0.4290309339908268
+ampliado,discreto,False,True,Sem Luiz,Robô,0.17279530318854472
 ampliado,discreto,False,False,Grupo,Manual,0.20833247150528525
 ampliado,discreto,False,False,Grupo,Mecânico,0.20525699851252865
 ampliado,discreto,False,False,Grupo,Químico,0.38017908306212805
@@ -259,86 +355,126 @@ ampliado,discreto,False,False,Sem Joao,Manual,0.19949108551986552
 ampliado,discreto,False,False,Sem Joao,Mecânico,0.1984251810773805
 ampliado,discreto,False,False,Sem Joao,Químico,0.38962514651130026
 ampliado,discreto,False,False,Sem Joao,Robô,0.21245858689145386
-ampliado,continuo,True,True,Grupo,Manual,0.19061310694960107
-ampliado,continuo,True,True,Grupo,Mecânico,0.19414502968400177
-ampliado,continuo,True,True,Grupo,Químico,0.40302065004411364
-ampliado,continuo,True,True,Grupo,Robô,0.21222121332228377
-ampliado,continuo,True,True,Joao,Manual,0.20263788102313474
-ampliado,continuo,True,True,Joao,Mecânico,0.20753376050917818
-ampliado,continuo,True,True,Joao,Químico,0.37280092062668696
-ampliado,continuo,True,True,Joao,Robô,0.21702743784100026
-ampliado,continuo,True,True,Henrique,Manual,0.14637591572443748
-ampliado,continuo,True,True,Henrique,Mecânico,0.20834330916439647
-ampliado,continuo,True,True,Henrique,Químico,0.49497183627444713
-ampliado,continuo,True,True,Henrique,Robô,0.15030893883671897
-ampliado,continuo,True,True,Luiz,Manual,0.21286067970443848
-ampliado,continuo,True,True,Luiz,Mecânico,0.15312588636308774
-ampliado,continuo,True,True,Luiz,Químico,0.3695345136132989
-ampliado,continuo,True,True,Luiz,Robô,0.26447892031917486
-ampliado,continuo,True,True,Sem Joao,Manual,0.18380345652240504
-ampliado,continuo,True,True,Sem Joao,Mecânico,0.18778115310863736
-ampliado,continuo,True,True,Sem Joao,Químico,0.4198798624000759
-ampliado,continuo,True,True,Sem Joao,Robô,0.2085355279688817
-ampliado,continuo,True,False,Grupo,Manual,0.20300486451623123
-ampliado,continuo,True,False,Grupo,Mecânico,0.19765461818199828
-ampliado,continuo,True,False,Grupo,Químico,0.3776048810554781
-ampliado,continuo,True,False,Grupo,Robô,0.22173563624629247
-ampliado,continuo,True,False,Joao,Manual,0.21198894112262706
-ampliado,continuo,True,False,Joao,Mecânico,0.20916357390350465
-ampliado,continuo,True,False,Joao,Químico,0.35479841908025506
-ampliado,continuo,True,False,Joao,Robô,0.22404906589361326
-ampliado,continuo,True,False,Henrique,Manual,0.16596400231623457
-ampliado,continuo,True,False,Henrique,Mecânico,0.21024439902287897
-ampliado,continuo,True,False,Henrique,Químico,0.4552451316211825
-ampliado,continuo,True,False,Henrique,Robô,0.16854646703970402
-ampliado,continuo,True,False,Luiz,Manual,0.2207858255251883
-ampliado,continuo,True,False,Luiz,Mecânico,0.16058963881514066
-ampliado,continuo,True,False,Luiz,Químico,0.3508528405533346
-ampliado,continuo,True,False,Luiz,Robô,0.2677716951063365
-ampliado,continuo,True,False,Sem Joao,Manual,0.1979470306567639
-ampliado,continuo,True,False,Sem Joao,Mecânico,0.19232234073461846
-ampliado,continuo,True,False,Sem Joao,Químico,0.3901414461855181
-ampliado,continuo,True,False,Sem Joao,Robô,0.2195891824230996
-ampliado,continuo,False,True,Grupo,Manual,0.1880622772590084
-ampliado,continuo,False,True,Grupo,Mecânico,0.18919341910814538
-ampliado,continuo,False,True,Grupo,Químico,0.40482123570806133
-ampliado,continuo,False,True,Grupo,Robô,0.21792306792478505
-ampliado,continuo,False,True,Joao,Manual,0.2017870301722839
-ampliado,continuo,False,True,Joao,Mecânico,0.20588210885752656
-ampliado,continuo,False,True,Joao,Químico,0.3734015212272876
-ampliado,continuo,False,True,Joao,Robô,0.21892933974290218
-ampliado,continuo,False,True,Henrique,Manual,0.13604545699272774
-ampliado,continuo,False,True,Henrique,Mecânico,0.1882900657440187
-ampliado,continuo,False,True,Henrique,Químico,0.5022639247909482
-ampliado,continuo,False,True,Henrique,Robô,0.1734005524723055
-ampliado,continuo,False,True,Luiz,Manual,0.21194905379281256
-ampliado,continuo,False,True,Luiz,Mecânico,0.151356259593461
-ampliado,continuo,False,True,Luiz,Químico,0.3701780142567995
-ampliado,continuo,False,True,Luiz,Robô,0.2665166723569269
-ampliado,continuo,False,True,Sem Joao,Manual,0.1798264249302591
-ampliado,continuo,False,True,Sem Joao,Mecânico,0.18006103295917758
-ampliado,continuo,False,True,Sem Joao,Químico,0.4226871788180613
-ampliado,continuo,False,True,Sem Joao,Robô,0.21742536329250206
-ampliado,continuo,False,False,Grupo,Manual,0.2006854697553726
-ampliado,continuo,False,False,Grupo,Mecânico,0.19315226364621388
-ampliado,continuo,False,False,Grupo,Químico,0.3792421008866724
-ampliado,continuo,False,False,Grupo,Robô,0.22692016571174117
-ampliado,continuo,False,False,Joao,Manual,0.2111912684499544
-ampliado,continuo,False,False,Joao,Mecânico,0.20761515048008122
-ampliado,continuo,False,False,Joao,Químico,0.35536148214331814
-ampliado,continuo,False,False,Joao,Robô,0.22583209892664627
-ampliado,continuo,False,False,Henrique,Manual,0.15682668409803127
-ampliado,continuo,False,False,Henrique,Mecânico,0.19250725189342546
-ampliado,continuo,False,False,Henrique,Químico,0.46169500330462016
-ampliado,continuo,False,False,Henrique,Robô,0.18897106070392325
-ampliado,continuo,False,False,Luiz,Manual,0.21992174740183928
-ampliado,continuo,False,False,Luiz,Mecânico,0.15891231069334547
-ampliado,continuo,False,False,Luiz,Químico,0.35146277805216924
-ampliado,continuo,False,False,Luiz,Robô,0.26970316385264614
-ampliado,continuo,False,False,Sem Joao,Manual,0.19438150798033435
-ampliado,continuo,False,False,Sem Joao,Mecânico,0.18540103200978467
-ampliado,continuo,False,False,Sem Joao,Químico,0.3926582857218213
-ampliado,continuo,False,False,Sem Joao,Robô,0.22755917428805972
+ampliado,discreto,False,False,Sem Henrique,Manual,0.21856860364347322
+ampliado,discreto,False,False,Sem Henrique,Mecânico,0.19491067038295007
+ampliado,discreto,False,False,Sem Henrique,Químico,0.3594368609834497
+ampliado,discreto,False,False,Sem Henrique,Robô,0.22708386499012703
+ampliado,discreto,False,False,Sem Luiz,Manual,0.2006396441958796
+ampliado,discreto,False,False,Sem Luiz,Mecânico,0.21695023145838882
+ampliado,discreto,False,False,Sem Luiz,Químico,0.39848384935425274
+ampliado,discreto,False,False,Sem Luiz,Robô,0.18392627499147923
+ampliado,continuo,True,True,Grupo,Manual,0.1894085783178525
+ampliado,continuo,True,True,Grupo,Mecânico,0.19294050105225313
+ampliado,continuo,True,True,Grupo,Químico,0.401816121412365
+ampliado,continuo,True,True,Grupo,Robô,0.21583479921752957
+ampliado,continuo,True,True,Joao,Manual,0.20096086238959437
+ampliado,continuo,True,True,Joao,Mecânico,0.2058567418756378
+ampliado,continuo,True,True,Joao,Químico,0.37112390199314654
+ampliado,continuo,True,True,Joao,Robô,0.2220584937416214
+ampliado,continuo,True,True,Henrique,Manual,0.14554589958129693
+ampliado,continuo,True,True,Henrique,Mecânico,0.20751329302125593
+ampliado,continuo,True,True,Henrique,Químico,0.4941418201313066
+ampliado,continuo,True,True,Henrique,Robô,0.15279898726614055
+ampliado,continuo,True,True,Luiz,Manual,0.21219519611970022
+ampliado,continuo,True,True,Luiz,Mecânico,0.1524604027783495
+ampliado,continuo,True,True,Luiz,Químico,0.36886903002856064
+ampliado,continuo,True,True,Luiz,Robô,0.2664753710733896
+ampliado,continuo,True,True,Sem Joao,Manual,0.18284028673743757
+ampliado,continuo,True,True,Sem Joao,Mecânico,0.18681798332366986
+ampliado,continuo,True,True,Sem Joao,Químico,0.41891669261510844
+ampliado,continuo,True,True,Sem Joao,Robô,0.21142503732378415
+ampliado,continuo,True,True,Sem Henrique,Manual,0.20704096382318551
+ampliado,continuo,True,True,Sem Henrique,Mecânico,0.1814020777266105
+ampliado,continuo,True,True,Sem Henrique,Químico,0.3684697569864022
+ampliado,continuo,True,True,Sem Henrique,Robô,0.24308720146380158
+ampliado,continuo,True,True,Sem Luiz,Manual,0.17505637045746267
+ampliado,continuo,True,True,Sem Luiz,Mecânico,0.20600330263496122
+ampliado,continuo,True,True,Sem Luiz,Químico,0.4275741760856571
+ampliado,continuo,True,True,Sem Luiz,Robô,0.191366150821919
+ampliado,continuo,True,False,Grupo,Manual,0.20188491913495055
+ampliado,continuo,True,False,Grupo,Mecânico,0.19653467280071754
+ampliado,continuo,True,False,Grupo,Químico,0.37648493567419744
+ampliado,continuo,True,False,Grupo,Robô,0.22509547239013453
+ampliado,continuo,True,False,Joao,Manual,0.21041673615368295
+ampliado,continuo,True,False,Joao,Mecânico,0.2075913689345605
+ampliado,continuo,True,False,Joao,Químico,0.35322621411131094
+ampliado,continuo,True,False,Joao,Robô,0.22876568080044554
+ampliado,continuo,True,False,Henrique,Manual,0.16515916749472717
+ampliado,continuo,True,False,Henrique,Mecânico,0.20943956420137155
+ampliado,continuo,True,False,Henrique,Químico,0.4544402967996751
+ampliado,continuo,True,False,Henrique,Robô,0.1709609715042262
+ampliado,continuo,True,False,Luiz,Manual,0.22017124202729407
+ampliado,continuo,True,False,Luiz,Mecânico,0.15997505531724637
+ampliado,continuo,True,False,Luiz,Químico,0.35023825705544026
+ampliado,continuo,True,False,Luiz,Robô,0.2696154456000193
+ampliado,continuo,True,False,Sem Joao,Manual,0.19705421916758364
+ampliado,continuo,True,False,Sem Joao,Mecânico,0.1914295292454382
+ampliado,continuo,True,False,Sem Joao,Químico,0.38924863469633786
+ampliado,continuo,True,False,Sem Joao,Robô,0.22226761689064028
+ampliado,continuo,True,False,Sem Henrique,Manual,0.215736297517696
+ampliado,continuo,True,False,Sem Henrique,Mecânico,0.18572630596356451
+ampliado,continuo,True,False,Sem Henrique,Químico,0.35031652213101355
+ampliado,continuo,True,False,Sem Henrique,Robô,0.2482208743877258
+ampliado,continuo,True,False,Sem Luiz,Manual,0.1898756095512276
+ampliado,continuo,True,False,Sem Luiz,Mecânico,0.20804226427717507
+ampliado,continuo,True,False,Sem Luiz,Químico,0.39848975214782645
+ampliado,continuo,True,False,Sem Luiz,Robô,0.20359237402377106
+ampliado,continuo,False,True,Grupo,Manual,0.18685774862725982
+ampliado,continuo,False,True,Grupo,Mecânico,0.18798889047639677
+ampliado,continuo,False,True,Grupo,Químico,0.40361670707631275
+ampliado,continuo,False,True,Grupo,Robô,0.22153665382003085
+ampliado,continuo,False,True,Joao,Manual,0.20011001153874353
+ampliado,continuo,False,True,Joao,Mecânico,0.20420509022398617
+ampliado,continuo,False,True,Joao,Químico,0.3717245025937472
+ampliado,continuo,False,True,Joao,Robô,0.22396039564352327
+ampliado,continuo,False,True,Henrique,Manual,0.1352154408495872
+ampliado,continuo,False,True,Henrique,Mecânico,0.18746004960087817
+ampliado,continuo,False,True,Henrique,Químico,0.5014339086478076
+ampliado,continuo,False,True,Henrique,Robô,0.1758906009017271
+ampliado,continuo,False,True,Luiz,Manual,0.2112835702080743
+ampliado,continuo,False,True,Luiz,Mecânico,0.15069077600872274
+ampliado,continuo,False,True,Luiz,Químico,0.36951253067206125
+ampliado,continuo,False,True,Luiz,Robô,0.2685131231111416
+ampliado,continuo,False,True,Sem Joao,Manual,0.17886325514529164
+ampliado,continuo,False,True,Sem Joao,Mecânico,0.17909786317421011
+ampliado,continuo,False,True,Sem Joao,Químico,0.4217240090330938
+ampliado,continuo,False,True,Sem Joao,Robô,0.22031487264740446
+ampliado,continuo,False,True,Sem Henrique,Manual,0.20614905390017724
+ampliado,continuo,False,True,Sem Henrique,Mecânico,0.17967072317018268
+ampliado,continuo,False,True,Sem Henrique,Químico,0.3690993404614669
+ampliado,continuo,False,True,Sem Henrique,Robô,0.24508088246817306
+ampliado,continuo,False,True,Sem Luiz,Manual,0.17112662909623794
+ampliado,continuo,False,True,Sem Luiz,Mecânico,0.19837498116905436
+ampliado,continuo,False,True,Sem Luiz,Químico,0.4303481111641687
+ampliado,continuo,False,True,Sem Luiz,Robô,0.20015027857053905
+ampliado,continuo,False,False,Grupo,Manual,0.19956552437409195
+ampliado,continuo,False,False,Grupo,Mecânico,0.1920323182649332
+ampliado,continuo,False,False,Grupo,Químico,0.3781221555053917
+ampliado,continuo,False,False,Grupo,Robô,0.23028000185558323
+ampliado,continuo,False,False,Joao,Manual,0.20961906348101028
+ampliado,continuo,False,False,Joao,Mecânico,0.20604294551113708
+ampliado,continuo,False,False,Joao,Químico,0.35378927717437403
+ampliado,continuo,False,False,Joao,Robô,0.23054871383347858
+ampliado,continuo,False,False,Henrique,Manual,0.15602184927652388
+ampliado,continuo,False,False,Henrique,Mecânico,0.19170241707191804
+ampliado,continuo,False,False,Henrique,Químico,0.46089016848311276
+ampliado,continuo,False,False,Henrique,Robô,0.19138556516844543
+ampliado,continuo,False,False,Luiz,Manual,0.21930716390394503
+ampliado,continuo,False,False,Luiz,Mecânico,0.15829772719545118
+ampliado,continuo,False,False,Luiz,Químico,0.3508481945542749
+ampliado,continuo,False,False,Luiz,Robô,0.27154691434632894
+ampliado,continuo,False,False,Sem Joao,Manual,0.19348869649115413
+ampliado,continuo,False,False,Sem Joao,Mecânico,0.1845082205206044
+ampliado,continuo,False,False,Sem Joao,Químico,0.3917654742326411
+ampliado,continuo,False,False,Sem Joao,Robô,0.23023760875560043
+ampliado,continuo,False,False,Sem Henrique,Manual,0.21489635342257393
+ampliado,continuo,False,False,Sem Henrique,Mecânico,0.1840958262495041
+ampliado,continuo,False,False,Sem Henrique,Químico,0.35090942384521734
+ampliado,continuo,False,False,Sem Henrique,Robô,0.2500983964827045
+ampliado,continuo,False,False,Sem Luiz,Manual,0.1863414756969832
+ampliado,continuo,False,False,Sem Luiz,Mecânico,0.20118188679540655
+ampliado,continuo,False,False,Sem Luiz,Químico,0.4009844348684696
+ampliado,continuo,False,False,Sem Luiz,Robô,0.21149220263914092
 ampliado,hibrido,True,True,Grupo,Manual,0.20309129394428377
 ampliado,hibrido,True,True,Grupo,Mecânico,0.17982901513198882
 ampliado,hibrido,True,True,Grupo,Químico,0.4408979072944659
@@ -359,6 +495,14 @@ ampliado,hibrido,True,True,Sem Joao,Manual,0.19537938822290124
 ampliado,hibrido,True,True,Sem Joao,Mecânico,0.16846086044231554
 ampliado,hibrido,True,True,Sem Joao,Químico,0.4521177100663819
 ampliado,hibrido,True,True,Sem Joao,Robô,0.18404204126840124
+ampliado,hibrido,True,True,Sem Henrique,Manual,0.22666095054108693
+ampliado,hibrido,True,True,Sem Henrique,Mecânico,0.16301302572984602
+ampliado,hibrido,True,True,Sem Henrique,Químico,0.4093962429706602
+ampliado,hibrido,True,True,Sem Henrique,Robô,0.20092978075840662
+ampliado,hibrido,True,True,Sem Luiz,Manual,0.18385822035244428
+ampliado,hibrido,True,True,Sem Luiz,Mecânico,0.19992222770535673
+ampliado,hibrido,True,True,Sem Luiz,Químico,0.46669883481093594
+ampliado,hibrido,True,True,Sem Luiz,Robô,0.14952071713126308
 ampliado,hibrido,True,False,Grupo,Manual,0.21329175443824683
 ampliado,hibrido,True,False,Grupo,Mecânico,0.18564494275221943
 ampliado,hibrido,True,False,Grupo,Químico,0.41268095167104824
@@ -379,6 +523,14 @@ ampliado,hibrido,True,False,Sem Joao,Manual,0.20741082400763677
 ampliado,hibrido,True,False,Sem Joao,Mecânico,0.17583545617942323
 ampliado,hibrido,True,False,Sem Joao,Químico,0.4196441097388424
 ampliado,hibrido,True,False,Sem Joao,Robô,0.1971096100740976
+ampliado,hibrido,True,False,Sem Henrique,Manual,0.2328041196208669
+ampliado,hibrido,True,False,Sem Henrique,Mecânico,0.16956767846794124
+ampliado,hibrido,True,False,Sem Henrique,Químico,0.38810771082887213
+ampliado,hibrido,True,False,Sem Henrique,Robô,0.20952049108231954
+ampliado,hibrido,True,False,Sem Luiz,Manual,0.19668677743557
+ampliado,hibrido,True,False,Sem Luiz,Mecânico,0.2038571081999366
+ampliado,hibrido,True,False,Sem Luiz,Químico,0.4356563614205186
+ampliado,hibrido,True,False,Sem Luiz,Robô,0.163799752943975
 ampliado,hibrido,False,True,Grupo,Manual,0.19830122705565928
 ampliado,hibrido,False,True,Grupo,Mecânico,0.18890140181904358
 ampliado,hibrido,False,True,Grupo,Químico,0.4187677982690208
@@ -399,6 +551,14 @@ ampliado,hibrido,False,True,Sem Joao,Manual,0.18791113292745437
 ampliado,hibrido,False,True,Sem Joao,Mecânico,0.18260573597189186
 ampliado,hibrido,False,True,Sem Joao,Químico,0.41761437060141743
 ampliado,hibrido,False,True,Sem Joao,Robô,0.21186876049923625
+ampliado,hibrido,False,True,Sem Henrique,Manual,0.22498608051523078
+ampliado,hibrido,False,True,Sem Henrique,Mecânico,0.1661852295588176
+ampliado,hibrido,False,True,Sem Henrique,Químico,0.40165834345120477
+ampliado,hibrido,False,True,Sem Henrique,Robô,0.20717034647474666
+ampliado,hibrido,False,True,Sem Luiz,Manual,0.17647876885684594
+ampliado,hibrido,False,True,Sem Luiz,Mecânico,0.21389890883802
+ampliado,hibrido,False,True,Sem Luiz,Químico,0.4326057689012716
+ampliado,hibrido,False,True,Sem Luiz,Robô,0.17701655340386255
 ampliado,hibrido,False,False,Grupo,Manual,0.2089362868479913
 ampliado,hibrido,False,False,Grupo,Mecânico,0.19389419836816346
 ampliado,hibrido,False,False,Grupo,Químico,0.3925586914040675
@@ -419,3 +579,11 @@ ampliado,hibrido,False,False,Sem Joao,Manual,0.2007153193347879
 ampliado,hibrido,False,False,Sem Joao,Mecânico,0.18851674202979896
 ampliado,hibrido,False,False,Sem Joao,Químico,0.3887108781502807
 ampliado,hibrido,False,False,Sem Joao,Robô,0.2220570604851325
+ampliado,hibrido,False,False,Sem Henrique,Manual,0.23122683344877246
+ampliado,hibrido,False,False,Sem Henrique,Mecânico,0.1725550584778881
+ampliado,hibrido,False,False,Sem Henrique,Químico,0.3808206487137959
+ampliado,hibrido,False,False,Sem Henrique,Robô,0.21539745935954338
+ampliado,hibrido,False,False,Sem Luiz,Manual,0.19005021615607132
+ampliado,hibrido,False,False,Sem Luiz,Mecânico,0.2164267552633071
+ampliado,hibrido,False,False,Sem Luiz,Químico,0.4049954483092348
+ampliado,hibrido,False,False,Sem Luiz,Robô,0.18852758027138705

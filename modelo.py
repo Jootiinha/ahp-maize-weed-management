@@ -33,13 +33,26 @@ def eig(a):
     )
 
 
-# custo, capacidade, trabalho, eficácia, dano, energia, herbicida; dados provisórios
+PASSADAS_POR_LINHA = 2
+HORAS_LIMPEZA = 12  # Total por hectare físico, já inclui as duas passadas.
+CONTROLE_ROBO = 80  # Estimativa de campo do autor após a limpeza completa.
+
+
+def operacao_robo(horas=HORAS_LIMPEZA, vida=300, manutencao=0.50):
+    """Custo, capacidade, supervisão e energia por hectare físico concluído."""
+    energia = 5.4 * horas / 8
+    custo = horas * 18.75 + 5000 / vida + energia / 3.6 * 0.95 + manutencao
+    return custo, 1 / horas, horas, energia
+
+
+# Custo, capacidade, trabalho, eficácia, dano, energia, herbicida.
+custo, capacidade, trabalho, energia = operacao_robo()
 X = np.array(
     [
         [450, 1 / 8, 24, 90, 4, 0, 0],
         [450, 1 / 3, 8, 90, 10, 720, 0],
         [189.09, 1, 2, 90, 3, 216, 1.2],
-        [245.02, 1 / 12, 12, 75, 3, 8.1, 0],
+        [custo, capacidade, trabalho, CONTROLE_ROBO, 3, energia, 0],
     ]
 )
 N = np.array(["Manual", "Mecânico", "Químico", "Robô"])
@@ -47,8 +60,22 @@ K = np.array(
     ["Custo", "Capacidade", "Trabalho", "Eficácia", "Dano", "Energia", "Herbicida"]
 )
 # químico: insumo 49,09 + 100 máquina + 40 trabalho; massa 1,2 aproximada, não prescrição
-# robô: 225 trabalho + 16,67 depreciação + 2,1375 energia + 0,50 manutenção =244,30
-X[3, 0] = 225 + 5000 / 300 + 2.25 * 0.95 + 0.5
+
+
+def amostrar(rng):
+    """Uma realização compartilhada pelos cenários, métodos e filtros."""
+    x = X.copy()
+    # Preserva o fluxo aleatório original. O quarto custo é calculado abaixo.
+    x[:3, 0] *= rng.triangular(0.8, 1, 1.3, 4)[:3]
+    x[:, 3] = rng.triangular([80, 80, 75, 60], X[:, 3], [98, 98, 98, 90])
+    x[:, 4] = rng.triangular([1, 3, 1, 1], X[:, 4], [8, 15, 8, 10])
+    x[3, [0, 1, 2, 5]] = operacao_robo(
+        rng.triangular(8, HORAS_LIMPEZA, 18),
+        rng.triangular(100, 300, 500),
+        rng.triangular(0.5, 2, 15),
+    )
+    j = J * np.exp(rng.normal(0, 0.15, J.shape))
+    return x, np.clip(j, 1 / 9, 9)
 
 
 def run(
@@ -63,6 +90,7 @@ def run(
     threshold=80,
     damage=10,
     report=None,
+    contributions=None,
 ):
     ids = np.array([0, 1, 3] if scenario == "principal" else [0, 1, 2, 3])
     if filtering:
@@ -97,7 +125,9 @@ def run(
     out = np.zeros(len(ids))
     for h in np.flatnonzero(g):
         z = x[ids, h]
-        u = (
+        if method != "hibrido" and h == 4 and np.any(z <= 0):
+            raise ValueError("Dano deve ser positivo para a transformação inversa.")
+        u = z if method == "hibrido" else (
             z
             if h in [1, 3]
             else (1 / (1 + z / k) if h == 5 else 1 / (1 + z / 0.5) if h == 6 else 1 / z)
@@ -138,6 +168,8 @@ def run(
             l = l / l.sum()
             rr = np.nan
         out += g[h] * l
+        if contributions is not None:
+            contributions[K[h]] = g[h] * l
         if report is not None:
             report.append((K[h], len(ids), rr))
     return ids, out
@@ -165,6 +197,8 @@ def main():
             ("Henrique", J[1:2]),
             ("Luiz", J[2:]),
             ("Sem Joao", J[1:]),
+            ("Sem Henrique", J[[0, 2]]),
+            ("Sem Luiz", J[:2]),
         ]:
             r = []
             ids, v = run(X, sc, me, j, work, energy, report=r)
@@ -199,20 +233,7 @@ def main():
     rng = np.random.default_rng(args.seed)
     records = []
     for it in range(args.n):
-        x = X.copy()
-        x[:, 0] *= rng.triangular(0.8, 1, 1.3, 4)
-        x[:, 3] = rng.triangular([80, 80, 75, 60], X[:, 3], [98, 98, 98, 90])
-        x[:, 4] = rng.triangular([1, 3, 1, 1], X[:, 4], [8, 15, 8, 10])
-        t = rng.triangular(8, 12, 18)
-        life = rng.triangular(100, 300, 500)
-        x[3, 1] = 1 / t
-        x[3, 2] = t
-        x[3, 5] = 5.4 * t / 8
-        x[3, 0] = (
-            t * 18.75 + 5000 / life + x[3, 5] / 3.6 * 0.95 + rng.triangular(0.5, 2, 15)
-        )
-        j = J * np.exp(rng.normal(0, 0.15, J.shape))
-        j = np.clip(j, 1 / 9, 9)
+        x, j = amostrar(rng)
         for sc, me, fil in itertools.product(
             ["principal", "ampliado"],
             ["discreto", "continuo", "hibrido"],

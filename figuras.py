@@ -122,39 +122,20 @@ ax.text(
     color="#555",
 )
 save(fig, "hierarquia")
-# Determinístico
-r = pd.read_csv(D / "ranking.csv")
-r = r[(r.perfil == "Grupo") & r.sem_trabalho & ~r.sem_recursos].copy()
-r["pct"] = r.prioridade * 100
-fig, axes = plt.subplots(1, 2, figsize=(9.1, 3.9), sharey=True)
-for ax, sc, title in zip(
-    axes, ["principal", "ampliado"], ["(a) Cenário principal", "(b) Cenário ampliado"]
-):
-    q = r[r.cenario == sc]
-    al = [x for x in A if x in q.alternativa.values]
-    sns.barplot(
-        data=q,
-        x="alternativa",
-        y="pct",
-        hue="metodo",
-        order=al,
-        hue_order=M,
-        palette=MCOL,
-        ax=ax,
-        errorbar=None,
-    )
-    for c in ax.containers:
-        ax.bar_label(c, labels=[f(v, 1) for v in c.datavalues], fontsize=8, padding=2)
-    ax.set(
-        title=title,
-        xlabel="",
-        ylabel="Prioridade (%)" if sc == "principal" else "",
-        ylim=(0, 48),
-    )
-    ax.legend_.remove()
-    ticks(ax, "y")
-legend(fig, ML, dict(zip(ML, [MCOL[m] for m in M])), y=0.005)
-fig.tight_layout(rect=[0, 0.085, 1, 1])
+# Diferença das prioridades ponderadas, em pontos percentuais.
+partes = pd.read_csv(D / "contribuicoes.csv").set_index("indicador").diferenca_pp
+valores = pd.concat([partes, pd.Series({"Saldo": partes.sum()})])
+fig, ax = plt.subplots(figsize=(8.2, 3.25))
+cores = ["#009E73" if v > 0 else "#D55E00" for v in partes] + ["#23425B"]
+barras = ax.barh(valores.index, valores, color=cores, height=0.64)
+ax.axvline(0, color="#364753", lw=0.9)
+ax.axhline(len(partes) - 0.5, color="#ABB5BE", lw=0.8)
+ax.bar_label(barras, labels=[("+" if v > 0 else "") + f(v, 2) for v in valores], padding=4)
+ax.invert_yaxis()
+ax.set(xlim=(-14, 10), xlabel="Robô menos mecânico (pontos percentuais)")
+ax.grid(axis="y", visible=False)
+ticks(ax)
+fig.tight_layout()
 save(fig, "ranking_deterministico")
 # Frequências por cenário e filtro
 fr = pd.read_csv(D / "frequencias.csv")
@@ -318,26 +299,19 @@ ax.legend(
 )
 fig.tight_layout(rect=[0, 0.085, 1, 1])
 save(fig, "elegibilidade_estabilidade")
-# Análise econômica ilustrativa
-fig, ax = plt.subplots(figsize=(5, 3.1))
-x = np.linspace(0, 10, 201)
-delta = 450 - (225 + 5000 / 300 + 2.25 * 0.95 + 0.5) - 36 * x
-ax.plot(x, delta, color="#0072B2", lw=2)
+# As duas passadas já estão incluídas no custo por hectare.
+fig, ax = plt.subplots(figsize=(5.7, 3.4))
+x = np.linspace(0, 8, 201)
+custos = pd.read_csv(D / "utilizacao.csv").set_index("ha")
+for vida, cor in [(60, "#D55E00"), (120, "#0072B2"), (300, "#009E73")]:
+    linha = custos.loc[vida]
+    t = linha.equilibrio_pct
+    ax.plot(x, linha.economia - 36 * x, color=cor, lw=2,
+            label=f"{vida} ha · {f(t, 2)}%")
+    ax.scatter([t], [0], color=cor, zorder=3, s=20)
 ax.axhline(0, color="#777", lw=1)
-t = (450 - (225 + 5000 / 300 + 2.25 * 0.95 + 0.5)) / 36
-ax.scatter([t], [0], color="#D55E00", zorder=3)
-ax.annotate(
-    "Equilíbrio: " + f(t, 2) + " p.p.",
-    xy=(t, 0),
-    xytext=(2.6, -108),
-    arrowprops={"arrowstyle": "->", "color": "#666"},
-    fontsize=9,
-)
-ax.set(
-    xlabel="Perda adicional de produtividade do robô (p.p.)",
-    ylabel="Vantagem do robô (R$/ha)",
-    xlim=(0, 10),
-    ylim=(-180, 235),
-)
+ax.set(xlabel="Perda adicional (% da produção de referência)",
+       ylabel="Vantagem do robô (R$/ha)", xlim=(0, 8))
+ax.legend(frameon=False, fontsize=9, loc="lower left")
 fig.tight_layout()
 save(fig, "limiar_economico")
