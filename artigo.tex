@@ -1,43 +1,110 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{babel}
 \babelprovide[import,main]{brazilian}
 \usepackage{amsmath,booktabs,graphicx,geometry,hyperref,microtype}
 \usepackage[authoryear,round]{natbib}
-\usepackage[font=small,labelfont=bf]{caption}
-\usepackage{dblfloatfix}
-\geometry{margin=2cm}
-\linespread{1.10}
-\setlength{\columnsep}{.65cm}
-\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
-\setlength{\dbltextfloatsep}{10pt plus 3pt minus 2pt}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{2pt}
+\usepackage{xcolor}
+\usepackage{caption}
+\geometry{margin=2cm,headheight=13pt,headsep=10pt,footskip=26pt}
+\definecolor{tinta}{HTML}{193349}
+\definecolor{destaque}{HTML}{006861}
+\definecolor{secundaria}{HTML}{415D70}
+\definecolor{linha}{HTML}{A8BDC6}
+\linespread{1.14}
+\setlength{\columnsep}{7mm}
+\setlength{\parindent}{1.5em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.07}
+\DeclareCaptionFont{rotulo}{\bfseries\color{destaque}}
+\captionsetup{font=small,labelfont=rotulo,labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+\newcommand{\notatabela}{\par\smallskip\raggedright\footnotesize\color{secundaria}}
+\newcommand{\universidade}{Universidade Federal Fluminense}
+\newcommand{\filete}{\par\nointerlineskip{\color{linha}\hrule height .5pt}}
+\makeatletter
+\def\ps@artigo{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{secundaria}%
+    \universidade\hfil AHP e manejo de plantas daninhas no milho}\vskip4pt\filete}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\color{tinta}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\def\ps@inicial{\ps@artigo\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand{\@seccntformat}[1]{\textcolor{destaque}{\csname the#1\endcsname}\enspace}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}
+  {-13pt plus -2pt minus -2pt}{6pt plus 1pt}
+  {\raggedright\bfseries\color{tinta}\fontsize{14}{16}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
+  {-10pt plus -1pt minus -1pt}{4pt plus 1pt}
+  {\raggedright\bfseries\color{tinta}\fontsize{11}{13}\selectfont}}
+\makeatother
+\pagestyle{artigo}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{3}
 \renewcommand{\topfraction}{.92}
-\renewcommand{\dbltopfraction}{.92}
+\renewcommand{\dbltopfraction}{.66}
 \renewcommand{\textfraction}{.07}
 \renewcommand{\floatpagefraction}{.70}
 \renewcommand{\dblfloatpagefraction}{.70}
-\hypersetup{hidelinks,pdftitle={Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo},pdfauthor={João Carlos Romero Monteiro; Cecilia Toledo Hernandez}}
+\hypersetup{hidelinks,pdftitle={Universidade Federal Fluminense \textemdash{} Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo},pdfauthor={João Carlos Romero Monteiro; Cecilia Toledo Hernandez}}
 \graphicspath{{figuras/}}
-\title{Como a síntese do AHP afeta a escolha do manejo\\de plantas daninhas no milho?\\[4pt]\large Um estudo de caso com simulação de Monte Carlo}
-\author{João Carlos Romero Monteiro$^{1}$ \and Cecilia Toledo Hernandez$^{2}$}
+% Identificação institucional e autoria
+\title{Como a síntese do AHP afeta a escolha\\do manejo de plantas daninhas no milho?}
 \date{Dezembro de 2026}
+\newcommand{\larguraColuna}{\dimexpr(\linewidth-\columnsep)/2\relax}
+\makeatletter
+\renewcommand{\maketitle}{%
+  {\color{destaque}\bfseries\large\universidade\hfill
+   \normalfont\small\color{secundaria}\@date\par}
+  \vspace{5pt}\filete\vspace{14pt}
+  {\centering
+    {\color{tinta}\bfseries\fontsize{19}{21.5}\selectfont
+    \@title\par}
+    \vspace{4pt}
+    {\large\color{secundaria}Um estudo de caso com simulação de Monte Carlo\par}
+    \vspace{14pt}
+    \begin{minipage}[t]{\larguraColuna}\centering
+      \textbf{João Carlos Romero Monteiro}\par
+      \small Mestrando em Modelagem Computacional, UFF\par
+      \footnotesize\color{secundaria}
+      \href{mailto:joaocrm@id.uff.br}{joaocrm@id.uff.br} \enspace\textbar\enspace
+      \href{mailto:joaocrmonteiro@gmail.com}{joaocrmonteiro@gmail.com}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{\larguraColuna}\centering
+      \textbf{Cecilia Toledo Hernandez}\par
+      \small Orientadora, UFF\par
+      \footnotesize\color{secundaria}
+      \href{mailto:ctoledo@id.uff.br}{ctoledo@id.uff.br}
+    \end{minipage}\par}
+  \vspace{13pt}\filete\vspace{9pt}}
+\makeatother
+\newcommand{\tituloResumo}[1]{{\bfseries\large\color{tinta}#1\par}\vspace{3pt}}
+\newcommand{\chaves}[1]{\par\vspace{4pt}\raggedright\noindent\textcolor{destaque}{\bfseries #1}\enspace}
 \begin{document}
-\twocolumn[\begin{@twocolumnfalse}\maketitle
-\begin{center}\small $^1$ Mestrando em Modelagem Computacional, Universidade Federal Fluminense (UFF);\quad joaocrm@id.uff.br; joaocrmonteiro@gmail.com.\\
-$^2$ UFF, orientadora; ctoledo@id.uff.br.\end{center}
-\section*{Resumo}
+\setlength{\emergencystretch}{1em}
+\twocolumn[{\setlength{\parindent}{0pt}
+\maketitle
+\begin{minipage}[t]{\larguraColuna}\fontsize{9.5}{11.1}\selectfont
+\tituloResumo{Resumo}
 Em uma propriedade familiar de Lorena (SP), investigou-se como a síntese do Processo de Análise Hierárquica (AHP) afeta a escolha entre capina manual, mecânica e robótica no milho. Três participantes compararam os critérios. Com razões de utilidade e julgamentos agregados, o trator liderou na síntese distributiva e a capina manual na ideal quando se exigiu controle mínimo de 80\% e dano máximo de 10\%. Ao considerar a mão de obra separadamente, o robô liderou nos dois modos com as mesmas entradas. Em 10.843 de 100.000 sorteios, elevar o controle mínimo para 85\% excluiu apenas o robô. A ordem entre manual e mecânico se inverteu em 42,45\% desses casos na síntese distributiva e em 9,51\% na ideal. O vencedor geral mudou em 44,88\% e 16,42\%, respectivamente. Os resultados mostram como a hierarquia e a normalização condicionam a recomendação. Oito registros de uma safra, com um talhão por manejo, limitam a comparação agronômica.
-\par\textbf{Palavras-chave:} apoio multicritério à decisão; AHP; inversão de classificação; Monte Carlo; milho.
-\section*{Abstract}
+\chaves{Palavras-chave}apoio multicritério à decisão; AHP; inversão de classificação; Monte Carlo; milho.
+\end{minipage}\hfill
+\begin{minipage}[t]{\larguraColuna}\fontsize{9.5}{11.1}\selectfont
+\tituloResumo{Abstract}
 We examined how synthesis in the Analytic Hierarchy Process (AHP) affects the choice among manual, tractor-based and robotic weeding on a family maize farm in Lorena, Brazil. Three participants compared the criteria. With utility ratios and aggregated judgments, the tractor ranked first under distributive synthesis and manual weeding under ideal synthesis at a minimum weed control of 80\% and a maximum crop damage of 10\%. Scoring labor separately placed the robot first in both modes with the same inputs. In 10,843 of 100,000 draws, raising the control threshold to 85\% excluded only the robot. Manual and tractor-based weeding reversed order in 42.45\% of these draws under distributive synthesis and 9.51\% under ideal synthesis. The overall winner changed in 44.88\% and 16.42\%, respectively. Both the hierarchy and the normalization rule shaped the recommendation. Eight records from one season with one plot per treatment limit agronomic comparisons.
-\par\textbf{Keywords:} multicriteria decision analysis; AHP; rank reversal; Monte Carlo; maize.\vspace{.75em}
-\end{@twocolumnfalse}]
+\chaves{Keywords}multicriteria decision analysis; AHP; rank reversal; Monte Carlo; maize.
+\end{minipage}\par
+\vspace{10pt}\filete\vspace{12pt}}]
+\thispagestyle{inicial}
 
 \section{Introdução}
 Escolher como controlar plantas daninhas no milho exige ponderar o custo da operação, o prazo para concluí-la e o risco de atingir a cultura. Um manejo mais rápido pode causar mais danos. Cabe aos decisores avaliar quanto pesa cada diferença.
@@ -92,24 +159,24 @@ A unidade de comparação é uma limpeza de um hectare físico. Para o robô, as
 \subsection{Participantes e hierarquia}
 João, proprietário da fazenda e desenvolvedor do robô, e os funcionários Luiz e Henrique participaram da pesquisa.
 
-Segundo o primeiro autor, cada participante elaborou e validou suas respostas individualmente. Atribuiu-se o mesmo peso às três pessoas na decisão da fazenda. Compararam-se também as decisões individuais e as dos três pares possíveis.
+Segundo o primeiro autor, cada participante elaborou e validou suas respostas individualmente. Atri\-buiu-se o mesmo peso às três pessoas na decisão da fazenda. Compararam-se também as decisões individuais e as dos três pares possíveis.
 
 A decisão compara capina manual (A1), manejo mecânico com trator (A2) e capina robótica (A4). Os códigos preservam a identificação dos registros. A Figura~\ref{fig:hierarquia} liga o objetivo aos quatro critérios e a seus indicadores.
 
 \begin{figure*}[t]\centering
-\setlength{\fboxsep}{5pt}
-\fbox{\begin{minipage}{.94\linewidth}\centering\small
-\textbf{Objetivo}\quad Selecionar o manejo de uma limpeza completa por hectare\\[2pt]
-$\downarrow$\\[-1pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
-\toprule
-\textbf{C1. Custo} & \textbf{C2. Operação} & \textbf{C3. Desempenho agronômico} & \textbf{C4. Recursos}\\
-Custo por hectare & Capacidade & Controle e dano & Energia direta\\
-\bottomrule
-\end{tabular*}\\[3pt]
-$\downarrow$\\
-\textbf{Manejos}\quad Manual (A1) \qquad Mecânico (A2) \qquad Robótico (A4)
-\end{minipage}}
+\begingroup\small
+\newcommand{\nivel}[2]{\textcolor{destaque}{\textbf{#1}}\quad #2}
+\newcommand{\criterio}[3]{\begin{minipage}[c]{#1\linewidth}\centering
+  \textbf{\color{tinta}#2}\par\vspace{2pt}#3\end{minipage}}
+\nivel{Objetivo}{Selecionar o manejo de uma limpeza completa por hectare}\par
+\vspace{5pt}\filete\vspace{7pt}
+\criterio{.20}{C1. Custo}{Custo por hectare}\hfill
+\criterio{.21}{C2. Operação}{Capacidade}\hfill
+\criterio{.36}{C3. Desempenho agronômico}{Controle e dano}\hfill
+\criterio{.20}{C4. Recursos}{Energia direta}\par
+\vspace{7pt}\filete\vspace{5pt}
+\nivel{Manejos}{Manual (A1) \qquad Mecânico (A2) \qquad Robótico (A4)}\par
+\endgroup
 \caption{Hierarquia de referência. A variante com Q07 acrescenta as horas de trabalho humano à capacidade em C2. Cada indicador avalia todos os manejos elegíveis.}\label{fig:hierarquia}
 \end{figure*}
 
@@ -128,7 +195,7 @@ a_{ij}=\left(\prod_{d=1}^{D} a_{ij}^{(d)}\right)^{1/D}.
 \end{equation}
 A média geométrica conserva a reciprocidade. Em Q08, as razões $3$, $1/3$ e $3$ resultam em $r=\sqrt[3]{3}$. Na matriz de ordem dois, o peso local do controle é $r/(1+r)$ e o do dano é $1/(1+r)$.
 
-Há consistência exata quando $a_{ij}a_{jk}=a_{ik}$ para todo trio. Então $a_{ij}=w_i/w_j$ e $(Aw)_i=\sum_j(w_i/w_j)w_j=nw_i$. O maior autovalor é $n$ \citep{saaty1977}.
+Há consistência exata quando $a_{ij}\,a_{jk}\;=\;a_{ik}$ para todo trio. Então $a_{ij}=w_i/w_j$ e $(Aw)_i=\sum_j(w_i/w_j)w_j=nw_i$. O maior autovalor é $n$ \citep{saaty1977}.
 
 Mesmo sem consistência exata, estima-se o vetor de pesos $w$ resolvendo $Aw=\lambda_{\max}w$ com $\sum_i w_i=1$. Para $n>2$, compara-se o índice de consistência com o índice aleatório $RI_n$.
 \begin{equation}
@@ -181,8 +248,8 @@ p_i^I=\sum_j \tilde g_j d_{ij},\qquad
 Os coeficientes $\tilde g_j$ expressam a síntese ideal na base distributiva. A razão entre soma e máximo depende dos desempenhos elegíveis. Os julgamentos e os pesos $g_j$ do AHP permanecem constantes nessa comparação.
 
 \subsection{Protótipo e registros de campo}
-\begin{figure}[t]\centering
-\includegraphics[height=4.6cm,keepaspectratio]{robo1.jpg}
+\begin{figure}[htb]\centering
+\includegraphics[width=\linewidth]{robo1.jpg}
 \caption{Protótipo de capina usado em Lorena. Acervo do primeiro autor.}\label{fig:robo}
 \end{figure}
 O protótipo (Figura~\ref{fig:robo}) mede cerca de $40\times50$~cm, pesa 10~kg e custou aproximadamente R\$~5.000. Possui roçadeira rotativa, garfo de roçada e câmera para identificação de plantas daninhas e navegação.
@@ -196,14 +263,14 @@ A ficha de uma safra descreve oito limpezas e informa mês, talhão, manejo, mat
 \subsection{Indicadores por hectare}
 \begin{table*}[t]\centering\small
 \caption{Entradas de referência por hectare físico. Para o robô, os valores incluem as duas passadas por linha.}\label{tab:entradas}
-\begin{tabular}{lrrrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 Manejo & Custo & Capacidade & Trabalho & Controle & Dano & Energia\\
 & (R\$/ha) & (ha/h) & (h-pessoa/ha) & (\%) & (\%) & (MJ/ha)\\\midrule
 Manual & 450,00 & 0,1250 & 24 & 90 & 4 & 0\\
 Mecânico & 450,00 & 0,3333 & 8 & 90 & 10 & 720\\
 Robô & 450,19 & 0,0833 & 12 & 80 & 3 & 0,729\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize As taxas de controle e o dano do robô são estimativas locais. Danos de 4\% e 10\% são referências sem totais de plantas para conferência. Energia direta exclui metabolismo humano.
+\end{tabular*}
+\notatabela As taxas de controle e o dano do robô são estimativas locais. Danos de 4\% e 10\% são referências sem totais de plantas para conferência. Energia direta exclui metabolismo humano.
 \end{table*}
 
 Na Tabela~\ref{tab:entradas}, a equipe manual opera por oito horas e o trator Massey Ferguson 275 de 1980 por três. A composição do custo do trator e seu consumo de energia carecem de documentação detalhada.
@@ -221,7 +288,7 @@ A simulação de Monte Carlo explora cenários de decisão \citep{tervonen2007}.
 \begin{table*}[t]
 \centering\small
 \caption{Distribuições utilizadas na execução de Monte Carlo. $T(a,m,b)$ indica distribuição triangular com mínimo, moda e máximo.}\label{tab:distrib}
-\begin{tabular}{ll}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
 \toprule
 Variável & Distribuição / regra de amostragem \\
 \midrule
@@ -237,8 +304,8 @@ Energia do robô $E$ & $3{,}6\times(0{,}108/0{,}80)\times(t/8)$ MJ/ha\\
 Custo do robô & $18{,}75t+5000/H+0{,}95E/3{,}6+M/6$ R\$/ha\\
 Julgamentos individuais & multiplicador $\exp(\varepsilon)$, $\varepsilon\sim N(0;0,15^2)$; limitação aos extremos $[1/9,9]$\\
 \bottomrule
-\end{tabular}
-\par\vspace{2pt}\footnotesize Fonte: autores. As modas de vida útil e manutenção correspondem às estimativas do produtor. Os extremos são hipóteses de sensibilidade. Os indicadores não listados permanecem fixos.
+\end{tabular*}
+\notatabela Fonte: autores. As modas de vida útil e manutenção correspondem às estimativas do produtor. Os extremos são hipóteses de sensibilidade. Os indicadores não listados permanecem fixos.
 \end{table*}
 
 
@@ -251,7 +318,7 @@ As análises de sensibilidade foram definidas após os resultados iniciais. Reut
 
 Na AIP, cada participante conserva seus pesos. Calcula-se a média aritmética dos três vetores finais de soma unitária. Na síntese ideal, normaliza-se o vetor de cada pessoa antes da média. O Apêndice~\ref{sec:diagnostico} examina a ordem inversa.
 
-\textbf{Comparação pareada entre cortes.} Selecionaram-se os sorteios em que A1, A2 e A4 atendiam a 80/10 e somente A1 e A2 atendiam a 85/10. Nos dois cortes as prioridades foram recalculadas com as mesmas entradas do sorteio.
+\textbf{Comparação pareada entre cortes.}\par\noindent Selecionaram-se os sorteios em que A1, A2 e A4 atendiam a 80/10 e somente A1 e A2 atendiam a 85/10. Nos dois cortes as prioridades foram recalculadas com as mesmas entradas do sorteio.
 
 Para cada regra, seja $d_s(c)=p_{1s}(c)-p_{2s}(c)$ a diferença entre as prioridades do par no sorteio $s$ com controle mínimo $c$. No recorte $R$, a frequência de inversões é
 \begin{equation}
@@ -276,10 +343,11 @@ p_i(q)=B_i+w_{C3}[q\,l_{ic}+(1-q)l_{id}],
 em que $c$ indica controle e $d$, dano. Igualaram-se as funções aos pares em cada corte e conferiu-se a liderança nos intervalos entre interseções. No modo ideal, usou-se o escore bruto $h_i$ nessa equação. Dividir todos os escores pela mesma soma preserva os pontos de empate.
 
 \subsection{Registros de campo e verificação}
-Contaram-se as limpezas que combinaram pouco mato e ausência de dano visível. A comparação com as prioridades agronômicas é descritiva. A ficha não determinou pesos, taxas de controle ou elegibilidade.
+Con\-ta\-ram-se as limpezas que combinaram pouco ma\-to e ausência de dano visível. A comparação com as prioridades agronômicas é descritiva. A ficha não determinou pesos, taxas de controle ou elegibilidade.
 
 Conferiram-se as prioridades de M2 por razões diretas e autovetor nos dois cortes do recorte. A identidade da equação~\eqref{eq:equivalente} foi testada com tolerância absoluta de $10^{-12}$. O suplemento descreve as demais verificações.
 
+\pagebreak[3]
 \section{Resultados e discussão}\label{sec:resultados}
 \subsection{Construção das preferências no AHP}
 A agregação de Q01 a Q06 produziu a matriz a seguir, na ordem C1 a C4. Os valores exibidos estão arredondados. Os cálculos usam as razões completas do Apêndice~\ref{sec:apendice}.
@@ -300,14 +368,14 @@ Os pesos globais de controle (30,05\%) e dano (20,84\%) se aproximam dos 30\% e 
 \begin{table*}[t]
 \centering\small
 \caption{Pesos globais (\%) na hierarquia de referência e razão de consistência da matriz de critérios por perfil. A soma dos cinco pesos pode variar por arredondamento.}\label{tab:pesos}
-\begin{tabular}{lrrrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 Perfil & Custo & Capacidade & Controle & Dano & Energia & RC (\%)\\\midrule
 João & 18,75 & 18,75 & 42,19 & 14,06 & 6,25 & 0,000\\
 Luiz & 13,54 & 13,54 & 16,49 & 49,47 & 6,95 & 0,051\\
 Henrique & 15,39 & 47,73 & 21,60 & 7,20 & 8,09 & 0,783\\
 Grupo & 16,92 & 24,62 & 30,05 & 20,84 & 7,57 & 0,067\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize A linha do grupo resulta da média geométrica dos julgamentos antes do cálculo dos pesos. Fonte: Apêndice~\ref{sec:apendice} e cálculos dos autores.
+\end{tabular*}
+\notatabela A linha do grupo resulta da média geométrica dos julgamentos antes do cálculo dos pesos. Fonte: Apêndice~\ref{sec:apendice} e cálculos dos autores.
 \end{table*}
 
 Henrique atribuiu 7,20\% do peso global ao dano e Luiz, 49,47\% (Tabela~\ref{tab:pesos}). A RC mede a coerência das razões na matriz. O valor coletivo de 0,067\% não mede o consenso entre os três participantes.
@@ -317,7 +385,7 @@ A liderança calculada para João e Henrique coincide com a do grupo nas três r
 Em Q07, a razão coletiva entre capacidade e trabalho é $\sqrt[3]{5}$. Com os dois indicadores, a capacidade recebe 63,10\% de C2 e o trabalho, 36,90\%. A parcela global do trabalho equivale a 9,09\% do total.
 
 \begin{figure*}[t]
-\centering\includegraphics[width=.98\linewidth]{lideranca_q08.pdf}
+\centering\includegraphics[width=\linewidth]{lideranca_q08.pdf}
 \caption{Manejo com maior prioridade em M2 conforme o peso do controle em C3, com AIJ e desempenhos fixos. Os triângulos indicam o peso do grupo. Os limites entre faixas são empates na liderança, com valores arredondados.}\label{fig:q08}
 \end{figure*}
 
@@ -333,14 +401,14 @@ Com entradas fixas, os manejos manual e mecânico têm controle de 90\%. O robô
 \centering\small
 \caption{Prioridades globais em M2 (\%) com os mesmos julgamentos e desempenhos fixos. No modo ideal, a soma final foi normalizada para apresentação.}\label{tab:modos}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
 Síntese & Filtro & Manual & Mecânico & Robô\\\midrule
 Distributiva & 80/10 & 33,08 & \textbf{34,42} & 32,50\\
 Distributiva & 85/10 & \textbf{52,31} & 47,69 & ---\\
 Ideal & 80/10 & \textbf{33,70} & 33,19 & 33,12\\
 Ideal & 85/10 & \textbf{51,31} & 48,69 & ---\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize Traço indica exclusão. Diferenças de soma decorrem do arredondamento. Fonte: cálculos dos autores.
+\end{tabular*}
+\notatabela Traço indica exclusão. Diferenças de soma decorrem do arredondamento. Fonte: cálculos dos autores.
 \end{table}
 
 O recálculo distributivo inverte a ordem entre mecânico e manual nas três regras com pesos derivados do AHP (Tabela~\ref{tab:comparacao}). Em M2, a normalização pelo máximo já coloca o manual em primeiro em 80/10 e ele conserva a liderança em 85/10 (Tabela~\ref{tab:modos}). A interpretação da inversão depende da referência que se deseja conservar \citep{schenkerman1994,millet2000}.
@@ -348,7 +416,7 @@ O recálculo distributivo inverte a ordem entre mecânico e manual nas três reg
 \begin{table}[t]\centering\small
 \caption{Pesos AHP e coeficientes equivalentes da síntese ideal em M2 (\%). As últimas colunas decompõem a margem do manual sobre o mecânico em 80/10, em pontos percentuais.}\label{tab:coeficientes}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 & AHP & \multicolumn{2}{c}{Coef. ideal} & \multicolumn{2}{c}{Margem em 80/10}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Indicador & Peso & 80/10 & 85/10 & Distrib. & Ideal\\\midrule
@@ -358,8 +426,8 @@ Controle & 30,05 & 36,84 & 36,45 & 0 & 0\\
 Dano & 20,84 & 18,13 & 17,69 & $+4{,}574$ & $+3{,}979$\\
 Energia & 7,57 & 6,51 & 4,81 & $+3{,}555$ & $+3{,}059$\\
 Saldo & & & & $-1{,}342$ & $+0{,}507$\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize AIJ, entradas fixas. Cálculos com valores sem arredondamento pelas equações~\eqref{eq:margem} e~\eqref{eq:equivalente}.
+\end{tabular*}
+\notatabela AIJ, entradas fixas. Cálculos com valores sem arredondamento pelas equações~\eqref{eq:margem} e~\eqref{eq:equivalente}.
 \end{table}
 
 A Tabela~\ref{tab:coeficientes} explica por que o líder em 80/10 muda mesmo antes de excluir o robô. Custo e controle empatam. Na síntese ideal, a vantagem do trator em capacidade diminui 2,940 pontos, mais que a redução conjunta das vantagens do manual em dano e energia. A margem muda de $-1{,}342$ para $+0{,}507$ ponto. O coeficiente de 16,98\% expressa a contribuição relativa da capacidade na base distributiva da equação~\eqref{eq:equivalente}. O peso AHP desse indicador continua em 24,62\%.
@@ -376,18 +444,18 @@ Dos 100.000 sorteios, 19.423 admitiram as três opções em 80/10. Em 10.843 del
 \begin{table}[t]\centering\small
 \caption{Inversões entre manual (A1) e mecânico (A2) ao passar de 80/10 para 85/10 em M2. Cada linha usa os mesmos 10.843 sorteios. A seta indica quem passou à frente no par.}\label{tab:cruzamento}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
 Grupo & Síntese & A2$\to$A1 & A1$\to$A2 & Total & \%\\\midrule
 AIJ & Distributiva & 4.603 & 0 & 4.603 & 42,45\\
 AIJ & Ideal & 1.020 & 11 & 1.031 & 9,51\\
 AIP & Distributiva & 4.168 & 0 & 4.168 & 38,44\\
 AIP & Ideal & 1.198 & 2 & 1.200 & 11,07\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize AIJ agrega julgamentos. AIP agrega prioridades finais de soma unitária por participante. Fonte: simulação com semente 42.
+\end{tabular*}
+\notatabela AIJ agrega julgamentos. AIP agrega prioridades finais de soma unitária por participante. Fonte: simulação com semente 42.
 \end{table}
 
 \begin{figure*}[t]
-\centering\includegraphics[width=.94\linewidth]{margens_pareadas.pdf}
+\centering\includegraphics[width=.93\linewidth]{margens_pareadas.pdf}
 \caption{Margem do manual sobre o mecânico em pontos percentuais de prioridade, em M2 com AIJ. Cada ponto representa um dos 10.843 sorteios, antes e depois da exclusão do robô. Valores positivos favorecem o manual. As áreas sombreadas indicam inversões do par. O detalhe em (b) amplia a região próxima ao zero.}\label{fig:margens_pareadas}
 \end{figure*}
 
@@ -399,16 +467,21 @@ A diferença pareada foi de 32,94 pontos percentuais, com erro padrão de Monte 
 
 \textbf{Quando muda o vencedor?} Das inversões do par, 476 na distributiva e 494 na ideal ocorreram quando o robô liderava. Nesses casos, os manejos que trocaram de ordem ocupavam a segunda e a terceira posições iniciais.
 
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{lideranca_elegiveis.pdf}
+\caption{Frequência de liderança em M2 distributivo com AIJ e recálculo após o filtro 80/10. Cada linha usa o número de sorteios do conjunto indicado. O total reúne os quatro conjuntos sem sobreposição. Diferenças de soma decorrem do arredondamento.}\label{fig:elegiveis}
+\end{figure*}
+
 \begin{table}[t]\centering\small
 \caption{Mudança do vencedor em M2 com AIJ. As duas primeiras linhas somam a terceira. Cada coluna considera os mesmos 10.843 sorteios.}\label{tab:lider}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 Evento & Distributiva & Ideal\\\midrule
 Saiu o líder (robô) & 739 & 1.243\\
 Outro líder foi superado & 4.127 & 537\\
 Total de mudanças & 4.866 & 1.780\\
 Frequência (\%) & 44,88 & 16,42\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 O vencedor geral mudou em 44,88\% dos sorteios na síntese distributiva e em 16,42\% na ideal (Tabela~\ref{tab:lider}). A diferença foi de 28,46 pontos, com erro padrão de 0,46. A saída do robô obriga a escolha de outro manejo sempre que ele lidera, mesmo que o par preserve a ordem.
@@ -420,11 +493,6 @@ As 11 inversões ideais com AIJ que favoreceram o trator ocorreram quando só o 
 Com AIP, a diferença entre modos caiu para 27,37 pontos. A frequência de inversões diminuiu 4,01 pontos na distributiva e aumentou 1,56 na ideal ao passar de AIJ a AIP. O contraste entre as duas especificações combina a etapa da agregação e o tipo de média.
 
 Ao exigir margem superior a um ponto nos dois cortes, as inversões com AIJ ainda ocorreram em 23,70\% dos sorteios na distributiva e 1,28\% na ideal. O contraste persiste, embora parte das inversões envolva prioridades próximas. A Tabela~\ref{tab:tolerancias} apresenta os demais limites.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=.98\linewidth]{lideranca_elegiveis.pdf}
-\caption{Frequência de liderança em M2 distributivo com AIJ e recálculo após o filtro 80/10. Cada linha usa o número de sorteios do conjunto indicado. O total reúne os quatro conjuntos sem sobreposição. Diferenças de soma decorrem do arredondamento.}\label{fig:elegiveis}
-\end{figure*}
 
 \subsection{Implicações para a decisão na propriedade}
 \textbf{Quanto pesa o trabalho familiar?} Com entradas fixas em 80/10, a inclusão do trabalho segundo Q07 levou o robô ao primeiro lugar nos dois modos. Ele obteve 34,13\% na distributiva e 34,23\% na ideal. Com a redistribuição proporcional, o robô liderou apenas na distributiva.
@@ -439,6 +507,8 @@ O controle de 80\% do robô fica no limite de admissão. Nas distribuições ado
 
 O manual liderou em 69,06\% dos 100.000 sorteios, mas em 27.802 era a única opção elegível (Figura~\ref{fig:elegiveis}). Entre os 19.423 sorteios com os três manejos disponíveis, o mecânico liderou em 70,57\%. A frequência global reflete tanto a elegibilidade quanto a posição entre os concorrentes.
 
+% Equilibra as colunas finais e mantém as limitações juntas.
+\newpage
 \textbf{Limites da comparação.} Em três das quatro limpezas robóticas não houve dano visível. Apenas uma também deixou pouco mato (Tabela~\ref{tab:campoc3}). A ficha não permite verificar os 80\% de controle ou os 3\% de dano. A participação do desenvolvedor e a relação de trabalho podem influenciar julgamentos e relatos.
 
 Ao comparar as alternativas em Lorena, a família pode primeiro verificar se há tempo e pessoas para completar os seis hectares. Se esse prazo for obrigatório, convém tratá-lo como condição de elegibilidade. A duração da janela local de manejo não foi registrada.
@@ -450,8 +520,9 @@ Nas três configurações de trabalho, a frequência de inversões foi de 21,22 
 
 As frequências dependem das distribuições e do recorte de elegibilidade. Oito registros de uma safra, com um talhão por manejo, não permitem atribuir as diferenças observadas à tecnologia.
 
-\linespread{1}\selectfont
 \onecolumn
+\linespread{1.04}\selectfont
+\renewcommand{\arraystretch}{1.06}
 \section*{Declarações}
 \begingroup\small\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
 \textbf{Conflito de interesses.} O primeiro autor é proprietário da fazenda e desenvolvedor do protótipo. A análise sem seu julgamento examina a influência dessa preferência na classificação. Permanecem possíveis vieses de seleção e medição.\par
@@ -463,8 +534,8 @@ As frequências dependem das distribuições e do recorte de elegibilidade. Oito
 \appendix
 \raggedbottom
 \section{Julgamentos individuais e perfis}\label{sec:apendice}
-\begin{center}\small\setlength{\tabcolsep}{14pt}
-\begin{tabular}{lccc}\toprule
+\begin{center}\begin{minipage}{.92\linewidth}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
 Comparação & João & Luiz & Henrique\\\midrule
 Q01 C1/C2 & 1 & 1 & 1/3\\
 Q02 C1/C3 & 1/3 & 1/5 & 1/2\\
@@ -475,14 +546,13 @@ Q06 C3/C4 & 9 & 9 & 4\\
 Q07 Capacidade/trabalho & 5 & 3 & 1/3\\
 Q08 Controle/dano & 3 & 1/3 & 3\\
 \bottomrule
-\end{tabular}
-\end{center}
-{\small Fonte: transcrição dos julgamentos no código. Q09 integra apenas o suplemento. Os formulários originais não integram o pacote.\par}
+\end{tabular*}
+\notatabela Fonte: transcrição dos julgamentos no código. Q09 integra apenas o suplemento. Os formulários originais não integram o pacote.\par\end{minipage}\end{center}
 \captionsetup{hypcap=false}
-\begin{center}\begin{minipage}{.82\linewidth}
+\begin{center}\begin{minipage}{.92\linewidth}
 \centering\small
 \captionof{table}{Líder por composição do grupo com entradas fixas em 80/10 e síntese distributiva.}\label{tab:perfis}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{lccc}\toprule
+\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
 Perfil & M1 & M2 & M3\\\midrule
 Grupo & Mecânico & Mecânico & Mecânico\\
 João & Mecânico & Mecânico & Mecânico\\
@@ -491,27 +561,27 @@ Henrique & Mecânico & Mecânico & Mecânico\\
 Sem João & Mecânico & Mecânico & Mecânico\\
 Sem Luiz & Mecânico & Mecânico & Mecânico\\
 Sem Henrique & Manual & Robô & Manual\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 \subsection{Posição inicial do robô}
 Para cada regra, a Tabela~\ref{tab:ultimo} restringe a análise aos sorteios em que o robô ocupava a última posição em 80/10 e era a única alternativa excluída ao passar para 85/10. O denominador varia com a posição inicial calculada por cada regra.
-\begin{center}\begin{minipage}{.85\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Inversões entre manual e mecânico quando o robô era o último colocado. A1 indica manual e A2, mecânico.}\label{tab:ultimo}
-\begin{tabular}{lrrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Regra & Sorteios & A2$\to$A1 & A1$\to$A2 & Inversões & \%\\\midrule
 M1 & 10.420 & 853 & 266 & 1.119 & 10,74\\
 M2 & 8.146 & 3.435 & 0 & 3.435 & 42,17\\
 M3 & 10.001 & 1.823 & 1.107 & 2.930 & 29,30\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 \clearpage
 \section{Diagnóstico das inversões em M2}\label{sec:diagnostico}
 \subsection{Referências que mudam com a saída do robô}
 No recorte pareado, o controle do robô fica abaixo de 85\% e os dois outros manejos atingem pelo menos 85\%. A capacidade do trator supera a robótica em toda a faixa simulada e o manual tem utilidade máxima de energia. Assim, a retirada do robô só pode mudar o máximo de utilidade em custo ou dano (Tabela~\ref{tab:maximos}).
 
-\begin{center}\begin{minipage}{.84\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Máximos de utilidade alterados e inversões entre os cortes com AIJ. Na síntese distributiva, todas as inversões favoreceram o manual. Na ideal, os sentidos aparecem separadamente.}\label{tab:maximos}
-\begin{tabular}{lrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 & & Distributiva & \multicolumn{2}{c}{Ideal}\\
 \cmidrule(lr){3-3}\cmidrule(lr){4-5}
 Máximo alterado & Sorteios & A2$\to$A1 & A2$\to$A1 & A1$\to$A2\\\midrule
@@ -520,16 +590,16 @@ Só custo & 1.979 & 716 & 7 & 11\\
 Só dano & 3.403 & 1.678 & 667 & 0\\
 Custo e dano & 1.626 & 791 & 346 & 0\\\midrule
 Total & 10.843 & 4.603 & 1.020 & 11\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 
 Para separar o efeito de cada máximo na síntese ideal, mantiveram-se as outras referências de 80/10. Em 989 das 1.020 inversões favoráveis ao manual, só a atualização isolada do dano foi suficiente. Em sete, só a do custo bastou. Em oito, qualquer uma das duas bastaria e, em 16, foi preciso atualizar as duas. Nas 11 inversões favoráveis ao trator, bastou atualizar o custo. Esse exercício explica mudanças de pontuação dentro do modelo.
 
 \subsection{Sensibilidade a margens pequenas}
 A Tabela~\ref{tab:tolerancias} exige mudança de sinal e margem absoluta acima do limite em cada corte. Os limites exploratórios foram escolhidos após a análise. Não representam indiferença declarada pela família, ganho de produtividade ou economia em reais. A escala percentual depende também da quantidade de alternativas elegíveis.
-\begin{center}\begin{minipage}{.76\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Inversões com AIJ por margem mínima, em pontos percentuais de prioridade global. Todas as frequências usam os 10.843 sorteios.}\label{tab:tolerancias}
-\begin{tabular}{lrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 &\multicolumn{2}{c}{Distributiva}&\multicolumn{2}{c}{Ideal}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 $\varepsilon$ (p.p.) & Inversões & \% & Inversões & \%\\\midrule
@@ -537,20 +607,20 @@ $\varepsilon$ (p.p.) & Inversões & \% & Inversões & \%\\\midrule
 0,1 & 4.432 & 40,87 & 857 & 7,90\\
 0,5 & 3.597 & 33,17 & 426 & 3,93\\
 1,0 & 2.570 & 23,70 & 139 & 1,28\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 \subsection{Ordem das operações na AIP ideal}
 Se $H_d=\sum_i h_i^{(d)}$, calcular a média dos escores brutos antes de normalizar equivale a ponderar cada vetor unitário por $H_d/\sum_r H_r$. Nessa variante foram 1.030 inversões (9,50\%), das quais 1.016 favoreceram o manual e 14 o mecânico. A Tabela~\ref{tab:cruzamento} usa contribuição igual de cada vetor normalizado. Essa convenção produziu 1.200 inversões.
 
 \subsection{Concordância sobre a ocorrência da inversão}
-\begin{center}\begin{minipage}{.77\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Mudança de ordem entre os cortes em M2 com AIJ. Cada sorteio aparece uma única vez. Manter a ordem em ambos os modos admite líderes distintos.}\label{tab:pareamento}
-\begin{tabular}{lrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
 & Ideal inverte & Ideal mantém & Total\\\midrule
 Distributiva inverte & 1.030 & 3.573 & 4.603\\
 Distributiva mantém & 1 & 6.239 & 6.240\\
 Total & 1.031 & 9.812 & 10.843\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 A diferença de frequências usa as duas células discordantes, $100(3\,573-1)/10\,843=32{,}943$ pontos percentuais. Os casos em que as duas sínteses invertem têm $X_s=0$, mesmo com inversões em sentidos opostos.
 
@@ -560,16 +630,16 @@ A diferença de frequências usa as duas células discordantes, $100(3\,573-1)/1
 \subsection{Trabalho humano e capacidade}
 A Tabela~\ref{tab:hierarquia} usa a AIJ e altera somente o tratamento de C2. Em 85/10, com entradas fixas, o manual liderou nas três hierarquias e nos dois modos de síntese. O trabalho permaneceu no custo em todas as variantes.
 
-\begin{center}\begin{minipage}{.96\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Líder em 80/10 com entradas fixas e inversões do par entre cortes em 10.843 sorteios de M2. D indica distributiva e I, ideal. A diferença é calculada antes do arredondamento.}\label{tab:hierarquia}
-\begin{tabular}{lllrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrr@{}}\toprule
 &\multicolumn{2}{c}{Líder em 80/10}&\multicolumn{2}{c}{Inversões (\%)}& Diferença\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Tratamento de C2 & D & I & D & I & D menos I (p.p.)\\\midrule
 Só capacidade & Mecânico & Manual & 42,45 & 9,51 & 32,94\\
 Trabalho conforme Q07 & Robô & Robô & 34,37 & 9,07 & 25,30\\
 Redistribuição proporcional & Robô & Manual & 26,39 & 5,17 & 21,22\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 
 Na redistribuição proporcional, o robô superou o manual por 0,125 ponto na distributiva e ficou 0,104 ponto atrás na ideal. As diferenças entre cenários descrevem escolhas de modelagem. Não constituem um intervalo de confiança.
@@ -577,9 +647,9 @@ Na redistribuição proporcional, o robô superou o manual por 0,125 ponto na di
 \subsection{Função de valor para o dano}
 A razão de utilidades para dois danos positivos $d_a$ e $d_b$ é $(d_b/d_a)^\beta$. Aumentar o expoente amplia a vantagem do menor dano. Os valores de $\beta$ são testes exploratórios, sem calibração pelos participantes.
 
-\begin{center}\begin{minipage}{.84\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Sensibilidade de M2 à transformação do dano. Referência com $\beta=1$, AIJ, C2 restrito à capacidade e os mesmos 10.843 sorteios em cada linha.}\label{tab:expoentes}
-\begin{tabular}{cllrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllrr@{}}\toprule
 &\multicolumn{2}{c}{Líder em 80/10, entradas fixas}&\multicolumn{2}{c}{Inversões do par (\%)}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 $\beta$ & Distributiva & Ideal & Distributiva & Ideal\\\midrule
@@ -589,17 +659,17 @@ $\beta$ & Distributiva & Ideal & Distributiva & Ideal\\\midrule
 1,1 & Mecânico & Manual & 41,66 & 10,72\\
 1,5 & Robô & Robô & 38,17 & 14,54\\
 2,0 & Robô & Robô & 34,74 & 18,15\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 
 Por bisseção, o empate entre trator e robô na liderança distributiva ocorreu em $\beta\simeq1{,}375$. Na ideal, as transições foram de trator para manual em 0,720 e de manual para robô em 1,318 (Tabela~\ref{tab:expoentes}). Esses valores são expoentes da função, não percentuais de dano.
 
 \subsection{O que a ficha permite conferir}
-\begin{center}\begin{minipage}{.94\linewidth}
+\begin{center}\begin{minipage}{.92\linewidth}
 \centering\small
 \captionof{table}{Observações por manejo e prioridades locais de controle e dano (C3). As frações usam o número de limpezas registradas para cada manejo. Os percentuais mostram a distribuição do peso de C3 entre as alternativas.}\label{tab:campoc3}
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{lccccrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccrrr@{}}
 \toprule
 &\multicolumn{4}{c}{Ficha de uma safra}&\multicolumn{3}{c}{Prioridade em C3 (\%)}\\
 \cmidrule(lr){2-5}\cmidrule(lr){6-8}
@@ -609,8 +679,8 @@ Manual & 2 & 2/2 & 0/2 & 0/2 & \textbf{37,24} & 35,42 & \textbf{46,22}\\
 Mecânico & 2 & 1/2 & 0/2 & 0/2 & 29,34 & 26,43 & 30,20\\
 Robô & 4 & 2/4 & 3/4 & 1/4 & 33,42 & \textbf{38,14} & 23,58\\
 \bottomrule
-\end{tabular}
-\par\smallskip\footnotesize A coluna Ambos foi calculada a partir das duas respostas na mesma linha. Fonte: ficha da propriedade e cálculos dos autores com as entradas de referência.
+\end{tabular*}
+\notatabela A coluna Ambos foi calculada a partir das duas respostas na mesma linha. Fonte: ficha da propriedade e cálculos dos autores com as entradas de referência.
 \end{minipage}\end{center}
 Em cada manejo, as frações da Tabela~\ref{tab:campoc3} se referem às limpezas do mesmo talhão. Apenas uma anotação de outubro reuniu pouco mato e ausência de dano visível. Ao retirá-la, a fração robótica passa de 1/4 a 0/3.
 
@@ -621,21 +691,21 @@ O mecânico e o robô deixaram pouco mato em metade dos registros. Sem a infesta
 \section{Comparação entre regras de pontuação}\label{sec:comparacoes}
 As três regras usam os mesmos pesos. Na Tabela~\ref{tab:comparacao}, a referência distributiva com AIJ é recalculada após o filtro. A última coluna usa o recorte em que apenas o robô saiu ao elevar o controle mínimo.
 
-\begin{center}\begin{minipage}{.94\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Prioridades com entradas fixas e inversões simuladas. A1 representa o manual, A2 o mecânico e A4 o robô. As três opções são elegíveis em 80/10 com entradas fixas.}\label{tab:comparacao}
-\begin{tabular}{lrrrrrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{80/10 (\%)}&\multicolumn{2}{c}{85/10 (\%)}&\multicolumn{2}{c}{Inversões em 10.843}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 Regra & A1 & A2 & A4 & A1 & A2 & Total & \%\\\midrule
 M1 & 36,83 & 37,67 & 25,50 & 52,08 & 47,92 & 1.121 & 10,34\\
 M2 & 33,08 & 34,42 & 32,50 & 52,31 & 47,69 & 4.603 & 42,45\\
 M3 & 39,74 & 42,02 & 18,23 & 51,55 & 48,45 & 3.032 & 27,96\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{minipage}\end{center}
 Com entradas fixas, elevar o controle mínimo a 80,01\% já exclui o robô. Essa descontinuidade é uma propriedade do filtro. As estimativas de campo não distinguem 80\% de 80,01\%.
 
-\begin{center}\begin{minipage}{.90\linewidth}
-\centering\includegraphics[width=.98\linewidth]{ranking_deterministico.pdf}
+\begin{center}\begin{minipage}{.92\linewidth}
+\centering\includegraphics[width=\linewidth]{ranking_deterministico.pdf}
 \captionof{figure}{Contribuições à diferença entre robô e mecânico em M2 no cenário principal. Valores positivos favorecem o robô. O saldo usa as parcelas sem arredondamento. Fonte: cálculos dos autores.}\label{fig:ranking}
 \end{minipage}\end{center}
 Em M2, o robô ficou 1,93 ponto percentual atrás do mecânico (Figura~\ref{fig:ranking}). As vantagens em dano (+7,12 pontos) e energia (+3,48) não compensaram as perdas por capacidade ($-11,37$), controle ($-1,16$) e custo ($-0,0024$).
@@ -643,16 +713,16 @@ Em M2, o robô ficou 1,93 ponto percentual atrás do mecânico (Figura~\ref{fig:
 \subsection{Sensibilidade aos empates e às escalas}
 Os valores de referência de A1 e A2 coincidem em custo e controle. Ao desfazer um empate por vez, o mecânico manteve a vantagem sobre o manual em 80/10 nas três regras. Já em 85/10, só M2 conservou a inversão nos dois testes (Tabela~\ref{tab:empates}).
 
-\begin{center}\begin{minipage}{.67\linewidth}\centering\small
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
 \captionof{table}{Margem do manual sobre o mecânico em 85/10, em pontos percentuais de prioridade. Cada linha altera no máximo uma entrada do manual.}\label{tab:empates}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrr}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
 Condição & M1 & M2 & M3\\\midrule
 Referência & $+4{,}16$ & $+4{,}62$ & $+3{,}09$\\
 Custo de R\$~450,01/ha & $-1{,}48$ & $+4{,}62$ & $-10{,}75$\\
 Controle de 89,9\% & $-5{,}86$ & $+4{,}60$ & $-21{,}49$\\\bottomrule
-\end{tabular}
-\par\smallskip\footnotesize Margens positivas favorecem o manual. Fonte: cálculos dos autores.
+\end{tabular*}
+\notatabela Margens positivas favorecem o manual. Fonte: cálculos dos autores.
 \end{minipage}\end{center}
 
 Em M1, a intensidade mínima de 2 amplia diferenças pequenas. M2 preserva a razão das utilidades, de modo que um centavo pouco altera o resultado. A concordância inicial das três regras depende, neste exemplo, de empates exatos.
@@ -663,9 +733,9 @@ Assim, a vantagem em um indicador depende de qual opção tem o melhor valor. Um
 Os contrastes de custo, dano e controle no suplemento mostram como essas diferenças se propagam à pontuação do robô. O aprofundamento de M2 é exploratório. Sua resposta aos empates não estabelece superioridade sobre as outras regras.
 
 \twocolumn
-\flushbottom
-\begin{thebibliography}{99}\small
-\setlength{\itemsep}{2pt}
+\raggedbottom
+\begin{thebibliography}{99}\linespread{1.16}\small\raggedright
+\setlength{\itemsep}{5pt}
 \bibitem[Ahonen-Jonnarth et al.(2022)]{ahonen2022} Ahonen-Jonnarth, U.; Andersson, H.; Bökman, F. (2022). How do people aggregate value? An experiment with relative importance of criteria and relative goodness of alternatives as inputs. \emph{Journal of Multi-Criteria Decision Analysis}, 29(3--4), 259--273. \href{https://doi.org/10.1002/mcda.1773}{doi:10.1002/mcda.1773}.
 \bibitem[Behzadian et al.(2012)]{behzadian2012} Behzadian, M.; Khanmohammadi Otaghsara, S.; Yazdani, M.; Ignatius, J. (2012). A state-of-the-art survey of TOPSIS applications. \emph{Expert Systems with Applications}, 39, 13051--13069. \href{https://doi.org/10.1016/j.eswa.2012.05.056}{doi:10.1016/j.eswa.2012.05.056}.
 \bibitem[Brans e Vincke(1985)]{brans1985} Brans, J. P.; Vincke, Ph. (1985). A preference ranking organisation method (The PROMETHEE method for multiple criteria decision-making). \emph{Management Science}, 31(6), 647--656. \href{https://doi.org/10.1287/mnsc.31.6.647}{doi:10.1287/mnsc.31.6.647}.
