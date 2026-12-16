@@ -7,9 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from modelo import amostrar
+from modelo import J, X, amostrar
 from robustez import pesos_m2
-from sintese_ahp import calcular, utilidades
+from sintese_ahp import calcular, criterios, ids, utilidades
 
 ROOT = Path(__file__).resolve().parent
 DADOS = ROOT / "dados"
@@ -62,13 +62,13 @@ def salvar(fig, nome):
     plt.close(fig)
 
 
-def faixas(base, taxa):
-    """Interseções das retas de Q08 que alteram a primeira posição."""
-    limites = [0.1, 0.9]
+def faixas(base, taxa, minimo=0.1, maximo=0.9):
+    """Interseções das retas de prioridade que alteram a primeira posição."""
+    limites = [minimo, maximo]
     for i, j in combinations(range(len(base)), 2):
         if taxa[i] != taxa[j]:
             q = (base[j] - base[i]) / (taxa[i] - taxa[j])
-            if 0.1 < q < 0.9:
+            if minimo < q < maximo:
                 limites.append(q)
     cortes = sorted(set(limites))
     intervalos = []
@@ -80,26 +80,58 @@ def faixas(base, taxa):
     return intervalos
 
 
-def lideranca_q08():
+def escores_trabalho(modo):
+    """Escores antes da normalização final, afins no peso local do trabalho."""
+    _, g, _ = criterios(J)
+    u = utilidades(X[None, :, :])[0]
+    trabalho = 1 / X[ids, 2]
+    normalizar = {"soma": np.sum, "maximo": np.max}[modo]
+    locais = u / normalizar(u, axis=0)
+    base = locais @ g
+    taxa = g[1] * (trabalho / normalizar(trabalho) - locais[:, 1])
+    peso = 1 / (1 + np.exp(np.log(J[:, 6]).mean()))
+    return base, taxa, peso
+
+
+def painel_faixas(ax, linhas, peso, titulo, inicio, fim):
+    n = len(linhas)
+    ax.set(xlim=(inicio, fim), ylim=(-.72, n + .07), yticks=[])
+    ax.set_xticks(range(inicio, fim + 1, 10))
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=2)
+    ax.grid(axis="x", color="#d6e0e8", linewidth=.55)
+    ax.set_axisbelow(True)
+    ax.set_title(titulo, loc="left", x=-.27, weight="bold", fontsize=10, pad=5)
+    trans = ax.get_yaxis_transform()
+    ax.text(-.27, n-.25, "Filtro", transform=trans, weight="bold")
+    ax.text(-.17, n-.25, "Síntese", transform=trans, weight="bold")
+    ax.text(peso*100, n-.25, "Grupo  " + porcentagem(peso*100), weight="bold", ha="center")
+    ax.axvline(peso*100, ymax=1-.47/(n+.79), color=TINTA, lw=1, ls=(0, (3, 2)), zorder=1)
+    for y, (corte, modo, resultado) in zip(reversed(range(n)), linhas):
+        ax.text(-.27, y, f"{corte}/10", transform=trans, va="center")
+        ax.text(-.17, y, "Distributiva" if modo == "soma" else "Ideal",
+                transform=trans, va="center")
+        for a, b, i in resultado:
+            ax.barh(y, (b-a)*100, left=a*100, color=CORES[i], height=.51,
+                    edgecolor="white", lw=.7, zorder=2)
+            ax.text((a+b)*50, y, NOMES[i], color="white", fontsize=8.5,
+                    ha="center", va="center", weight="bold", zorder=3)
+            if a > inicio/100:
+                ax.text(a*100, y-.3, porcentagem(a*100), va="top", ha="center",
+                        fontsize=8, bbox=dict(fc="white", ec="none", pad=.1))
+        ax.scatter(peso*100, y+.27, marker="v", s=36, facecolor=TINTA,
+                   edgecolor="white", lw=.6, zorder=4)
+
+
+def lideranca_por_peso():
     painel = json.loads((DADOS / "ahp_painel.json").read_text())
     q = painel["q"]
     limites = pd.read_csv(DADOS / "ahp_limites_Q08.csv").query("regra == 2")
     fixos = pd.read_csv(DADOS / "ahp_fixos.csv").query("regra == 2")
-    fig, ax = plt.subplots(figsize=(7.35, 2.25))
-    ax.set(xlim=(10, 90), ylim=(-0.65, 3.99))
-    ax.set_xticks(range(10, 91, 10))
-    ax.set_xlabel("Peso do controle dentro de C3 (%)", labelpad=3)
-    ax.set_yticks([])
-    ax.spines[:].set_visible(False)
-    ax.tick_params(length=0, pad=2.5)
-    ax.grid(axis="x", color="#e2e8ee", linewidth=.55, zorder=0)
-    ax.set_axisbelow(True)
-    ax.text(-0.27, 3.73, "Filtro", transform=ax.get_yaxis_transform(), weight="bold")
-    ax.text(-0.17, 3.73, "Síntese", transform=ax.get_yaxis_transform(), weight="bold")
-    ax.text(q*100, 3.73, "Grupo  " + porcentagem(q*100), weight="bold", ha="center")
-    ax.axvline(q*100, ymax=.88, color=TINTA, lw=1, ls=(0, (3, 2)), zorder=1)
-    for y, corte, modo in [(3.1, 80, "soma"), (2.1, 80, "maximo"),
-                            (1.0, 85, "soma"), (0.0, 85, "maximo")]:
+    fig, eixos = plt.subplots(2, 1, figsize=(7.35, 4.16),
+                             gridspec_kw={"height_ratios": [4.79, 2.79], "hspace": .5})
+    controle = []
+    for corte, modo in [(80, "soma"), (80, "maximo"), (85, "soma"), (85, "maximo")]:
         base, taxa = np.asarray(painel[modo + str(corte)])
         resultado = faixas(base, taxa)
         for limiar, _, _ in resultado[1:]:
@@ -115,19 +147,24 @@ def lideranca_q08():
         p = base + q * taxa
         np.testing.assert_allclose(p / p.sum(), linha[NOMES].fillna(0).to_numpy(float))
         print(corte, modo, [(porcentagem(100*a), NOMES[i]) for a, b, i in resultado])
-        ax.text(-.27, y, f"{corte}/10", transform=ax.get_yaxis_transform(), va="center")
-        ax.text(-.17, y, "Distributiva" if modo == "soma" else "Ideal",
-                transform=ax.get_yaxis_transform(), va="center")
-        for a, b, i in resultado:
-            ax.barh(y, (b-a)*100, left=a*100, color=CORES[i], height=.51,
-                    edgecolor="white", lw=.7, zorder=2)
-            ax.text((a+b)*50, y, NOMES[i], color="white", fontsize=8.5,
-                    ha="center", va="center", weight="bold", zorder=3)
-            if a > .1:
-                ax.text(a*100, y-.3, porcentagem(a*100), va="top", ha="center",
-                        fontsize=8, bbox=dict(fc="white", ec="none", pad=.1))
-        ax.scatter(q*100, y+.27, marker="v", s=36, facecolor=TINTA,
-                   edgecolor="white", lw=.6, zorder=4)
+        controle.append((corte, modo, resultado))
+    painel_faixas(eixos[0], controle, q, "(a) Peso do controle no desempenho agronômico (%)", 10, 90)
+
+    fixos_m2 = pd.read_csv(DADOS / "m2_fixos.csv").set_index(["teste", "modo"])
+    trabalho = []
+    for modo, sigla in [("soma", "D"), ("maximo", "I")]:
+        base, taxa, peso = escores_trabalho(modo)
+        for teste, t in [("referencia", 0), ("Q07", peso)]:
+            p = base + t * taxa
+            ref = fixos_m2.loc[(teste, sigla), ["manual80", "trator80", "robo80"]]
+            np.testing.assert_allclose(100*p/p.sum(), ref.to_numpy(float), atol=1e-10, rtol=0)
+        resultado = faixas(base, taxa, 0, 1)
+        for limiar, _, _ in resultado[1:]:
+            topo = np.sort(base + limiar * taxa)
+            np.testing.assert_allclose(topo[-1], topo[-2], atol=1e-12, rtol=0)
+            print("Trabalho", modo, porcentagem(100*limiar), "grupo", porcentagem(100*peso))
+        trabalho.append((80, modo, resultado))
+    painel_faixas(eixos[1], trabalho, peso, "(b) Peso do trabalho humano na operação (%)", 0, 100)
     salvar(fig, "lideranca_q08")
 
 
@@ -224,7 +261,7 @@ def gerar(dados):
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9,
                          "pdf.fonttype": 42, "text.color": TINTA, "axes.labelcolor": TINTA,
                          "axes.titlecolor": TINTA, "xtick.color": TINTA, "ytick.color": TINTA}):
-        lideranca_q08()
+        lideranca_por_peso()
         inversoes(dados)
         lideranca_por_conjunto()
 

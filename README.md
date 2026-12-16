@@ -82,7 +82,11 @@ Com os dados do pacote, execute `python verificar_estudo.py` para conferir as ta
 
 O script de auditoria verifica o prefixo, os escores, o líder, o número de registros e duplicações. Não use a opção `-O` do Python, que desativa as asserções. A execução de 10 mil é um prefixo da de 100 mil.
 
-O comando `python figuras.py` redesenha os gráficos do apêndice e do suplemento. Para gerar as Figuras 3 a 5 do artigo em PDF e PNG, execute `python graficos_ahp.py`. O script calcula as faixas de liderança de Q08 com os coeficientes de `ahp_painel.json` e agrupa as vitórias por conjunto elegível a partir de `transicoes_m2.csv`. Para a dispersão, recria os 100.000 sorteios com a semente 42, seleciona os 10.843 pares em que apenas o robô sai e confere as inversões com `pares_cruzamento.csv`. Os arquivos individuais de Monte Carlo são dispensáveis.
+O comando `python figuras.py` redesenha os gráficos do apêndice e do suplemento. Para gerar as Figuras 3 a 5 do artigo em PDF e PNG, execute `python graficos_ahp.py`. Na Figura 3a, o script usa os coeficientes de `ahp_painel.json` para variar o peso do controle (Q08). Na Figura 3b, varia de 0 a 1 a parcela do peso da operação atribuída ao trabalho (Q07), mantendo o filtro 80/10 e os demais indicadores fixos. Para cada síntese, a inclinação do escore é o peso da operação vezes a diferença entre as notas locais de trabalho e capacidade. O script verifica os empates e confere os dois cenários de referência em `m2_fixos.csv`.
+
+Para a Figura 4, o programa recria os 100.000 sorteios com a semente 42, seleciona os 10.843 pares em que apenas o robô sai e confere as inversões com `pares_cruzamento.csv`. A Figura 5 agrupa as vitórias por conjunto elegível a partir de `transicoes_m2.csv`. Os arquivos individuais de Monte Carlo são dispensáveis.
+
+Na Tabela 4, a amplitude é a diferença entre os pesos individuais máximo e mínimo em `ahp_pesos.csv`, excluindo a linha Grupo e arredondando só no fim. Na Tabela 15, somam-se os casos de `pares_maximos.csv` com pelo menos um máximo alterado antes de calcular as frequências. Na síntese ideal, somam-se os dois sentidos de inversão. O teste com julgamentos fixos está em `m2_sensibilidade.csv`.
 
 ## Leitura dos resultados
 
