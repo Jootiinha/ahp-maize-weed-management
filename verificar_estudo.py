@@ -1,4 +1,5 @@
 """Regressão da unidade física e consistência entre os resumos do artigo."""
+import json
 from pathlib import Path
 
 import numpy as np
@@ -183,9 +184,153 @@ def verificar_robustez():
     assert variacoes.loc[(36, 0.5), "Manual"] - variacoes.loc[(36, 1), "Manual"] == 10122
 
 
+def verificar_cortes_pareados():
+    pares = ler("inversoes")
+    assert (pares.n > 0).all() and not pares.iloc[:, :-1].duplicated().any()
+    assert (pares.robo_ultimo_80 + pares.robo_primeiro_80 <= 1).all()
+    for quadro, totais, ida, volta in [
+        (pares, [10843]*3, [855, 4603, 1924], [266, 0, 1108]),
+        (pares[pares.robo_ultimo_80 == 1], [10420, 8146, 10001],
+         [853, 3435, 1823], [266, 0, 1107]),
+    ]:
+        for i, regra in enumerate(("M1", "M2", "M3")):
+            r = quadro[quadro.metodo == regra]
+            sentido = r.melhor_do_par_80 - r.melhor_do_par_85
+            assert r.n.sum() == totais[i]
+            assert r.loc[sentido == 1, "n"].sum() == ida[i]
+            assert r.loc[sentido == -1, "n"].sum() == volta[i]
+    m2 = pares[(pares.metodo == "M2") & (pares.melhor_do_par_80 != pares.melhor_do_par_85)]
+    assert m2.groupby("robo_primeiro_80").n.sum().to_dict() == {0: 4127, 1: 476}
+    fixas = ler("margens_fixas").set_index("corte")
+    np.testing.assert_allclose(fixas.iloc[:, :-1].sum(axis=1), fixas.total_pp)
+    empates = ler("empates")
+    assert len(empates) == 9 and (empates.margem80 < 0).all()
+    assert ((empates.margem85 > 0) == ((empates.regra == "M2") |
+                                      (empates.teste == "referencia"))).all()
+    for corte in (80, 85):
+        manual, mecanico, margem = [empates[col + str(corte)]
+                                    for col in ("manual", "mecanico", "margem")]
+        np.testing.assert_allclose(manual - mecanico, margem)
+        ref = (empates.regra == "M2") & (empates.teste == "referencia")
+        np.testing.assert_allclose(margem[ref].item(), fixas.loc[corte, "total_pp"])
+    margens = ler("margens").set_index(["conjunto", "notas"])
+    np.testing.assert_allclose(margens.iloc[:, 1:-1].sum(axis=1), margens.total)
+    for nome, quantidade in [("par", 38951), ("troca", 16483)]:
+        assert margens.loc[nome].n.eq(quantidade).all()
+    np.testing.assert_allclose(margens.loc["troca"].total, [-1.968389, 2.492229], atol=1e-6)
+    energia = ler("energia").set_index("variante")
+    assert energia.sum(axis=1).eq(100000).all()
+    np.testing.assert_array_equal(energia.loc["sem_C4_proporcional"], [44627, 53227, 2146])
+    np.testing.assert_array_equal(energia.loc["sem_C4_submatriz"],
+                                  ler("sem_c4").set_index("metodo").loc["continuo"])
+
+
+def verificar_sintese_ahp():
+    cols = ["Manual", "Mecânico", "Robô"]
+    pesos = ler("ahp_pesos").set_index("perfil")
+    for perfil, j in (("Grupo", J), ("João", J[[0]]), ("Luiz", J[[2]]), ("Henrique", J[[1]])):
+        contribuicoes = {}
+        run(X, "principal", "continuo", j, contributions=contribuicoes)
+        linha = pesos.loc[perfil]
+        np.testing.assert_allclose(
+            [v.sum() for v in contribuicoes.values()],
+            linha[["C1", "C2", "controle_global", "dano_global", "C4"]].to_numpy(float))
+        np.testing.assert_allclose(linha.C3, linha.controle_global + linha.dano_global)
+    fixos = ler("ahp_fixos").set_index(["regra", "corte", "variante"])
+    np.testing.assert_allclose(fixos[cols].sum(axis=1), 1)
+    for corte in (80, 85):
+        for regra in (1, 2, 3):
+            for variante in ("AIJ", "AIP_aritmetica"):
+                assert fixos.loc[(regra, corte, variante), "lider"] == (
+                    "Mecânico" if corte == 80 else "Manual")
+        assert fixos.loc[(2, corte, "ideal_relativo"), "lider"] == "Manual"
+
+    resumo = ler("ahp_sintese").set_index("variante").loc[
+        ["AIJ_distributivo", "AIJ_ideal_relativo", "AIP_distributivo"]]
+    assert resumo[cols].sum(axis=1).eq(100000).all()
+    assert resumo.trocas_vs_base80.tolist() == [0, 9332, 3190]
+    assert resumo.A2_A1.tolist() == [4603, 1020, 4168]
+    assert resumo.A1_A2.tolist() == [0, 11, 0]
+    assert (resumo.inversoes == resumo.A2_A1 + resumo.A1_A2).all()
+    np.testing.assert_allclose(resumo.pct_inversoes, 100 * resumo.inversoes / 10843)
+    trab = ler("ahp_trabalho")
+    np.testing.assert_allclose(trab[cols].sum(axis=1), 1)
+    assert trab[cols].idxmax(axis=1).tolist() == ["Robô", "Robô", "Mecânico"]
+    assert ler("ahp_consistencia_simulada").acima_010.eq(0).all()
+
+    painel = json.loads((DADOS / "ahp_painel.json").read_text())
+    html = (DADOS.parent / "painel-AHP.html").read_text()
+    assert json.loads(html.split("const dados=")[1].split(";")[0]) == painel
+    limites = ler("ahp_limites_Q08").query("regra == 2")
+    for corte, par in [(80, (1, 2)), (85, (0, 1))]:
+        for modo, variante in [("maximo", "ideal_relativo"), ("soma", "AIJ")]:
+            base, taxa = np.asarray(painel[modo + str(corte)])
+            pontos = base + taxa * painel["q"]
+            alvo = fixos.loc[(2, corte, variante), cols].fillna(0).to_numpy(float)
+            np.testing.assert_allclose(pontos / pontos.sum(), alvo)
+        t = limites[limites.corte == corte]
+        assert t.controle_de.min() == 0.1 and t.controle_ate.max() == 0.9
+        q = t.controle_ate.min()
+        assert q == t.controle_de.max()
+        p = base + taxa * q
+        np.testing.assert_allclose(p[list(par)], p.max(), rtol=0, atol=1e-12)
+
+
+def verificar_pareamento_ahp():
+    n = 10843
+    regras = ler("pares_cruzamento").set_index("regra")
+    assert regras.n.eq(n).all()
+    assert (regras.A2_A1 + regras.A1_A2).equals(regras.total)
+    np.testing.assert_allclose(regras.pct, 100 * regras.total / n)
+    ordem = ["AIJ_D", "AIJ_I", "AIP_D", "AIP_I", "AIP_I_bruto"]
+    np.testing.assert_array_equal(regras.loc[ordem, ["A2_A1", "A1_A2"]],
+                                  [[4603, 0], [1020, 11], [4168, 0], [1198, 2], [1016, 14]])
+    direcoes = ler("pares_sentidos")
+    assert direcoes.n.sum() == n
+    assert direcoes.query("AIJ_D == 'A2_A1' and AIJ_I == 'A2_A1'").n.sum() == 1019
+    pares = ler("pares_pareamento").set_index(["distributiva_inverte", "ideal_inverte"]).n
+    d = direcoes.AIJ_D.ne("estavel").rename("distributiva_inverte")
+    i = direcoes.AIJ_I.ne("estavel").rename("ideal_inverte")
+    pd.testing.assert_series_equal(direcoes.n.groupby([d, i]).sum(), pares.sort_index())
+    x = np.repeat(d.astype(int) - i.astype(int), direcoes.n).to_numpy()
+    contraste = ler("pares_contrastes").iloc[0]
+    assert contraste.n == n
+    delta = 100 * x.mean()
+    np.testing.assert_allclose(contraste.diferenca_pp, delta)
+    np.testing.assert_allclose(contraste.erro_padrao_pp, 100 * x.std(ddof=1) / np.sqrt(n))
+    np.testing.assert_allclose(contraste.interacao_pp,
+                               delta - regras.loc["AIP_D", "pct"] + regras.loc["AIP_I", "pct"])
+
+    maximos = ler("pares_maximos").set_index("maximo_perdido")
+    assert maximos.sum().tolist() == [n, 4603, 1020, 11]
+    assert maximos.loc["nenhum"].tolist() == [3835, 1418, 0, 0]
+    assert maximos.loc["custo", "ideal_A1_A2"] == 11
+    isolados = ler("pares_isolamento").set_index("sentido")
+    np.testing.assert_array_equal(isolados.loc[["A2_A1", "A1_A2"]],
+                                  [[1020, 7, 989, 8, 16], [11, 11, 0, 0, 0]])
+    tol = ler("pares_margem_minima")
+    np.testing.assert_allclose(tol.pct_total, 100 * tol.inversoes / n)
+    for nome, valores in [("AIJ_D", [4603, 4432, 3597, 2570]), ("AIJ_I", [1031, 857, 426, 139])]:
+        serie = tol[tol.sintese == nome].sort_values("eps_pp")
+        assert serie.eps_pp.tolist() == [0, 0.1, 0.5, 1]
+        assert serie.inversoes.tolist() == valores
+
+    coef = ler("pares_coeficientes")
+    np.testing.assert_allclose(coef[["g", "equivalente_80", "equivalente_85"]].sum(), 1)
+    fixos = ler("ahp_fixos").query("regra == 2").set_index(["variante", "corte"])
+    for corte in (80, 85):
+        for modo, nome in [("D", "AIJ"), ("I", "ideal_relativo")]:
+            ref = fixos.loc[(nome, corte)]
+            margem = coef[f"{modo}{corte}_margem_pp"].sum()
+            np.testing.assert_allclose(margem, 100 * (ref.Manual - ref["Mecânico"]), atol=1e-12, rtol=0)
+
+
 if __name__ == "__main__":
     verificar_campo()
     verificar_referencia()
     verificar_simulacoes()
     verificar_robustez()
-    print("Ficha, C3, unidade física, classificação, filtros, resumos e robustez conferidos.")
+    verificar_cortes_pareados()
+    verificar_sintese_ahp()
+    verificar_pareamento_ahp()
+    print("Ficha, C3, unidade física, filtros, robustez, síntese AHP, pareamento e painel conferidos.")

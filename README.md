@@ -1,4 +1,6 @@
-# Seleção de tecnologias de manejo de plantas daninhas no milho
+# Modelagem multicritério de apoio à decisão utilizando AHP e simulação de Monte Carlo na seleção de tecnologias de manejo de plantas daninhas no milho
+
+Suplemento computacional `AHP-Pareamento-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
 
 ## Unidade e origem das entradas
 
@@ -63,6 +65,9 @@ python auditar_resultados.py novos_100k/monte_carlo.csv novos_10k/monte_carlo.cs
 python sensibilidade.py --seed 42 --saida dados
 python comparar_campo.py
 python robustez.py --saida dados
+python comparar_cortes.py --saida dados
+python sintese_ahp.py --saida dados
+python pareamento_ahp.py --saida dados
 python verificar_estudo.py
 python figuras.py
 ```
@@ -95,3 +100,51 @@ Para a análise de transições, as utilidades de M2 são normalizadas diretamen
 O erro padrão de Monte Carlo da diferença entre as frequências mecânica e manual em M1 sem filtro é calculado em `verificar_estudo.py` com as proporções p e q e N = 100.000. Em pontos percentuais, vale 100 × √[(p + q − (p − q)²)/(N − 1)]. Esse erro descreve a variação numérica sob o modelo.
 
 A simulação não mede perda de rendimento, durabilidade ou taxa de sucesso no campo. As estimativas locais, os julgamentos e as premissas de modelagem têm origens distintas.
+
+## Comparação pareada e sensibilidade aos empates
+
+Execute `python comparar_cortes.py --saida dados` para regenerar as cinco tabelas desta etapa exploratória. A rotina usa o amostrador original, semente 42 e os mesmos 100.000 sorteios. A execução foi conferida com Python 3.15.2, NumPy 2.5.5 e pandas 3.1.2. Não depende dos arquivos completos de Monte Carlo.
+
+- `inversoes.csv` acompanha os 10.843 sorteios que passaram de A1, A2 e A4 em 80/10 para A1 e A2 em 85/10. Em cada coluna de melhor do par, 0 identifica manual e 1 identifica mecânico. Os dois indicadores seguintes assinalam se o robô era último ou primeiro antes de sair. Dois zeros indicam segundo lugar. A coluna n conta os sorteios. O programa exige ausência de empates neste recorte e confere M2 por normalização direta nos dois cortes.
+- `empates.csv` registra os escores percentuais e a margem manual menos mecânico em cada corte ao variar separadamente o custo ou o controle manual. `margens_fixas.csv` decompõe a margem do exemplo de referência em M2, em pontos percentuais.
+- `margens.csv` mantém o filtro em 80/10. Compara notas preservadas e recalculadas nos 38.951 casos de manual e mecânico sem robô e nas 16.483 trocas de líder desse par. Esses denominadores são diferentes do recorte de mudança de corte.
+- `energia.csv` compara as contagens de liderança de M2 em 80/10 na referência e sem C4. A variante proporcional preserva as razões entre os pesos remanescentes. A outra estima os pesos da submatriz. A rotina confere os escores da submatriz em mil sorteios e verifica as 674 mudanças de líder entre as duas variantes.
+
+O ZIP do Overleaf contém apenas a fonte LaTeX, duas fotos e sete figuras. O pacote computacional inclui também os scripts e os CSVs. Para conferir as tabelas já incluídas, execute `python verificar_estudo.py`.
+
+## Síntese, agregação e preferências no AHP
+
+Execute `python sintese_ahp.py --saida dados` para reproduzir as análises de pesos, consistência, trabalho e síntese com o amostrador original e a semente 42. A execução não exige os CSVs individuais de Monte Carlo. O arquivo `painel-AHP.html` funciona localmente no navegador. Ele varia somente o peso de Q08 dentro de C3 e o modo de síntese em M2, com as entradas fixas.
+
+| Arquivo em dados/ | Interpretação |
+|---|---|
+| ahp_pesos.csv | Pesos de critérios e pesos globais de controle e dano por perfil. A RC é uma fração. |
+| ahp_fixos.csv | Prioridades em frações para AIJ e AIP em cada regra. A variante ideal de M2 usa o máximo entre os elegíveis e normaliza a soma global apenas para exibição. |
+| ahp_sintese.csv | As lideranças e as divergências em 80/10 usam os 100.000 sorteios. As inversões ao passar de 80/10 a 85/10 usam os 10.843 casos com saída exclusiva do robô. A2_A1 indica que o manual ultrapassou o mecânico. |
+| ahp_trabalho.csv | Escores ao aplicar Q07, redistribuir proporcionalmente o peso global do trabalho ou manter C2 integralmente na capacidade. |
+| ahp_limites_Q08.csv | Intervalos de liderança no modo distributivo com peso local do controle entre 0,10 e 0,90. As fronteiras internas representam empates. |
+| ahp_consistencia_simulada.csv | Média, percentil 95 e máximo das razões de consistência em frações, além da contagem acima de 0,10. A segunda linha usa o máximo local de M1 em cada sorteio no cenário principal sem filtro. |
+| ahp_painel.json | Interceptos e inclinações dos escores como funções do peso local do controle, além do peso do grupo. O verificador confronta esses valores com os incorporados no painel HTML. |
+
+AIJ agrega julgamentos pela média geométrica antes de calcular os pesos. AIP toma a média aritmética dos escores individuais finais. Na síntese distributiva, como as prioridades locais dos manejos são comuns às pessoas, o cálculo em lote pode usar a média dos pesos globais. A rotina confronta essa equivalência e o modo ideal com cálculos separados nos dois cortes em 109 casos do recorte. Os demais parâmetros são mantidos a cada contraste.
+
+O painel representa as entradas desta versão. Se os parâmetros forem alterados em outro estudo, sincronize os coeficientes incorporados em `const dados` no HTML com o novo JSON antes de distribuir o painel. O verificador acusa qualquer divergência.
+
+## Comparações pareadas em M2
+
+Execute `python pareamento_ahp.py --saida dados` e depois `python verificar_estudo.py`. Para preservar os CSVs distribuídos, também é possível gerar as oito tabelas em outro diretório com `--saida novos_pares`. O verificador lê a pasta `dados`. O cálculo regenera 100.000 sorteios do cenário principal com a semente 42 e seleciona os 10.843 em que as três opções passam em 80/10 e só o robô sai em 85/10. Não requer novas observações nem os arquivos individuais de Monte Carlo.
+
+As análises são exploratórias. D indica a síntese distributiva e I a ideal relativa. Em AIP_I, cada participante contribui com um vetor de prioridades finais normalizado para soma um. Em AIP_I_bruto, calcula-se primeiro a média dos escores brutos e só então se normaliza o resultado. A rotina confere a identidade algébrica em cada corte e compara a AIP ideal com o cálculo por autovetor em 109 sorteios por corte.
+
+| Arquivo em `dados/` | Conteúdo |
+| --- | --- |
+| pares_coeficientes.csv | Pesos AHP e coeficientes equivalentes em frações. Parcelas da margem manual menos mecânico em pontos percentuais, com entradas fixas. |
+| pares_cruzamento.csv | Contagens por sentido de inversão, frequência percentual por variante e teste da média dos escores ideais brutos. |
+| pares_pareamento.csv | Tabela de ocorrência conjunta de inversões sob AIJ, nos mesmos sorteios. |
+| pares_sentidos.csv | Sentido de cada inversão nos dois modos. Estável indica que a ordem interna do par foi preservada. |
+| pares_contrastes.csv | Diferença distributiva menos ideal com AIJ, erro padrão de Monte Carlo pareado e diferença dos contrastes AIJ menos AIP, em pontos percentuais. |
+| pares_maximos.csv | Frequência de perda de máximos de utilidade e inversões em cada grupo com AIJ. |
+| pares_isolamento.csv | Testes de atualização isolada do custo e do dano na síntese ideal com AIJ. |
+| pares_margem_minima.csv | Inversões sob AIJ com margens absolutas estritamente superiores ao limite nos dois cortes. O denominador permanece 10.843. |
+
+O corpo do artigo apresenta as decisões de modelagem e os principais contrastes. Os apêndices A a C reúnem julgamentos, cenário químico, perfis e limiares locais. D detalha as inversões de M2 e E descreve os procedimentos secundários. F a H apresentam consistência, hierarquia, comparações e filtros. I e J reúnem os registros de campo e as premissas operacionais e econômicas.
