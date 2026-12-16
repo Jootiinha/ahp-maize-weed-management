@@ -1,6 +1,6 @@
 # Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo
 
-Suplemento computacional `AHP-Conciso-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
+Suplemento computacional `AHP-Graficos-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
 
 ## Unidade e origem das entradas
 
@@ -73,11 +73,14 @@ python pareamento_ahp.py --saida dados
 python contrastes_m2.py --saida dados
 python verificar_estudo.py
 python figuras.py
+python graficos_ahp.py
 ```
 
 Com os dados do pacote, execute `python verificar_estudo.py` para conferir as tabelas. Para regenerar apenas as quatro análises de estabilidade, execute `python robustez.py --saida dados` antes da verificação. O comando usa o amostrador de `modelo.py`, a semente 42 e 100.000 iterações no cenário principal. Os arquivos individuais de Monte Carlo são dispensáveis para esse comando.
 
-O script de auditoria verifica o prefixo, os escores, o líder, o número de registros e duplicações. Não use a opção `-O` do Python, que desativa as asserções. A execução de 10 mil é um prefixo da de 100 mil. Para redesenhar os gráficos a partir dos resumos existentes, basta executar `python figuras.py`.
+O script de auditoria verifica o prefixo, os escores, o líder, o número de registros e duplicações. Não use a opção `-O` do Python, que desativa as asserções. A execução de 10 mil é um prefixo da de 100 mil.
+
+O comando `python figuras.py` redesenha os gráficos do apêndice e do suplemento. Para gerar as Figuras 3 a 5 do artigo em PDF e PNG, execute `python graficos_ahp.py`. O script calcula as faixas de liderança de Q08 com os coeficientes de `ahp_painel.json` e agrupa as vitórias por conjunto elegível a partir de `transicoes_m2.csv`. Para a dispersão, recria os 100.000 sorteios com a semente 42, seleciona os 10.843 pares em que apenas o robô sai e confere as inversões com `pares_cruzamento.csv`. Os arquivos individuais de Monte Carlo são dispensáveis.
 
 ## Leitura dos resultados
 

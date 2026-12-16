@@ -9,7 +9,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{dblfloatfix}
 \geometry{margin=2cm}
-\linespread{1.20}
+\linespread{1.10}
 \setlength{\columnsep}{.65cm}
 \setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
 \setlength{\dbltextfloatsep}{10pt plus 3pt minus 2pt}
@@ -273,7 +273,7 @@ Se $B_i$ soma as parcelas externas a C3, a prioridade de cada opção é uma fun
 \begin{equation}\label{eq:limiar}
 p_i(q)=B_i+w_{C3}[q\,l_{ic}+(1-q)l_{id}],
 \end{equation}
-em que $c$ indica controle e $d$, dano. Igualaram-se as funções aos pares em cada corte e conferiu-se a liderança nos intervalos entre interseções. Um empate abaixo do primeiro lugar não define mudança de líder.
+em que $c$ indica controle e $d$, dano. Igualaram-se as funções aos pares em cada corte e conferiu-se a liderança nos intervalos entre interseções. No modo ideal, usou-se o escore bruto $h_i$ nessa equação. Dividir todos os escores pela mesma soma preserva os pontos de empate.
 
 \subsection{Registros de campo e verificação}
 Contaram-se as limpezas que combinaram pouco mato e ausência de dano visível. A comparação com as prioridades agronômicas é descritiva. A ficha não determinou pesos, taxas de controle ou elegibilidade.
@@ -316,7 +316,14 @@ A liderança calculada para João e Henrique coincide com a do grupo nas três r
 
 Em Q07, a razão coletiva entre capacidade e trabalho é $\sqrt[3]{5}$. Com os dois indicadores, a capacidade recebe 63,10\% de C2 e o trabalho, 36,90\%. A parcela global do trabalho equivale a 9,09\% do total.
 
-\textbf{Quanto importa o controle dentro de C3?} Com os demais pesos fixos, o valor coletivo de Q08, 59,05\%, situa-se entre dois limiares de liderança de M2 distributivo. Em 80/10, o robô cede o primeiro lugar ao mecânico quando $q$ supera 49,09\%. Em 85/10, o manual cede o primeiro lugar ao mecânico quando $q$ supera 80,23\% (equação~\eqref{eq:limiar}, limites arredondados). O painel suplementar permite variar essa preferência sem modificar a eficácia de qualquer manejo.
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\linewidth]{lideranca_q08.pdf}
+\caption{Manejo com maior prioridade em M2 conforme o peso do controle em C3, com AIJ e desempenhos fixos. Os triângulos indicam o peso do grupo. Os limites entre faixas são empates na liderança, com valores arredondados.}\label{fig:q08}
+\end{figure*}
+
+\textbf{Quanto importa o controle dentro de C3?} Na síntese distributiva, a liderança passa do robô ao mecânico em 49,09\% no filtro 80/10 e do manual ao mecânico em 80,23\% no filtro 85/10 (equação~\eqref{eq:limiar}).
+
+Na síntese ideal em 80/10, o manual lidera apenas entre 51,62\% e 64,28\% (Figura~\ref{fig:q08}). O peso do grupo, 59,05\%, cai nessa faixa. Em 85/10, o manual lidera até o empate em 73,21\%.
 
 \subsection{Efeito da síntese sobre a ordem dos manejos}\label{sec:inversao}
 Com entradas fixas, os manejos manual e mecânico têm controle de 90\%. O robô atinge exatamente os 80\% exigidos no primeiro corte e o mecânico atinge o teto de dano de 10\%. Ao elevar o mínimo de controle a 85\%, apenas o robô sai. Se as notas iniciais forem preservadas, a ordem dos dois remanescentes se mantém.
@@ -379,7 +386,14 @@ AIP & Ideal & 1.198 & 2 & 1.200 & 11,07\\\bottomrule
 \par\smallskip\footnotesize AIJ agrega julgamentos. AIP agrega prioridades finais de soma unitária por participante. Fonte: simulação com semente 42.
 \end{table}
 
-Com AIJ (Tabela~\ref{tab:pareamento}), os dois modos inverteram a ordem em 1.030 casos, com 1.019 inversões no mesmo sentido e 11 em sentidos opostos. Só a distributiva inverteu em 3.573 casos e só a ideal em um. Nos 6.239 restantes, cada modo preservou a ordem inicial do par, o que admite líderes diferentes entre modos.
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\linewidth]{margens_pareadas.pdf}
+\caption{Margem do manual sobre o mecânico em pontos percentuais de prioridade, em M2 com AIJ. Cada ponto representa um dos 10.843 sorteios, antes e depois da exclusão do robô. Valores positivos favorecem o manual. As áreas sombreadas indicam inversões do par. O detalhe em (b) amplia a região próxima ao zero.}\label{fig:margens_pareadas}
+\end{figure*}
+
+A Figura~\ref{fig:margens_pareadas} mostra que a maioria das inversões favoreceu o manual. Na síntese ideal, 9,41\% dos sorteios passaram a favorecer o manual e 0,10\% o mecânico. Nas 11 inversões em favor do mecânico, a margem absoluta ficou abaixo de 0,24 ponto percentual em ambos os cortes.
+
+Com AIJ, os dois modos inverteram a ordem em 1.030 casos, dos quais 11 em sentidos opostos. Só a distributiva inverteu em 3.573 e só a ideal em um (Tabela~\ref{tab:pareamento}).
 
 A diferença pareada foi de 32,94 pontos percentuais, com erro padrão de Monte Carlo de 0,45 ponto. Essa medida expressa a precisão numérica do contraste sob as distribuições adotadas. Os sorteios não são repetições de campo.
 
@@ -407,21 +421,24 @@ Com AIP, a diferença entre modos caiu para 27,37 pontos. A frequência de inver
 
 Ao exigir margem superior a um ponto nos dois cortes, as inversões com AIJ ainda ocorreram em 23,70\% dos sorteios na distributiva e 1,28\% na ideal. O contraste persiste, embora parte das inversões envolva prioridades próximas. A Tabela~\ref{tab:tolerancias} apresenta os demais limites.
 
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\linewidth]{lideranca_elegiveis.pdf}
+\caption{Frequência de liderança em M2 distributivo com AIJ e recálculo após o filtro 80/10. Cada linha usa o número de sorteios do conjunto indicado. O total reúne os quatro conjuntos sem sobreposição. Diferenças de soma decorrem do arredondamento.}\label{fig:elegiveis}
+\end{figure*}
+
 \subsection{Implicações para a decisão na propriedade}
 \textbf{Quanto pesa o trabalho familiar?} Com entradas fixas em 80/10, a inclusão do trabalho segundo Q07 levou o robô ao primeiro lugar nos dois modos. Ele obteve 34,13\% na distributiva e 34,23\% na ideal. Com a redistribuição proporcional, o robô liderou apenas na distributiva.
 
 Nas três formas de representar C2, a síntese distributiva teve mais inversões do par. A diferença entre modos variou de 21,22 a 32,94 pontos (Tabela~\ref{tab:hierarquia}). A direção do contraste persistiu, embora o líder em 80/10 dependesse da hierarquia.
 
-\newpage
 A mão de obra pode ter valor além da despesa se a família precisar de pessoas para outras tarefas na mesma janela de manejo. Uma cobertura dos seis hectares demanda 18 horas de trator, 48 de equipe manual ou 72 de robô sob supervisão integral.
 
 \textbf{Quanto vale reduzir o dano?} Em 80/10, os líderes de referência persistiram com $\beta=0{,}9$ e $1{,}1$. Com $\beta=0{,}5$, o trator liderou nos dois modos. Com $\beta=1{,}5$, o robô liderou em ambos. Os expoentes expressam hipóteses dos autores sobre a intensidade da preferência.
 
 O controle de 80\% do robô fica no limite de admissão. Nas distribuições adotadas, ele é a moda da triangular de controle, mas apenas um terço da massa está acima desse limite. O trator enfrenta uma restrição diferente, pois seu dano de referência coincide com o teto.
 
-Essa assimetria ajuda a interpretar por que o manual liderou em 69,06\% dos 100.000 sorteios de M2 distributivo em 80/10. Entre os 19.423 sorteios em que as três opções passaram pelo filtro, o mecânico liderou em 70,57\%. Frequência de liderança e desempenho entre concorrentes elegíveis respondem a perguntas distintas (suplemento, seção S6).
+O manual liderou em 69,06\% dos 100.000 sorteios, mas em 27.802 era a única opção elegível (Figura~\ref{fig:elegiveis}). Entre os 19.423 sorteios com os três manejos disponíveis, o mecânico liderou em 70,57\%. A frequência global reflete tanto a elegibilidade quanto a posição entre os concorrentes.
 
-\newpage
 \textbf{Limites da comparação.} Em três das quatro limpezas robóticas não houve dano visível. Apenas uma também deixou pouco mato (Tabela~\ref{tab:campoc3}). A ficha não permite verificar os 80\% de controle ou os 3\% de dano. A participação do desenvolvedor e a relação de trabalho podem influenciar julgamentos e relatos.
 
 Ao comparar as alternativas em Lorena, a família pode primeiro verificar se há tempo e pessoas para completar os seis hectares. Se esse prazo for obrigatório, convém tratá-lo como condição de elegibilidade. A duração da janela local de manejo não foi registrada.
@@ -440,7 +457,7 @@ As frequências dependem das distribuições e do recorte de elegibilidade. Oito
 \textbf{Conflito de interesses.} O primeiro autor é proprietário da fazenda e desenvolvedor do protótipo. A análise sem seu julgamento examina a influência dessa preferência na classificação. Permanecem possíveis vieses de seleção e medição.\par
 \textbf{Participação e identificação.} O primeiro autor confirma que as autorizações assinadas por João, Luiz e Henrique permitem a participação no estudo e a divulgação de seus nomes. Não foi informado parecer ou dispensa institucional.\par
 \textbf{Contribuições.} O primeiro autor desenvolveu o protótipo e participou da avaliação em campo. A segunda autora orientou o estudo.\par
-\textbf{Dados e código.} O pacote \texttt{AHP-Conciso-2026-12-15} reúne o suplemento, os registros, os scripts e o painel de Q08. O README descreve a reprodução. Repositório indicado pelos autores em \url{https://github.com/Jootiinha/ahp-maize-weed-management}.\par
+\textbf{Dados e código.} O pacote \texttt{AHP-Graficos-2026-12-15} reúne o suplemento, os registros, os scripts e o painel de Q08. O README descreve a reprodução. Repositório indicado pelos autores em \url{https://github.com/Jootiinha/ahp-maize-weed-management}.\par
 \textbf{Ferramentas de IA.} Utilizou-se ChatGPT/Codex como apoio à organização, redação, geração de código e verificação computacional.\par\endgroup
 
 \appendix
