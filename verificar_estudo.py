@@ -325,6 +325,42 @@ def verificar_pareamento_ahp():
             np.testing.assert_allclose(margem, 100 * (ref.Manual - ref["Mecânico"]), atol=1e-12, rtol=0)
 
 
+def verificar_contrastes_m2():
+    # Confrontar as contagens por evento com as transições de liderança.
+    transicoes = ler("m2_liderancas")
+    eventos = ler("m2_eventos").set_index(["modo", "evento"])
+    sens = ler("m2_sensibilidade").set_index("teste")
+    fixos = ler("m2_fixos").set_index(["teste", "modo"])
+    assert sens.loc["remocao_hipotetica_80", "n"] == 19423
+    assert sens.drop("remocao_hipotetica_80").n.eq(10843).all()
+    np.testing.assert_allclose(sens.contraste_pp, sens.D_pct - sens.I_pct)
+    np.testing.assert_allclose(fixos[["manual80", "trator80", "robo80"]].sum(axis=1), 100)
+    np.testing.assert_allclose(fixos[["manual85", "trator85"]].sum(axis=1), 100)
+    for modo, total, inv in [("D", 4866, 4603), ("I", 1780, 1031)]:
+        recorte = transicoes[transicoes.modo == modo]
+        freq = eventos.loc[modo]
+        assert recorte.n.sum() == 10843
+        assert recorte.inversoes.sum() == freq.loc["inversao_par", "n"] == inv
+        assert recorte.loc[recorte.antes != recorte.depois, "n"].sum() == total
+        assert freq.loc["troca_lider_total", "n"] == total
+        excluidos = recorte.loc[recorte.antes == "robo", "n"].sum()
+        assert excluidos == freq.loc["lider_excluido", "n"]
+        assert total - excluidos == freq.loc["troca_entre_remanescentes", "n"]
+        np.testing.assert_allclose(freq.pct, 100 * freq.n / 10843)
+        np.testing.assert_allclose(sens[modo + "_pct"], 100 * sens[modo + "_n"] / sens.n)
+        assert sens.loc["referencia", modo + "_n"] == inv
+        assert fixos.loc[("Q07", modo), "lider80"] == "robo"
+        for teste, coluna in [("referencia", 0), ("Q07", 1), ("proporcional", 2)]:
+            esperado = ([4603, 3727, 2862] if modo == "D" else [1031, 984, 561])[coluna]
+            assert sens.loc[teste, modo + "_n"] == esperado
+    np.testing.assert_allclose(ler("m2_limiares_dano").beta,
+                               [1.375, .720, 1.318], atol=.0005, rtol=0)
+    geo = ler("m2_geometrica").set_index("corte")
+    np.testing.assert_allclose(geo.sum(axis=1), 1)
+    np.testing.assert_allclose(geo.loc[80, "manual"] / geo.loc[80, "trator"],
+                               geo.loc[85, "manual"] / geo.loc[85, "trator"])
+
+
 if __name__ == "__main__":
     verificar_campo()
     verificar_referencia()
@@ -333,4 +369,5 @@ if __name__ == "__main__":
     verificar_cortes_pareados()
     verificar_sintese_ahp()
     verificar_pareamento_ahp()
-    print("Ficha, C3, unidade física, filtros, robustez, síntese AHP, pareamento e painel conferidos.")
+    verificar_contrastes_m2()
+    print("Ficha, C3, unidade física, filtros, robustez, síntese AHP, pareamento, contrastes de M2 e painel conferidos.")

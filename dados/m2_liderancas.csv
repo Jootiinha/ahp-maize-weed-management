@@ -1,0 +1,13 @@
+modo,antes,depois,n,inversoes
+D,manual,manual,2323,0
+D,manual,trator,0,0
+D,trator,manual,4127,4127
+D,trator,trator,3654,0
+D,robo,manual,508,476
+D,robo,trator,231,0
+I,manual,manual,4722,0
+I,manual,trator,10,10
+I,trator,manual,527,527
+I,trator,trator,4341,0
+I,robo,manual,741,493
+I,robo,trator,502,1

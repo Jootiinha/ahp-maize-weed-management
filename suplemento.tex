@@ -1,0 +1,587 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
+\usepackage{amsmath,booktabs,graphicx,geometry,hyperref,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{dblfloatfix}
+\geometry{margin=1.8cm}
+\setlength{\columnsep}{.65cm}
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\dbltopfraction}{.92}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.70}
+\renewcommand{\dblfloatpagefraction}{.70}
+\hypersetup{hidelinks,pdftitle={Suplemento | Síntese do AHP no manejo de plantas daninhas no milho},pdfauthor={João Carlos Romero Monteiro; Cecilia Toledo Hernandez}}
+\graphicspath{{figuras/}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\captionsetup{hypcap=false}
+\raggedbottom
+\begin{center}
+{\large\bfseries Material suplementar}\\[6pt]
+{\Large Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo\par}
+\medskip João Carlos Romero Monteiro \quad Cecilia Toledo Hernandez\\[3pt]
+\texttt{AHP-Conciso-2026-12-15} \quad Dezembro de 2026
+\end{center}
+
+\section{Como reproduzir os contrastes de M2}
+A1 é o manejo manual, A2 o mecânico e A4 o robótico. O cenário ampliado inclui A3, uma hipótese química. A referência combina julgamentos por média geométrica (AIJ) e usa razões de utilidades (M2). O filtro 80/10 requer pelo menos 80\% de controle e no máximo 10\% de dano. Em 85/10, o controle mínimo sobe a 85\%.
+
+O pacote contém os dados e scripts. O comando \texttt{python contrastes\_m2.py} reproduz os testes desta seção e exporta seis CSVs. A rotina usa os sorteios do artigo, calcula pesos por iteração de potência e confere amostras contra o autovetor da rotina original.
+
+\subsection{Efeito da seleção e da perturbação dos julgamentos}
+As três opções passaram em 80/10 em 19.423 dos 100.000 sorteios. Em 10.843, apenas o robô saiu ao elevar o corte. A Tabela~\ref{tab:controle} separa a influência das perturbações daquela associada à seleção do recorte.
+
+\begin{center}\begin{minipage}{.92\linewidth}\centering\small
+\captionof{table}{Inversões do par manual e mecânico com AIJ em M2. A diferença em pontos percentuais usa valores sem arredondamento.}\label{tab:controle}
+\begin{tabular}{lrrrr}\toprule
+Condição & Sorteios & Distributiva (\%) & Ideal (\%) & Diferença\\\midrule
+Referência pareada & 10.843 & 42,45 & 9,51 & 32,94\\
+Julgamentos originais fixos & 10.843 & 42,76 & 9,80 & 32,95\\
+Retirada hipotética em 80/10 & 19.423 & 42,37 & 9,04 & 33,33\\\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+Com julgamentos fixos, os desempenhos continuam variando. Na última linha, retirou-se o robô sempre que as três opções passaram em 80/10, sem exigir que A1 e A2 passassem em 85/10. Essa retirada é hipotética.
+
+Sob as distribuições independentes do artigo, os controles de A1 e A2 devem atingir 85\%, o do robô deve ficar entre 80\% e 85\% (limite superior aberto) e o dano de A2 não pode exceder 10\%. Os outros dois danos já atendem ao teto. A probabilidade do recorte é
+\[
+(1-25/180)^2(1/3-25/300)(7/12)\simeq 0{,}108137.
+\]
+O valor simulado de 10,843\% é compatível com o cálculo de 10,814\%. A conferência diz respeito à implementação das distribuições.
+
+\subsection{Síntese geométrica entre indicadores}
+Para distinguir a média geométrica entre pessoas da agregação entre indicadores, conservaram-se os pesos $g_j$ da AIJ e substituiu-se a soma ponderada por um produto \citep{krejci2018}. Para $u_{ij}>0$ e um denominador comum $b_j$ por indicador, tem-se
+\begin{equation}
+G_i=\prod_j (u_{ij}/b_j)^{g_j},\qquad
+\frac{G_1}{G_2}=\prod_j\left(\frac{u_{1j}}{u_{2j}}\right)^{g_j}.
+\end{equation}
+A soma e o máximo produzem a mesma razão. Com pesos e utilidades do par constantes, a retirada de A4 também preserva essa razão. Verificou-se a identidade em escala logarítmica com tolerância absoluta de $10^{-12}$ nos 10.843 sorteios. Não houve inversões do par por construção.
+
+Com entradas fixas, a normalização dos produtos pela soma deu 36,21\% ao manual, 30,25\% ao mecânico e 33,53\% ao robô em 80/10. Em 85/10, o manual recebeu 54,48\% e o mecânico, 45,52\%. Esse teste altera a compensação entre indicadores e não identifica a regra preferida pela família.
+
+\clearpage
+\section{Mudança do vencedor e verificações numéricas}
+\subsection{Transições em 10.843 sorteios}
+A Tabela~\ref{tab:transicoes} detalha o recorte de M2 com AIJ. A mudança de vencedor é obrigatória se A4 era líder. Quando A1 ou A2 liderava, a troca depende da inversão do par.
+
+\begin{center}\begin{minipage}{.88\linewidth}\centering\small
+\captionof{table}{Liderança inicial e final. A coluna de inversões conta os casos da própria linha em que manual e mecânico trocaram de ordem.}\label{tab:transicoes}
+\begin{tabular}{llrrrr}\toprule
+& &\multicolumn{2}{c}{Distributiva}&\multicolumn{2}{c}{Ideal}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+80/10 & 85/10 & Casos & Inversões & Casos & Inversões\\\midrule
+Manual & Manual & 2.323 & 0 & 4.722 & 0\\
+Manual & Mecânico & 0 & 0 & 10 & 10\\
+Mecânico & Manual & 4.127 & 4.127 & 527 & 527\\
+Mecânico & Mecânico & 3.654 & 0 & 4.341 & 0\\
+Robô & Manual & 508 & 476 & 741 & 493\\
+Robô & Mecânico & 231 & 0 & 502 & 1\\\midrule
+Total & & 10.843 & 4.603 & 10.843 & 1.031\\\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+Nos 7.151 sorteios em que ambas as sínteses partiram do mesmo líder convencional, a ordem mudou em 1.335 casos na distributiva e 520 na ideal. Esse subconjunto foi selecionado pela classificação inicial dos dois modos.
+
+\subsection{Verificação computacional}
+Com semente 42, cada sorteio alimenta 12 combinações de cenário, transformação e filtro. A execução de 10.000 iterações coincide com o início da de 100.000. A auditoria verificou os 1.200.000 registros da maior e a identidade do prefixo.
+
+Conferiu-se a normalização direta de M2 contra o autovetor a cada cem sorteios, com e sem filtro, em 2.000 verificações.
+
+A conferência da análise pareada comparou as prioridades de M2 por razões diretas e por autovetor em ambos os cortes para cada sorteio do recorte. Para a submatriz de ordem três, verificaram-se os resultados em mil sorteios espaçados.
+
+Em 109 sorteios espaçados do recorte pareado, nos dois cortes, conferiu-se a AIP pela média das sínteses individuais por autovetor, com normalização prévia de cada vetor no modo ideal. Verificou-se a identidade da equação de coeficientes equivalentes do artigo nos dois cortes com entradas fixas e em todo o recorte com AIJ, com tolerância absoluta de $10^{-12}$.
+
+\subsection{Inversões com a síntese distributiva}
+\begin{center}\begin{minipage}{.72\linewidth}\centering\small
+\captionof{table}{Inversões do par na síntese distributiva nos 10.843 sorteios em que somente o robô saiu ao passar de 80/10 para 85/10. A seta indica qual manejo passou à frente.}\label{tab:pares}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Regra & A2$\to$A1 & A1$\to$A2 & Total & \%\\\midrule
+M1 & 855 & 266 & 1.121 & 10,34\\
+M2 & 4.603 & 0 & 4.603 & 42,45\\
+M3 & 1.924 & 1.108 & 3.032 & 27,96\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize A1 indica manual e A2, mecânico. Cada linha usa os mesmos sorteios. Fonte: simulação dos autores.
+\end{minipage}\end{center}
+M1 e M3 apresentaram inversões nos dois sentidos. Na referência distributiva de M2, o manual ultrapassou o mecânico em todas as inversões do par (Tabela~\ref{tab:pares}).
+
+\subsection{Empates e pontos de transição}
+\textbf{Inversão entre manejos.} Manteve-se o teto de dano em 10\% e elevou-se o controle mínimo de 80\% para 85\%. Comparou-se a ordem entre A1 e A2 antes e depois da exclusão de A4. O corte de 80,01\% serviu apenas para verificar a fronteira numérica.
+Para avaliar o papel dos empates entre A1 e A2, alterou-se apenas o custo manual para R\$~450,01/ha ou apenas seu controle para 89,9\%. Em cada teste, manteve-se a alteração nos dois cortes. Essas variações servem como testes numéricos.
+Para a escala $d^{-\beta}$, buscaram-se por bisseção as mudanças de vencedor entre 0,5 e 1 e entre 1 e 1,5. Em cada transição, conferiu-se o empate dos primeiros colocados a $10^{-12}$ de tolerância. O arquivo \texttt{m2\_limiares\_dano.csv} contém os expoentes.
+
+\clearpage
+\section{Cenário ampliado com manejo químico hipotético}\label{sec:quimico}
+\subsection{Hipóteses para A3 e Q09}
+A propriedade não adota o manejo químico. No cenário ampliado, o custo de insumo de R\$~49,09/ha provém de \citet{bergamin2026}, com base em notas fiscais da safra 2025/26 e data-base de 23/07/2026.
+
+Acrescentaram-se R\$~100/ha de máquina e R\$~40/ha de trabalho. Esses valores e os demais indicadores de A3 são hipóteses comparativas. O preço comercial não comprova controle local do cipó nem fundamenta recomendação de aplicação.
+
+Para A3 usam-se R\$~189,09/ha, 1~ha/h, 2~h-pessoa/ha, 90\% de controle, 3\% de dano, 216~MJ/ha e 1,2~kg de ingrediente ativo por hectare. As demais opções têm massa de ingrediente ativo nula. O custo é multiplicado por $T(0{,}8;1;1{,}3)$, o controle segue $T(75;90;98)$ e o dano, $T(1;3;8)$.
+
+Esse cenário é um exercício de comparação. O custo total e o controle local do cipó carecem de dados da propriedade. O resultado não fundamenta recomendação de aplicação.
+
+Em Q09, as razões entre energia e ingrediente ativo foram $1/3$ para João, $1/5$ para Luiz e $1/3$ para Henrique. Em C4, a agregação destinou 21,94\% à energia e 78,06\% ao ingrediente ativo. Esse cenário altera ao mesmo tempo as opções e a estrutura de C4.
+
+\noindent\begin{minipage}{.37\linewidth}
+\centering\small\setlength{\tabcolsep}{5pt}
+\captionof{table}{Prioridades determinísticas sem filtro (\%), grupo, cenário ampliado.}\label{tab:ranka}
+\begin{tabular}{lrrr}\toprule
+Alternativa&M1&M2&M3\\\midrule
+Manual&22,41&20,55&21,79\\
+Mecânico&21,64&20,08&19,03\\
+Químico&\textbf{38,15}&\textbf{38,65}&\textbf{45,85}\\
+Robô&17,80&20,72&13,33\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}{.59\linewidth}\small
+A alternativa química lidera na Tabela~\ref{tab:ranka}. Apresenta o menor custo, a maior capacidade e empate no maior controle e menor dano. Custo, capacidade e desempenho agronômico concentram 92,43\% do peso.
+
+Sem filtro, o químico liderou em 99,437\%, 100\% e 99,409\% das iterações em M1, M2 e M3. Com filtro, liderou em 91,611\%, 92,766\% e 83,386\% (Figura~\ref{fig:mcampliado}).
+\par
+\end{minipage}
+\begin{center}\begin{minipage}{.83\linewidth}
+\centering\includegraphics[width=\linewidth]{lideranca_ampliado.pdf}
+\captionof{figure}{Frequências de liderança em 100.000 iterações por modelo no cenário ampliado. O químico é hipotético. Fonte: simulação.}\label{fig:mcampliado}
+\end{minipage}\end{center}
+
+\clearpage
+\section{Procedimentos das análises complementares}\label{sec:procedimentos}
+\subsection{Regras de pontuação}
+\textbf{M1 -- Comparações discretas.} Usam-se as utilidades de M2, exceto nos recursos, para os quais $u=9^{-r/\max(1,r_{\max})}$.
+
+O posto $r$ começa em zero e aumenta a cada valor distinto em ordem crescente.
+
+Em empate completo, a matriz contém apenas uns.
+
+Para $u_i>u_j$, eleva-se $u_i/u_j$ a $\alpha=\min\{1,\ln 9/\ln(u_{\max}/u_{\min})\}$, arredonda-se ao inteiro mais próximo e limita-se a 2--9. Usam-se recíprocos na ordem inversa e 1 em empates.
+
+O autovetor principal normalizado fornece as prioridades locais. A intensidade mínima de 2 é uma escolha deste modelo. Diferenças arbitrariamente pequenas podem mudar a pontuação.
+
+\textbf{M2 -- Razões contínuas.} O cálculo segue o artigo. Para a massa de ingrediente ativo, $u(x)=1/(1+x/k)$ com $k=0{,}5$~kg i.a./ha. Para energia, $k=36$~MJ/ha.
+
+\textbf{M3 -- Modelo híbrido.} Mantêm-se os pesos AHP. Cada indicador orientado $y$ usa $y=x$ para benefícios e $y=-x$ para custos. Para valores distintos, a utilidade é
+\begin{equation}
+v_i=0{,}1+0{,}9\frac{y_i-y_{\min}}{y_{\max}-y_{\min}},
+\end{equation}
+com $l_i=v_i/\sum_j v_j$. Quando todos os valores coincidem, atribuem-se prioridades iguais. O piso de 0,1 limita a razão entre extremos a dez. Em M3, não há matriz de comparação de alternativas nem RC local.
+
+\subsection{Entradas fixas, escalas e simulação}
+Em M2, decompôs-se a diferença entre robô e mecânico em parcelas de $100g_j(l_{4j}-l_{2j})$ pontos percentuais. Buscou-se por bisseção o dano que iguala suas prioridades entre 1\% e 4\%, mantendo as demais entradas fixas.
+
+Com controle e dano fixos, variou-se o tempo operacional entre 8 e 12~h/ha, atualizando capacidade, trabalho, energia e custo. Em seguida, com 12~h/ha de operação, variou-se só a supervisão remunerada entre zero e 12~h/ha, alterando apenas o custo na pontuação.
+
+Em M1, testou-se igualar ao custo mecânico os custos que dele diferem em até 1\%. Nas três regras, variou-se também o custo do robô um centavo acima e abaixo de R\$~450/ha para observar o efeito de diferenças pequenas.
+
+Em M3, apenas para controle, substituíram-se os extremos observados por 60\% e 98\%, limites das distribuições no cenário principal. Mantiveram-se o piso e a normalização. Os parâmetros desses testes são ilustrativos.
+
+Nas primeiras 10.000 iterações sem filtro, variaram-se os julgamentos, os desempenhos ou ambos. Nos mesmos 100.000 sorteios do cenário principal, compararam-se elegibilidade e liderança sob cinco pares de limites.
+
+\subsection{Manutenção ou recálculo das notas em 80/10}
+\textbf{Direção das trocas.} Com o filtro fixo em 80/10, comparou-se em M2 o líder obtido com notas preservadas ao líder após o recálculo. Para cada par elegível, mediu-se a contribuição média do indicador $j$ para a margem do manual sobre o concorrente $b$.
+
+Se $S_b$ reúne os sorteios em que somente A1 e $b$ são elegíveis, a margem parcial em pontos percentuais sob a regra $r$ é
+\begin{equation}
+\bar D^{(r)}_{jb}=\frac{100}{|S_b|}\sum_{s\in S_b}
+g_{js}\bigl(l^{(r)}_{1js}-l^{(r)}_{bjs}\bigr).
+\end{equation}
+A soma sobre os indicadores dá a margem média. Incluíram-se todos os sorteios do par, mesmo quando o vencedor permaneceu o mesmo.
+
+Repetiu-se a decomposição apenas para os casos de A1 e A2 com mudança de vencedor. Essa seleção condiciona a análise ao próprio resultado.
+
+\subsection{Energia e dispersão}
+Retirou-se C4 e recalcularam-se os pesos de C1 a C3 pela submatriz. Em M2, testou-se também dividir os pesos restantes por $1-w_{C4}$. A recarga continuou no custo. Mantendo C4, variou-se a escala de energia de 36 para 18 e 72~MJ/ha.
+
+Para reduzir a dispersão de controle e dano, substituiu-se cada valor $x_s$ por $x_0+0{,}5(x_s-x_0)$ em M2, sendo $x_0$ a referência. Conferiu-se a elegibilidade a cada sorteio, mantendo os demais indicadores, julgamentos e $k=36$~MJ/ha.
+
+\clearpage
+\section{Preferências e variações locais}\label{sec:suplemento}
+\small
+\subsection{Consistência e divergência de preferências}
+\begin{center}\begin{minipage}{.58\linewidth}
+\centering\small
+\captionof{table}{RC (\%) da matriz de critérios com C4, por composição do grupo. Excluir um participante mantém os julgamentos dos outros dois.}\label{tab:rc}
+\begin{tabular}{lr}\toprule
+Perfil&RC (\%)\\\midrule
+Grupo completo&0,07\\Sem João&0,15\\Sem Luiz&0,20\\Sem Henrique&0,01\\\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+Na referência determinística, a maior RC local de M1 foi 4,62\% no principal e 2,25\% no ampliado. A Tabela~\ref{tab:rc} mostra a RC por composição do grupo. A tabela de pesos do artigo mostra como perfis coerentes podem atribuir importâncias distintas ao mesmo indicador.
+
+Nas 100.000 matrizes coletivas perturbadas, a RC média foi 0,250\%, o percentil 95 foi 0,650\% e o máximo, 2,650\%. Nenhuma ultrapassou 10\%. Em M1, a maior RC local simulada no cenário principal sem filtro foi 4,623\%.
+
+A RC local de M1 examina o efeito da discretização automática. Em M2, a consistência local decorre das razões de utilidades. Em M3, não há matriz local de alternativas. A RC não estabelece a precisão dos indicadores nem calibra a dispersão simulada.
+
+\subsection{Tratamento da mão de obra na hierarquia}
+\noindent\begin{minipage}{.48\linewidth}
+\centering\small
+\captionof{table}{Sensibilidade estrutural da prioridade do robô no cenário principal, sem filtro (\%).}\label{tab:estrut}
+\begin{tabular}{lrrr}\toprule
+Configuração&M1&M2&M3\\\midrule
+Todos os indicadores&26,96&34,13&21,32\\
+Sem trabalho (referência)&25,50&32,50&18,23\\
+Sem C4&27,23&32,90&19,17\\
+Sem trabalho e sem C4&25,63&31,10&15,78\\
+Sem João (referência)&26,33&32,64&20,04\\
+\bottomrule\end{tabular}
+\end{minipage}%
+\hfill\begin{minipage}{.49\linewidth}\centering\small
+\captionof{table}{Tratamento de Q07 e prioridades de M2 distributivo (\%) com entradas fixas e as três opções elegíveis.}\label{tab:trabalho}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule
+Configuração & Manual & Mecânico & Robô\\\midrule
+Trabalho separado & 32,50 & 33,37 & \textbf{34,13}\\
+Redistribuição proporcional & 34,08 & 31,71 & \textbf{34,21}\\
+C2 só na capacidade & 33,08 & \textbf{34,42} & 32,50\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize A mão de obra integra o custo nas três configurações. Fonte: cálculos dos autores.
+\end{minipage}\par
+\smallskip
+A Tabela~\ref{tab:estrut} mostra que concentrar C2 na capacidade reduz a prioridade do robô nas três regras. Em M2, esse tratamento também muda o líder. A Tabela~\ref{tab:trabalho} separa a exclusão do indicador da destinação de seu peso.
+
+Na redistribuição proporcional, a importância total de C2 diminui. O robô ainda lidera, por apenas 0,125 ponto percentual sobre o manual, usando valores sem arredondamento. A exclusão do trabalho separado, por si só, não levou o mecânico ao primeiro lugar.
+
+Na referência, todo o peso de C2 permanece na capacidade, indicador em que o trator se destaca. Essa interpretação da dimensão operacional foi adotada pelos autores. Os julgamentos originais não documentam a ratificação dessa escolha pela equipe.
+
+\subsection{Variações locais sem filtro}
+Em M1, reduzir o custo manual de R\$~450,00 para R\$~449,99/ha leva o manual à frente, com 38,41\% contra 36,16\% do mecânico. Com a faixa de 1\%, os três custos se igualam e o mecânico lidera com 36,54\%.
+
+Quando o custo do robô passa de R\$~449,99 a R\$~450,01/ha, sua prioridade cai de 30,58\% a 25,50\% em M1 e de 31,53\% a 18,23\% em M3. Em M2, a mudança é inferior a 0,001 ponto percentual. O mecânico segue em primeiro nos três casos.
+
+Em M2, o empate entre robô e mecânico ocorre com dano robótico de cerca de 2,25\%. A 2\%, o robô vence por 34,59\% contra 33,83\%. A 2,5\%, o mecânico vence por 34,15\% contra 33,44\%. O limiar depende das demais entradas do modelo.
+
+A precisão do dano importa para a classificação. Se o dano do robô passar de 3\% a 4\%, igualando o manual, a liderança muda em M1. O manual supera o mecânico (38,83\% e 37,74\%). Em M2 e M3, o mecânico segue em primeiro.
+
+Em M3, elevar o controle robótico de 80\% a 89,9\% mantém a prioridade em 18,23\%, pois o robô continua no extremo inferior. Ao igualar os 90\% das demais opções, sua prioridade sobe a 26,82\%.
+
+Com referências fixas de 60\% e 98\%, as prioridades correspondentes são 24,66\%, 26,80\% e 26,82\%. O mecânico mantém a liderança. O contraste ilustra o efeito da normalização discutido por \citet{krishnan2022}.
+
+\subsection{Empate de prioridades e supervisão}
+Em M2, com supervisão integral, robô e mecânico empatam perto de 9,62~h/ha, a R\$~405,51/ha para o robô. Se o percurso permanecer em 12~h/ha, o empate exigiria reduzir a supervisão remunerada para cerca de 5,32~h/ha.
+
+Os pontos de empate mantêm constantes o controle e o dano. Um percurso mais rápido pode alterar ambos. A capacidade de operar com menos supervisão também precisa ser demonstrada.
+
+\clearpage
+\normalsize
+\section{Liderança e elegibilidade no cenário principal}\label{sec:grade}
+\begin{center}\begin{minipage}{.86\linewidth}
+\centering\includegraphics[width=.98\linewidth]{lideranca_principal.pdf}
+\captionof{figure}{Frequências de primeira posição nas 100.000 iterações por transformação no cenário principal, sem filtro (a) e com filtro 80/10 (b). Denominador: todas as 100.000 iterações de cada configuração. Fonte: simulação.}\label{fig:mcprincipal}
+\end{minipage}\end{center}
+Sem filtro, o mecânico liderou em 49,805\%, 61,587\% e 56,858\% das iterações em M1, M2 e M3, respectivamente (Figura~\ref{fig:mcprincipal}). O robô liderou em 0,480\%, 7,899\% e 0,754\%.
+
+Em M1, o manual liderou em 49,715\% dos sorteios. A diferença de 0,090 ponto percentual a favor do mecânico foi menor que o erro padrão de Monte Carlo de 0,315 ponto. Essa execução não permite distinguir com segurança as duas frequências.
+
+Em M2, nas primeiras 10.000 iterações sem filtro, o mecânico venceu em 99,24\% ao variar apenas julgamentos, 62,40\% ao variar apenas desempenhos e 62,15\% ao variar ambos. Nas amplitudes escolhidas, os desempenhos tiveram maior efeito.
+
+\subsection{Agregação e síntese em 80/10}
+A Tabela~\ref{tab:sintese} resume as três configurações comparadas em 100.000 sorteios. O artigo detalha as quatro configurações do recorte pareado, inclusive a AIP ideal.
+\begin{center}\begin{minipage}{.9\linewidth}\centering\small
+\captionof{table}{Lideranças em M2 e divergências de vencedor em relação à AIJ distributiva no corte fixo de 80/10.}\label{tab:sintese}
+\begin{tabular}{lrrrr}\toprule
+Configuração & Manual (\%) & Mecânico (\%) & Robô (\%) & Divergências\\\midrule
+AIJ distributiva & 69,062 & 27,531 & 3,407 & 0\\
+AIJ ideal & 70,153 & 25,614 & 4,233 & 9.332\\
+AIP distributiva & 66,164 & 30,278 & 3,558 & 3.190\\\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+No conjunto de 100.000 sorteios em 80/10, a liderança manual passou de 69,062\% para 70,153\% com a síntese ideal. Apesar da proximidade entre essas frequências, os dois modos apontaram vencedores diferentes em 9.332 casos.
+
+\textbf{Agregação das preferências.} Com a síntese distributiva e entradas fixas, tanto a AIJ quanto a AIP indicaram o mecânico em 80/10 e o manual em 85/10 nas três regras. Nos sorteios de M2, a AIP alterou 3.190 vencedores em 80/10.
+
+\subsection{Elegibilidade e competição entre manejos}
+Com o filtro 80/10, houve 27.802 iterações com apenas o manual, 52.775 com duas opções e 19.423 com as três. A Tabela~\ref{tab:condicional} distingue a vantagem de permanecer elegível da liderança quando há concorrentes.
+
+\begin{center}\begin{minipage}{.94\linewidth}\centering\small
+\captionof{table}{Liderança no cenário principal com filtro 80/10. Cada percentual usa como denominador o número de iterações do respectivo recorte. As linhas se sobrepõem.}\label{tab:condicional}
+\begin{tabular}{llrrrr}\toprule
+Recorte & Alternativa avaliada & Iterações & M1 (\%) & M2 (\%) & M3 (\%)\\\midrule
+Todas & Manual &100.000&70,318&69,062&67,898\\
+Pelo menos duas elegíveis & Manual &72.198&58,89&57,15&55,54\\
+Três elegíveis & Mecânico &19.423&52,56&70,57&56,03\\
+Todas & Robô &100.000&0,510&3,407&0,897\\
+Robô elegível & Robô &33.247&1,53&10,25&2,70\\\bottomrule
+\end{tabular}\end{minipage}\end{center}
+
+O manual manteve a liderança mais frequente com pelo menos um concorrente. Quando os três foram elegíveis, o mecânico liderou mais vezes. Esse recorte seleciona, entre outros fatores, dano mecânico de até 10\% e controle robótico de pelo menos 80\%.
+
+Com os mesmos elegíveis em 80/10, trocar as notas preservadas pelas recalculadas mudou o vencedor em 4.576, 18.261 e 14.284 sorteios de M1, M2 e M3. Em M2, a liderança manual subiu de 50,80\% para 69,06\%.
+\subsection{Variação dos requisitos mínimos}
+\begin{center}\begin{minipage}{.94\linewidth}\centering\small
+\captionof{table}{Elegibilidade e liderança por limites de controle e dano no cenário principal. Cada percentual usa as 100.000 iterações, inclusive aquelas sem opções. As três últimas colunas indicam a frequência de vitória do manual.}\label{tab:limiares}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrrr}\toprule
+&\multicolumn{3}{c}{Elegibilidade (\%)}&\multicolumn{2}{c}{Opções (\%)}&\multicolumn{3}{c}{Vitórias do manual (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Limites (\%) & Manual & Mecânico & Robô & Só manual & Nenhuma & M1 & M2 & M3\\\midrule
+75/10 &100,00&58,37&62,71&15,63&0,00&69,47&60,42&66,78\\
+\textbf{80/10} &100,00&58,37&33,25&27,80&0,00&70,32&69,06&67,90\\
+85/10 &86,16&50,14&8,35&39,41&6,25&64,90&68,73&63,27\\
+80/8 &100,00&29,82&31,14&48,36&0,00&83,35&78,00&82,36\\
+80/12 &100,00&85,15&33,25&9,86&0,00&58,92&63,76&54,42\\\bottomrule
+\end{tabular}\end{minipage}\end{center}
+
+O manual sempre passa em 80/10 porque seu controle simulado é de pelo menos 80\% e seu dano máximo é 8\%. Para o robô, o dano não supera 10\%. A elegibilidade, portanto, depende apenas do controle.
+
+Sob $T(60;80;90)$, a probabilidade de controle robótico de pelo menos 80\% é $(90-80)/(90-60)=1/3$, próxima dos 33,25\% simulados. A forma da distribuição explica por que a moda no limite não garante elegibilidade na metade dos casos.
+
+O manual foi o líder mais frequente nas 15 combinações de limites e pontuação (Tabela~\ref{tab:limiares}). Com controle mínimo de 80\%, elevar o teto de dano de 8\% para 12\% reduziu suas vitórias em M3 de 82,36\% para 54,42\%.
+
+Com o filtro 85/10, nenhuma opção passou em 6.245 iterações. A escolha dos limites exige avaliar as consequências de adiar ou complementar uma intervenção. A simulação não atribui custo a essas decisões.
+
+\subsection{Direção das trocas de liderança em M2}\label{sec:trocas}
+O contraste aqui mantém o corte fixo. Só houve possibilidade de troca nos 52.775 sorteios com duas opções. Com uma, o vencedor é único. Com três, o conjunto usado para pontuar permanece completo nas duas regras.
+
+As 18.261 trocas em M2 representam 18,26\% do total e 34,60\% dos sorteios com duas opções. Todas favoreceram o manual. O mecânico perdeu a liderança em 16.483 casos. Nos outros 1.778, o robô permaneceu elegível e perdeu para o manual (Tabela~\ref{tab:trocas}).
+
+\begin{center}\begin{minipage}{.94\linewidth}
+\centering\small
+\captionof{table}{Direção das trocas de liderança em M2 com filtro 80/10. Cada sorteio entra em uma única linha. As duas regras usam as mesmas opções elegíveis.}\label{tab:trocas}
+\begin{tabular}{lrrrr}
+\toprule
+& & \multicolumn{2}{c}{Vitórias do manual} & \\
+\cmidrule(lr){3-4}
+Opções elegíveis & Sorteios & Notas preservadas & Notas recalculadas & Trocas para o manual\\
+\midrule
+Só manual & 27.802 & 27.802 & 27.802 & 0\\
+Manual e mecânico & 38.951 & 8.643 & 25.126 & 16.483\\
+Manual e robô & 13.824 & 10.166 & 11.944 & 1.778\\
+As três & 19.423 & 4.190 & 4.190 & 0\\
+\midrule
+Total & 100.000 & 50.801 & 69.062 & 18.261\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+A exclusão do robô deixou manual e mecânico frente a frente em 38.951 sorteios. Esse par concentrou 90,3\% de todas as trocas em M2. O denominador aqui inclui todos os casos desse par em 80/10, sem exigir que os três manejos tenham sido elegíveis em um corte anterior.
+
+\begin{center}\begin{minipage}{.62\linewidth}
+\centering\small
+\captionof{table}{Margem média do manual sobre o mecânico em M2, em pontos percentuais, nos 38.951 sorteios em que só esses dois manejos passaram em 80/10.}\label{tab:margens}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Indicador & Preservada & Recalculada\\\midrule
+Custo & $-0{,}002$ & $-0{,}003$\\
+Capacidade & $-9{,}555$ & $-11{,}240$\\
+Controle & $+0{,}001$ & $+0{,}001$\\
+Dano & $+3{,}724$ & $+5{,}833$\\
+Energia & $+3{,}608$ & $+6{,}980$\\
+\midrule
+Saldo médio & $-2{,}225$ & $+1{,}571$\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Valores positivos favorecem o manual. Os saldos usam as parcelas sem arredondamento.
+\end{minipage}\end{center}
+
+Ao sair o robô, que também consome pouca energia direta, o manual recebe uma parcela maior do peso da energia. A contribuição média da energia para a margem manual sobe de 3,61 para 6,98 pontos (Tabela~\ref{tab:margens}).
+
+A contribuição do dano também cresce. Juntas, as duas mudanças superam o aumento da vantagem mecânica em capacidade. A margem média do manual passa de $-2{,}225$ a $+1{,}571$ pontos percentuais.
+
+Nos 16.483 casos em que a liderança passou do mecânico ao manual, a média mudou de $-1{,}968$ para $+2{,}492$ pontos. Selecionar apenas as inversões implica a troca de sinal. Por isso, a Tabela~\ref{tab:margens} inclui os 38.951 sorteios do par.
+
+Quando concorrem apenas manual e robô, o maior deslocamento ocorre na capacidade. Sua contribuição média para o manual sobe de 2,04 para 5,41 pontos. O saldo médio aumenta de 3,20 para 7,07 pontos, já favorável ao manual antes do recálculo.
+
+\subsection{Sensibilidade à energia e à dispersão}\label{sec:energia}
+No cenário principal, C4 representa a energia direta. As bases de cálculo diferem. O manual exclui o metabolismo, o mecânico usa 720~MJ/ha sem composição documentada e o robô usa uma estimativa de recarga.
+
+\begin{center}\begin{minipage}{.94\linewidth}
+\centering\small
+\captionof{table}{Liderança em 100.000 sorteios do cenário principal com filtro 80/10 e recálculo entre elegíveis. Os testes variam uma condição por vez em relação à referência da mesma regra.}\label{tab:energia}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}\toprule
+Regra & Condição & Manual (\%) & Mecânico (\%) & Robô (\%)\\\midrule
+M1 & Referência & \textbf{70,318} & 29,172 & 0,510\\
+M1 & Sem C4, pesos recalculados & \textbf{58,026} & 40,822 & 1,152\\
+\midrule
+M2 & Referência ($k=36$~MJ/ha) & \textbf{69,062} & 27,531 & 3,407\\
+M2 & Sem C4, pesos proporcionais & 44,627 & \textbf{53,227} & 2,146\\
+M2 & Sem C4, pesos recalculados & 44,410 & \textbf{53,489} & 2,101\\
+M2 & Escala $k=18$~MJ/ha & \textbf{70,451} & 26,113 & 3,436\\
+M2 & Escala $k=72$~MJ/ha & \textbf{66,636} & 30,075 & 3,289\\
+M2 & Metade da dispersão de controle e dano & \textbf{79,184} & 18,598 & 2,218\\
+\midrule
+M3 & Referência & \textbf{67,898} & 31,205 & 0,897\\
+M3 & Sem C4, pesos recalculados & \textbf{65,629} & 33,270 & 1,101\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize O custo inclui a recarga em todas as condições. O trabalho permanece contabilizado apenas no custo. Negrito indica o líder mais frequente em cada linha.
+\end{minipage}\end{center}
+
+Sem C4 e com os pesos recalculados, o mecânico liderou em 53,49\% dos sorteios de M2 e o manual em 44,41\%. Em M1 e M3, o manual permaneceu à frente (Tabela~\ref{tab:energia}).
+
+Em M2, manter as proporções entre os demais pesos ao retirar C4 já levou o mecânico à frente (53,227\%). Reestimar os pesos pela submatriz elevou essa frequência para 53,489\%, diferença líquida de 0,262 ponto percentual.
+
+As duas maneiras de retirar C4 produziram vencedores distintos em 674 sorteios. A diferença líquida de frequência desconta as trocas em sentidos opostos. Ao conservar C4 e variar apenas $k$, o manual permaneceu à frente nas duas escalas.
+
+Ao reduzir à metade os desvios de controle e dano, o conjunto elegível permaneceu idêntico em cada sorteio. Ainda assim, o manual passou de 69,06\% para 79,18\% das vitórias em M2, aumento de 10,12 pontos percentuais.
+
+Isso ocorre porque, em 80/10, o dano do mecânico e o controle do robô têm o corte na própria moda. Aproximar os valores da moda preserva o lado do corte em que cada um caiu. Os demais indicadores de elegibilidade já atendiam aos limites.
+
+A concentração alterou as distâncias entre desempenhos e, com elas, as prioridades. A frequência de liderança depende da distribuição adotada mesmo quando a elegibilidade permanece igual. A ficha de campo não permite escolher entre as duas dispersões.
+
+Também cabe distinguir despesa e consumo físico. A recarga entra em C1 pelo valor pago e em C4 pela energia utilizada. Manter ambos faz sentido se a equipe atribui valor à economia de energia além da redução da despesa. A composição do custo do trator é desconhecida.
+
+\subsection{Distribuição dos escores e estabilidade}
+\begin{center}\begin{minipage}{.72\linewidth}
+\centering\includegraphics[width=.98\linewidth]{quantis_sem_filtro.pdf}
+\captionof{figure}{Medianas e percentis 2,5 e 97,5 das prioridades sem filtro. As barras representam a faixa central dos escores em 100.000 sorteios. Fonte: simulação.}\label{fig:quantis}
+\end{minipage}\end{center}
+Sem filtro, as prioridades medianas do robô no cenário principal foram 25,36\%, 30,07\% e 21,58\% em M1, M2 e M3 (Figura~\ref{fig:quantis}). As faixas centrais de 95\% foram 18,40--32,43\%, 25,41--35,89\% e 10,09--32,92\%.
+
+\begin{center}\begin{minipage}{.72\linewidth}
+\centering\includegraphics[width=.98\linewidth]{elegibilidade_estabilidade.pdf}
+\captionof{figure}{(a) Elegibilidade em 80/10 nas 100.000 iterações. (b) Maior diferença absoluta de liderança entre as execuções de 10.000 e 100.000 iterações, por configuração. Fonte: simulação e auditoria dos CSVs.}\label{fig:estabilidade}
+\end{minipage}\end{center}
+Na Figura~\ref{fig:estabilidade}, a diferença máxima foi de 0,756 ponto percentual, para o químico em M3 com filtro no cenário ampliado (82,630\% e 83,386\%). O líder mais frequente permaneceu o mesmo nas 12 configurações.
+
+A estabilidade do líder nas duas execuções com prefixo comum não garante a mesma ordem em amostras independentes, sobretudo no quase empate entre manual e mecânico em M1 sem filtro.
+
+\clearpage
+\normalsize
+\section{Registros da safra e confronto com o AHP}\label{sec:campo}
+\begin{center}\begin{minipage}{.94\linewidth}
+\centering\small
+\captionof{table}{Mato remanescente e dano visível ao milho na safra \texttt{2026-06}. As frequências representam registros da ficha.}\label{tab:campo}
+\begin{tabular}{lllrcccrr}
+\toprule
+& & & & \multicolumn{3}{c}{Mato remanescente} & \multicolumn{2}{c}{Dano visível}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Manejo & Talhão & Mês & Registros & Nenhum & Pouco & Muito & Sim & Não\\
+\midrule
+Manual & 1 (cerca) & Agosto & 1 & 0 & 1 & 0 & 1 & 0\\
+Manual & 1 (cerca) & Outubro & 1 & 0 & 1 & 0 & 1 & 0\\
+Mecânico & 2 (estrada) & Agosto & 1 & 0 & 0 & 1 & 1 & 0\\
+Mecânico & 2 (estrada) & Outubro & 1 & 0 & 1 & 0 & 1 & 0\\
+Robô & 3 (curral) & Agosto & 2 & 0 & 0 & 2 & 0 & 2\\
+Robô & 3 (curral) & Outubro & 2 & 0 & 2 & 0 & 1 & 1\\
+\midrule
+\multicolumn{3}{l}{Total} & 8 & 0 & 5 & 3 & 5 & 3\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Fonte: ficha de campo da propriedade, aba Safra, linhas 10 a 17. Não houve registro de área sem limpeza.
+\end{minipage}\end{center}
+
+No talhão 1, ambos os registros de manejo manual indicaram pouco mato. No talhão 2, sobrou muito mato em agosto e pouco em outubro após o manejo mecânico. Os quatro registros assinalaram dano visível ao milho (Tabela~\ref{tab:campo}).
+
+No talhão 3, as duas limpezas robóticas de agosto deixaram muito mato, sem dano visível. Em outubro, ambas deixaram pouco mato e uma apresentou dano. A mudança na quantidade de mato também ocorreu no manejo mecânico.
+
+Apenas uma limpeza reuniu pouco mato e ausência de dano visível (tabela de campo consolidada do artigo). Ao retirar a linha 16 da ficha, de outubro, a fração do robô caiu de 1/4 para 0/3. A exclusão de qualquer outra linha preservou a ocorrência.
+
+No cenário principal de referência, sem filtro, isolou-se a prioridade de cada alternativa $i$ dentro de C3. Sendo $g_c$ e $g_d$ os pesos globais de controle e dano, respectivamente, a parcela percentual foi
+\begin{equation}
+P_{i|C3}=100\,\frac{g_c l_{ic}+g_d l_{id}}{g_c+g_d}.
+\end{equation}
+As parcelas somam 100\% em cada regra. A comparação com os escores globais mostra o efeito dos demais critérios. Também se examinaram os julgamentos individuais de Q08 e as lideranças por perfil.
+
+Os dois registros manuais e os dois mecânicos com dano visível não permitem distinguir os percentuais de plantas atingidas. A ficha também não documenta a infestação inicial.
+
+Dentro de C3, o manual liderou em M1 e M3 e o robô em M2. Em M2, a transformação inversa favorece o menor dano. Em M3, o controle de 80\% coloca o robô no piso da escala, enquanto os demais atingem o máximo com 90\%.
+
+\subsection{Comparação com estudos de campo e limites}
+Os testes preliminares entre V2 e V4 coincidem com parte do período de V2 a V7 de \citet{kozlowski2002}. A duração da janela em Lorena e o estádio nas oito operações não estão documentados. Não se sabe se 72 horas caberiam nessa janela.
+
+Em milho, \citet{nikolic2024} relataram controle próximo de 95\% para robô e trator em ensaio com velocidades de 3 e 5~km/h. A média implícita de 3,33~km/h em Lorena inclui o tempo total e não equivale às velocidades de trabalho do ensaio.
+
+Os autores compararam densidades antes e depois do manejo. Em Lorena há categorias de mato remanescente. A diferença de medidas e equipamentos impede interpretar os 95\% publicados como referência direta para julgar os 80\% locais.
+
+Em beterraba e colza, \citet{gerhards2024} avaliaram perda de plantas da cultura. Uma lesão visível pode ocorrer sem perda da planta. Contar limpezas com lesões tampouco informa quantas plantas foram atingidas.
+
+No milho, \citet{filipovic2026} acompanharam biomassa e produção de grãos. A melhora visual de agosto para outubro em Lorena não permite inferir ganho de rendimento. As condições iniciais e o efeito de limpezas anteriores permanecem confundidos com o manejo.
+
+Em M2, o menor dano estimado é a maior vantagem do robô frente ao mecânico. A contagem manual em 2~m$^2$ e a ficha visual não permitem aferir a precisão dos 3\% estimados frente ao ponto de inversão de 2,25\%.
+
+\clearpage
+\normalsize
+\section{Custo, energia e viabilidade operacional}\label{sec:custeio}
+\subsection{Hipóteses e composição do custo}
+A largura efetiva de trabalho, a orientação da plataforma na entrelinha e a frequência de intervenções do operador não foram registradas. Adotou-se supervisão integral como referência.
+
+O equipamento utiliza três motores DC 775 de 12 a 24~V, com potência individual de referência de 60 a 80~W \citep{wj775}. Utiliza uma bateria Pioneiro MBR 9A-YS por vez, de 12~V e 9~Ah no regime C10 \citep{pioneiro}.
+
+O produtor relata cerca de oito horas de trabalho por carga, com troca manual da bateria. A energia nominal de 108~Wh por unidade corresponderia a 13,5~W médios em oito horas se toda essa energia fosse aproveitada.
+
+A soma das potências de referência dos motores (180 a 240~W) supera essa média. Faltam medições da potência sob carga e do tempo de acionamento de cada motor para explicar a autonomia relatada.
+
+O modelo atribui à equipe manual oito horas de operação e 24~h-pessoa por hectare a R\$~18,75/h. Isso equivale a três jornadas de oito horas. A energia direta exclui o gasto metabólico.
+
+No manejo mecânico, utilizou-se um trator Massey Ferguson 275, ano 1980. Adotaram-se três horas de operação e oito horas-pessoa por hectare.
+
+Para o trator, faltam dados sobre o implemento, a equipe e a composição dos R\$~450/ha e dos 720~MJ/ha. Os danos de 4\% em A1 e 10\% em A2 são referências sem totais de plantas disponíveis para conferência.
+
+O produtor estima vida útil de dois anos com manutenção preventiva a cada safra. Para o rateio, informou uma limpeza integral dos seis hectares por safra. As quatro limpezas localizadas no talhão 3 não representam quatro coberturas da fazenda.
+
+Em quatro safras, o robô acumula 24~ha de serviço e 288~h de operação. A depreciação linear sem valor residual é de R\$~5.000 divididos por 24~ha, ou R\$~208,33/ha. A supervisão integral custa R\$~225/ha.
+
+A manutenção custa cerca de R\$~100 por safra, ou R\$~16,67/ha. Esse valor inclui troca da lâmina, lubrificação das correntes e eventual substituição de componentes danificados da roda.
+
+Para estimar o consumo na tomada, adotaram-se a reposição da energia nominal de cada carga e um rendimento hipotético de recarga de 80\%. Em 12~h, o consumo estimado é de $(12/8)\times0{,}108/0{,}80=0{,}2025$~kWh, ou 0,729~MJ.
+
+À tarifa de R\$~0,95/kWh, a energia acrescenta R\$~0,19/ha e o total chega a R\$~450,19/ha. A estimativa depende do aproveitamento da bateria e das perdas na recarga. Não houve medição na tomada disponível para a análise.
+
+Para o exercício econômico, supôs-se receita de R\$~3.600/ha, com 60 sacas de 60~kg por hectare a R\$~60/saca. Sejam $\Delta f$ a perda adicional do robô frente a A1 ou A2, como fração da produção de referência, e $H$ os hectares de serviço acumulados.
+
+A vantagem econômica por hectare e por limpeza é dada por
+\begin{equation}
+\Delta B(H)=450-C_R(H)-3600\Delta f,
+\end{equation}
+com $C_R(H)=225+5000/H+100/6+0{,}2025\times0{,}95$ em R\$/ha. No ritmo informado, $H$ equivale a 12 vezes a vida útil em anos. A equação não atribui uma perda de produtividade a determinado nível de controle ou dano.
+
+\subsection{Verificação operacional e econômica}
+Uma limpeza dos seis hectares exige 72 horas de robô, 48 de equipe manual ou 18 de trator nas condições modeladas. A operação robótica soma 144 horas anuais com uma cobertura integral por safra.
+
+Em horas-pessoa, a mesma cobertura exige 144 no manual, 48 no mecânico e 72 no robótico com supervisão integral. Essas quantidades representam trabalho acumulado. A duração da operação depende também do tamanho da equipe.
+
+Se cada percurso atender uma linha, um hectare a 0,50~m entre linhas equivale a 20~km lineares. Duas passadas exigiriam 40~km. Concluir o percurso em 12~h implica média de 3,33~km/h, mesmo antes de incluir deslocamentos nas cabeceiras.
+
+A média corresponde a 54 segundos por trecho de 50~m ou 108 segundos para as duas passadas nesse trecho. Se as 12 horas incluírem paradas e manobras, o tempo disponível em movimento será menor. Trata-se de uma condição calculada.
+
+Com oito horas por carga, o robô usaria 1,5 carga equivalente em 12 horas. Seria preciso trocar a bateria ou interromper a operação para recarga.
+
+Para uma carga de 9~Ah durar oito horas, a corrente média seria de 1,125~A se toda a capacidade nominal fosse aproveitada.
+
+A ficha comercial indica 5~A sob carga a 12~V para um motor de referência \citep{wj775}. Mesmo um único motor nessa condição contínua excederia a média calculada. A duração relatada depende da carga real e dos intervalos de acionamento.
+
+\begin{center}\begin{minipage}{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{limiar_economico.pdf}
+\captionof{figure}{Vantagem do robô sobre A1 ou A2 para três durações de uso. Uma perda negativa indica ganho de produção. Os pontos marcam o equilíbrio econômico. Fonte: autores.}\label{fig:economia}
+\end{minipage}\end{center}
+
+Ao longo de quatro safras, o modelo acumula R\$~5.400 de supervisão, R\$~5.000 de investimento, R\$~400 de manutenção e R\$~4,62 de energia. O total de R\$~10.804,62 dividido por 24~ha reproduz R\$~450,19/ha.
+
+O investimento entra uma vez nesse cálculo. No custo unitário ele aparece como depreciação. Os R\$~0,19/ha que separam o robô dos demais manejos correspondem à recarga estimada e estão abaixo da precisão prática dos custos informados.
+
+A documentação comercial permite conferir as especificações da bateria e do motor e o preço de referência do insumo químico. O material analisado não inclui comprovantes para auditar os gastos locais, as horas trabalhadas ou a energia faturada.
+
+A vida útil altera essa comparação (Figura~\ref{fig:economia}). Em três safras (18~ha), o custo chega a R\$~519,64/ha. Em cinco (30~ha), cai a R\$~408,53/ha. No segundo caso, uma perda adicional de 1,15\% da produção anularia a economia.
+
+Mantidos os demais parâmetros e o rendimento do milho, a igualdade de custos ocorre perto de 24,02~ha acumulados. O cálculo exclui custo de capital e eventual reposição de baterias. Os R\$~450/ha do trator não têm composição documentada.
+
+Os limiares de prioridade de M2 medem o empate de escores com o trator (Seção~\ref{sec:suplemento}). A igualdade de custos aos 24,02~ha responde a uma pergunta econômica distinta e pressupõe produtividade constante.
+
+A comparação pressupõe uma limpeza de cada método por hectare. Se houver novas intervenções, será preciso somar seus custos por talhão e safra. O rendimento do milho não foi medido.
+
+\medskip
+\begin{thebibliography}{99}\small\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2pt}
+\bibitem[Baterias Pioneiro(s.d.)]{pioneiro} Baterias Pioneiro (s.d.). \href{https://bateriaspioneiro.com.br/produto/mbr-9a-ys-bateria-automotiva-pioneiro-mbr-9a-ys-12v/}{Pioneiro MBR 9A-YS 12~V}. Ficha técnica. Acesso em 15 dez. 2026.
+\bibitem[Bergamin(2026)]{bergamin2026} Bergamin, M. (2026). Atrazina: 1.699 notas mostram o herbicida do milho mais barato. A marca quase não muda a conta. \emph{Aegro Insights / Compare Preços}. Data-base: 23 jul. 2026. \href{https://compare.aegro.com.br/conteudo/relatorios/atrazina-1-699-notas-mostram-o-herbicida-do-milho-mais-barato}{Relatório disponível on-line}.
+\bibitem[Filipovic et al.(2026)]{filipovic2026} Filipovic, D.; Grubor, M.; Kovacev, I.; Bilandzija, N.; Copec, K.; Sket, B. (2026). Effects of mechanical weed control and manual hoeing on weed infestation and maize grain yield: A three-year field experiment. \emph{Agronomy}, 16(16), 1589. \href{https://doi.org/10.3390/agronomy16161589}{doi:10.3390/agronomy16161589}.
+\bibitem[Gerhards et al.(2024)]{gerhards2024} Gerhards, R.; Risser, P.; Spaeth, M.; Saile, M.; Peteinatos, G. (2024). A comparison of seven innovative robotic weeding systems and reference herbicide strategies in sugar beet (Beta vulgaris subsp. vulgaris L.) and rapeseed (Brassica napus L.). \emph{Weed Research}, 64(1), 42--53. \href{https://doi.org/10.1111/wre.12603}{doi:10.1111/wre.12603}.
+\bibitem[Kozlowski(2002)]{kozlowski2002} Kozlowski, L. A. (2002). Período crítico de interferência das plantas daninhas na cultura do milho baseado na fenologia da cultura. \emph{Planta Daninha}, 20(3), 365--372. \href{https://doi.org/10.1590/S0100-83582002000300006}{doi:10.1590/S0100-83582002000300006}.
+\bibitem[Krej\v{c}\'{i} e Stoklasa(2018)]{krejci2018} Krej\v{c}\'{i}, J.; Stoklasa, J. (2018). Aggregation in the analytic hierarchy process: Why weighted geometric mean should be used instead of weighted arithmetic mean. \emph{Expert Systems with Applications}, 114, 97--106. \href{https://doi.org/10.1016/j.eswa.2018.06.060}{doi:10.1016/j.eswa.2018.06.060}.
+\bibitem[Krishnan(2022)]{krishnan2022} Krishnan, A. R. (2022). Past efforts in determining suitable normalization methods for multi-criteria decision-making: A short survey. \emph{Frontiers in Big Data}, 5, 990699. \href{https://doi.org/10.3389/fdata.2022.990699}{doi:10.3389/fdata.2022.990699}.
+\bibitem[Nikoli\'{c} et al.(2024)]{nikolic2024} Nikoli\'{c}, N.; Sozzi, M.; Marinello, F.; Sartori, L.; Masin, R. (2024). Comparative analysis of autonomous agricultural robots and traditional tractors in mechanical weed control efficiency. \emph{EGU General Assembly 2024}, EGU24-10835. \href{https://doi.org/10.5194/egusphere-egu24-10835}{doi:10.5194/egusphere-egu24-10835}.
+\bibitem[WJ Componentes(s.d.)]{wj775}
+WJ Componentes (s.d.). \href{https://www.wjcomponentes.com.br/motor-dc-775-alto-torque}{Motor DC 775 de alto torque}. Ficha técnica comercial. Acesso em 15 dez. 2026.
+\end{thebibliography}
+\end{document}

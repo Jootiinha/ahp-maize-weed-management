@@ -1,6 +1,6 @@
-# Modelagem multicritério de apoio à decisão utilizando AHP e simulação de Monte Carlo na seleção de tecnologias de manejo de plantas daninhas no milho
+# Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo
 
-Suplemento computacional `AHP-Pareamento-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
+Suplemento computacional `AHP-Conciso-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
 
 ## Unidade e origem das entradas
 
@@ -34,7 +34,7 @@ Em cada regra, o script soma as parcelas ponderadas de eficácia e dano na refer
 
 A verificação física supõe uma linha por percurso. Duas passadas em 10.000 m² com espaçamento de 0,50 m implicam 40 km e média de 54 s por 50 m em 12 h. Ao longo de quatro safras, 288 h de supervisão, construção, quatro manutenções e 4,86 kWh de recarga estimada custariam R$ 10.804,62. O cálculo usa os valores sem arredondamento. Não há comprovantes de despesa ou medição de consumo no pacote.
 
-### Origem das células da Tabela 1
+### Origem das entradas da Tabela 1 e da seção S3 do suplemento
 
 Cada coluna se refere a uma limpeza por hectare físico. “Referência” indica uma entrada adotada sem registro primário no pacote. “Estimativa local” identifica o relato de campo. Os dados de campo são do estudo de 2026, sem datas individualizadas por indicador. A referência comercial da Aegro tem data-base de 23/07/2026.
 
@@ -50,7 +50,9 @@ Cada coluna se refere a uma limpeza por hectare físico. “Referência” indic
 
 ## Artigo e Overleaf
 
-Defina `artigo.tex` como documento principal. Mantenha `robo1.jpg` e `robo2.jpg` na raiz e os PDFs vetoriais em `figuras/`. As figuras prontas dispensam a execução de Python para compilar. Localmente, com Tectonic instalado, use `tectonic artigo.tex`. Os números no texto são revisados manualmente e devem ser conferidos quando mudarem as entradas.
+O artigo e o suplemento são independentes. Para o manuscrito, importe `Overleaf.zip` como projeto no Overleaf e compile `artigo.tex`. Para o material suplementar, importe `Overleaf-Suplemento.zip` em outro projeto e compile `suplemento.tex`. Cada ZIP contém apenas a fonte e as imagens usadas por aquele documento.
+
+O pacote de reprodução traz as duas fontes na raiz e os arquivos originais do estudo. Compile com `tectonic artigo.tex` e `tectonic suplemento.tex` ou escolha o documento principal desejado no editor LaTeX. As figuras prontas dispensam Python para compilar. Se mudar as entradas, atualize também os números nos textos e nas tabelas.
 
 ## Reprodução do estudo
 
@@ -68,6 +70,7 @@ python robustez.py --saida dados
 python comparar_cortes.py --saida dados
 python sintese_ahp.py --saida dados
 python pareamento_ahp.py --saida dados
+python contrastes_m2.py --saida dados
 python verificar_estudo.py
 python figuras.py
 ```
@@ -110,8 +113,6 @@ Execute `python comparar_cortes.py --saida dados` para regenerar as cinco tabela
 - `margens.csv` mantém o filtro em 80/10. Compara notas preservadas e recalculadas nos 38.951 casos de manual e mecânico sem robô e nas 16.483 trocas de líder desse par. Esses denominadores são diferentes do recorte de mudança de corte.
 - `energia.csv` compara as contagens de liderança de M2 em 80/10 na referência e sem C4. A variante proporcional preserva as razões entre os pesos remanescentes. A outra estima os pesos da submatriz. A rotina confere os escores da submatriz em mil sorteios e verifica as 674 mudanças de líder entre as duas variantes.
 
-O ZIP do Overleaf contém apenas a fonte LaTeX, duas fotos e sete figuras. O pacote computacional inclui também os scripts e os CSVs. Para conferir as tabelas já incluídas, execute `python verificar_estudo.py`.
-
 ## Síntese, agregação e preferências no AHP
 
 Execute `python sintese_ahp.py --saida dados` para reproduzir as análises de pesos, consistência, trabalho e síntese com o amostrador original e a semente 42. A execução não exige os CSVs individuais de Monte Carlo. O arquivo `painel-AHP.html` funciona localmente no navegador. Ele varia somente o peso de Q08 dentro de C3 e o modo de síntese em M2, com as entradas fixas.
@@ -147,4 +148,19 @@ As análises são exploratórias. D indica a síntese distributiva e I a ideal r
 | pares_isolamento.csv | Testes de atualização isolada do custo e do dano na síntese ideal com AIJ. |
 | pares_margem_minima.csv | Inversões sob AIJ com margens absolutas estritamente superiores ao limite nos dois cortes. O denominador permanece 10.843. |
 
-O corpo do artigo apresenta as decisões de modelagem e os principais contrastes. Os apêndices A a C reúnem julgamentos, cenário químico, perfis e limiares locais. D detalha as inversões de M2 e E descreve os procedimentos secundários. F a H apresentam consistência, hierarquia, comparações e filtros. I e J reúnem os registros de campo e as premissas operacionais e econômicas.
+## Hierarquia, dano e mudança de vencedor
+
+O artigo reúne julgamentos e perfis no apêndice A, diagnósticos da inversão em B, tratamento do trabalho, dano e ficha de campo em C e comparação das regras em D. No suplemento, S1 e S2 detalham os testes complementares de M2, S3 isola a alternativa química hipotética e S4 a S8 documentam procedimentos, perfis, filtros, campo e custos.
+
+Para reproduzir só os contrastes novos sem sobrescrever os dados distribuídos, execute `python contrastes_m2.py --saida novos_contrastes`. O script reutiliza o amostrador de `modelo.py`, a semente 42 e a mesma seleção de 10.843 sorteios. A retirada hipotética em 80/10 usa 19.423 sorteios. Em todas as tabelas abaixo, D indica síntese distributiva, I indica ideal e a agregação dos julgamentos é a AIJ.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| m2_sensibilidade.csv | Contagens e percentuais de inversão por variante de C2, expoente do dano, julgamentos fixos e retirada hipotética. A linha de referência usa expoente 1. |
+| m2_fixos.csv | Prioridades em percentuais e liderança nos dois cortes com entradas fixas. |
+| m2_limiares_dano.csv | Expoentes de empate na liderança em 80/10. São parâmetros matemáticos da função de dano. |
+| m2_eventos.csv | Inversão do par, exclusão do líder, troca entre remanescentes e mudança total. Apenas a exclusão do líder e a troca entre remanescentes se somam para obter a mudança total. |
+| m2_liderancas.csv | Transições de vencedor nos dois cortes e quantidade de inversões do par em cada transição. |
+| m2_geometrica.csv | Prioridades em frações para o produto geométrico ponderado entre indicadores. A invariância da razão do par é conferida nos dois cortes e nas duas normalizações. |
+
+As análises são exploratórias. A única safra registrada foi preservada. A comparação dos cenários não mede efeitos agronômicos causais.
