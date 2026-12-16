@@ -129,30 +129,26 @@ PROMETHEE & Fluxos de & Avaliar cada par\\
 O AHP permite à equipe comparar dois critérios por vez e identificar quanto cada indicador contribui para a escolha. Essa possibilidade de relacionar julgamentos e resultados motivou sua adoção.
 
 \subsection{Preferências, compensação e decisão coletiva}
-Na síntese aditiva, maior capacidade pode compensar danos ao milho. Um teto obrigatório de dano exclui o manejo que o ultrapassa antes dessa compensação.
+Na síntese aditiva do AHP, a rapidez do trator pode compensar o maior dano estimado ao milho, desde que o manejo respeite o limite aceito pela família. Se o dano ultrapassar esse limite, a equipe exclui o trator antes da comparação.
 
-Segundo Forman e Peniwati~\citeyearpar{forman1998}, a agregação dos julgamentos individuais (AIJ) trata o grupo como uma unidade. As respostas geram pesos comuns.
+Ao comparar os manejos elegíveis, os participantes podem divergir sobre a importância de terminar a capina cedo. Forman e Peniwati~\citeyearpar{forman1998} distinguem duas formas de incorporar essas preferências à decisão coletiva.
 
-Na agregação das prioridades individuais (AIP), cada pessoa aplica seus pesos aos manejos. O grupo combina as prioridades finais.
+Na agregação dos julgamentos individuais (AIJ), a equipe combina as comparações para obter pesos comuns. Na agregação das prioridades individuais (AIP), cada pessoa aplica seus pesos e o grupo combina as prioridades finais.
 
-Consistência é a coerência dos julgamentos. Consenso é a concordância entre pessoas. Uma matriz coletiva coerente pode reunir prioridades individuais distintas.
+Obter pesos comuns pela AIJ nem sempre significa chegar a um consenso. A matriz coletiva pode ser consistente, com julgamentos coerentes entre si, mesmo que um participante priorize a rapidez e outro, a proteção da lavoura.
 
 \subsection{Normalização e inversão de classificação}
-Uma inversão de classificação (\emph{rank reversal}) ocorre quando a saída ou entrada de uma opção muda a ordem de duas outras com desempenhos inalterados.
+Os pesos expressam a importância dos critérios \citep{ahonen2022}. Mesmo que a equipe concorde sobre o peso da capacidade, a vantagem do trator depende da referência usada para comparar os manejos.
 
-A estabilidade diz respeito à preservação da ordem. A robustez indica até que ponto a recomendação resiste às variações estudadas. A validade empírica depende do confronto com observações de campo comparáveis.
+A síntese distributiva divide a nota de cada manejo pela soma das notas dos elegíveis naquele indicador, enquanto a ideal a divide pela maior nota \citep{saaty2003}. A saída do robô ilustra o efeito dessa diferença.
 
-No AHP, a interpretação da inversão depende da referência usada para normalizar as notas \citep{millet2000,schenkerman1994}.
+Sem o robô, a soma das capacidades diminui, mas o trator continua sendo o mais rápido. Já no indicador de dano, o robô tem a melhor nota, de modo que sua saída altera tanto a soma quanto o máximo.
 
-Na síntese distributiva, a nota de cada manejo é dividida pela soma das notas do indicador. Na síntese ideal, o divisor é a maior nota entre as opções elegíveis \citep{saaty2003}.
+Essa mudança pode inverter a ordem entre capina manual e trator, mesmo com pesos e desempenhos fixos \citep{millet2000,schenkerman1994}. Já no produto ponderado, os divisores comuns se cancelam e a ordem se mantém \citep{krejci2018}.
 
-O peso expressa a importância do critério \citep{ahonen2022}. O divisor define a referência. Na capacidade, por exemplo, pode-se comparar cada alternativa com a soma das capacidades ou com o manejo mais rápido.
+Se o robô era o último colocado, a inversão de classificação (\emph{rank reversal}) entre os demais muda o vencedor. Se o robô liderava, sua saída já exigia uma nova escolha, mesmo sem inversão \citep{jiang2024}.
 
-Sem o robô, a soma das capacidades diminui e o trator continua sendo o mais rápido. Já em dano, o robô tem a melhor nota. Sua exclusão muda a soma e o máximo.
-
-Se o robô era o último, inverter os demais muda o vencedor. Se era o primeiro, sua saída exige uma nova escolha mesmo sem inversão \citep{jiang2024}.
-
-No produto ponderado, os divisores comuns se cancelam na razão entre prioridades \citep{krejci2018}. Com pesos e desempenhos fixos, excluir o robô preserva essa razão, como demonstra o suplemento.
+Essa distinção permite avaliar a robustez da escolha sem confundi-la com a estabilidade de toda a classificação. A validade empírica, por sua vez, depende do confronto dos indicadores com observações de campo comparáveis.
 
 \subsection{Escolha dos indicadores na capina do milho}
 O efeito da competição varia com a infestação e o estádio do milho \citep{kozlowski2002}. Controle, perda de plantas e rendimento são medidas distintas \citep{filipovic2026,gerhards2024}. Uma lesão visível pode ser reversível.
