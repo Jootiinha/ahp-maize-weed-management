@@ -96,46 +96,52 @@ This exploratory case study examines how hierarchy design and synthesis in the A
 \section{Introdução}
 Em uma propriedade familiar de Lorena (SP), a capina do milho pode ser feita à mão, com trator ou com robô. As estimativas locais atribuem ao trator o menor tempo de operação e o maior dano à cultura.
 
-Como ponderar o ganho de tempo e o risco de dano? No Processo de Análise Hierárquica (AHP), os decisores comparam os critérios aos pares para definir seus pesos \citep{saaty1977,saaty2008}.
+Como ponderar a rapidez da capina e a prevenção de danos ao milho? No Processo de Análise Hierárquica (AHP), os decisores comparam os critérios aos pares para definir seus pesos \citep{saaty1977,saaty2008}.
 
-A classificação depende ainda de como as notas são comparadas. Na síntese distributiva, divide-se a nota de cada manejo pela soma das notas no mesmo critério \citep{saaty2003}.
+Mesmo com os pesos definidos, a escolha depende de como se comparam os manejos. Na síntese distributiva, por exemplo, a capacidade de cada manejo é expressa como fração da soma das capacidades dos três.
 
-Se o robô não atingir o nível mínimo de controle de plantas daninhas, sua exclusão altera essas somas em proporções distintas. A capina manual e a mecanizada podem, assim, trocar de posição sem que seu desempenho mude.
+Se o robô ficar abaixo do controle mínimo de plantas daninhas, sua exclusão muda essa soma. A capina manual e a mecanizada podem até trocar de posição sem que mude o desempenho de nenhuma delas.
 
-Este estudo de caso exploratório examina como a hierarquia, a agregação dos julgamentos e a síntese do AHP afetam a escolha. A análise combina registros de uma safra e simulações de Monte Carlo.
+Este estudo de caso exploratório investiga quando a escolha se mantém e quando muda com a hierarquia, a agregação das preferências e a síntese do AHP. A análise combina registros de uma safra e simulações de Monte Carlo.
 
 \section{Referencial teórico}\label{sec:referencial}
 \subsection{Métodos de apoio multicritério à decisão}
-A análise multicritério de apoio à decisão (MCDA) organiza alternativas, objetivos e preferências. Na capina, há duas perguntas distintas. Quais manejos atendem aos requisitos mínimos da fazenda? Como ordenar os que passam por esse filtro?
+A família precisa decidir quais manejos atendem aos requisitos mínimos da fazenda e, entre eles, qual melhor reflete suas prioridades.
 
-O método \emph{Technique for Order Preference by Similarity to Ideal Solution} (TOPSIS) avalia a proximidade de soluções ideais \citep{behzadian2012}. Os métodos \emph{Élimination et choix traduisant la réalité} (ELECTRE) e \emph{Preference Ranking Organization Method for Enrichment Evaluations} (PROMETHEE) comparam alternativas por relações de sobreclassificação \citep{brans1985,figueira2013}.
+O método \emph{Technique for Order Preference by Similarity to Ideal Solution} (TOPSIS) avalia a proximidade de soluções ideais \citep{behzadian2012}.
 
-Escolheu-se o AHP porque a equipe comparou critérios e subcritérios aos pares. A hierarquia permite examinar a coerência dos julgamentos e identificar a contribuição de cada indicador à escolha \citep{saaty1977,saaty2008}.
+Já o \emph{Élimination et choix traduisant la réalité} (ELECTRE) e o \emph{Preference Ranking Organization Method for Enrichment Evaluations} (PROMETHEE) usam relações de sobreclassificação \citep{brans1985,figueira2013}.
+
+A equipe da fazenda comparou critérios e subcritérios aos pares. Essa forma de expressar preferências motivou a escolha do AHP, que permite verificar a coerência dos julgamentos e acompanhar a contribuição de cada indicador para a escolha.
 
 \subsection{Preferências, compensação e decisão coletiva}
-Na síntese aditiva, uma vantagem em capacidade pode compensar uma desvantagem em dano. Um requisito obrigatório deve, portanto, ser explicitado antes de se interpretar o escore. Neste estudo, opções inelegíveis não podem vencer.
+Na síntese aditiva, a maior capacidade do trator pode compensar o dano ao milho. Se houver um limite obrigatório de dano, o trator só participa da classificação quando atende a esse limite.
 
-Forman e Peniwati~\citeyearpar{forman1998} distinguem a agregação dos julgamentos individuais (AIJ), apropriada quando o grupo atua como uma unidade, da agregação das prioridades individuais (AIP), que combina avaliações completas de cada pessoa.
+Forman e Peniwati~\citeyearpar{forman1998} distinguem duas formas de combinar preferências. A agregação dos julgamentos individuais (AIJ) trata o grupo como uma unidade. As respostas dos participantes dão origem a um conjunto comum de pesos.
 
-Na AIJ, combinam-se as respostas antes de calcular os pesos do grupo. Na AIP, cada pessoa conserva seus pesos e o grupo combina as prioridades finais. Os autores testaram as duas formas de decisão coletiva.
+Na agregação das prioridades individuais (AIP), cada pessoa usa seus pesos para avaliar os manejos. Só então o grupo combina os resultados. O estudo testa se essa diferença afeta a escolha.
 
 \subsection{Normalização e inversão de classificação}
-Quando a inclusão ou exclusão de uma opção muda a ordem entre duas alternativas que conservam seus desempenhos, ocorre uma inversão de classificação (\emph{rank reversal}). \citet{schenkerman1994} examina o papel da normalização nesse fenômeno.
+Há inversão de classificação (\emph{rank reversal}) quando a entrada ou a saída de uma opção altera a ordem entre duas outras que mantêm seus desempenhos.
 
-Millet e Saaty~\citeyearpar{millet2000} discutem quando preservar a ordem ou admitir sua alteração no AHP. A escolha depende de se pretender uma referência estável ou uma avaliação relativa ao conjunto disponível.
+No AHP, a interpretação dessa mudança depende de como se normalizam as notas e de qual referência se deseja preservar \citep{millet2000,schenkerman1994}.
 
-Na síntese distributiva, a prioridade local de cada alternativa expressa sua parcela da soma. Na síntese ideal, o melhor desempenho em cada indicador recebe valor unitário \citep{saaty2003}. A saída de uma opção pode afetar essas referências de formas distintas.
+Na síntese distributiva, a nota de cada manejo é dividida pela soma das notas do indicador. Na síntese ideal, o divisor é a maior nota entre as opções elegíveis \citep{saaty2003}.
 
-\citet{ahonen2022} investigaram como as pessoas combinam importância dos critérios e desempenho das alternativas. Na capina, atribuir importância à capacidade ainda deixa em aberto se cada manejo será comparado com o total das capacidades ou com o mais rápido.
+O peso de um critério e o desempenho das alternativas cumprem papéis distintos na decisão \citep{ahonen2022}. Fixar o peso da capacidade ainda deixa em aberto se a referência será a soma das capacidades ou a do manejo mais rápido.
 
-Uma opção em último lugar pode ter o menor dano. Sua retirada muda tanto a soma das utilidades quanto o máximo nesse indicador. A posição inicial da opção retirada importa para distinguir inversão do par e troca de vencedor \citep{jiang2024}.
+Na fazenda, retirar o robô reduz a soma das capacidades, mas o trator continua sendo o mais rápido. Já no indicador de dano, o robô tem a melhor nota. Sua saída altera tanto a soma quanto o máximo.
 
-Na síntese geométrica ponderada, fatores de normalização comuns se cancelam na razão entre duas prioridades \citep{krejci2018}. Essa propriedade permite verificar o papel da soma ponderada nas inversões de ordem. O suplemento apresenta a demonstração e o teste.
+A posição da opção excluída também importa \citep{jiang2024}. Se o robô era o último, uma inversão entre os outros dois muda o vencedor. Se liderava, sua saída exige outro vencedor mesmo que o segundo e o terceiro mantenham a ordem.
+
+Na síntese geométrica ponderada, os fatores de normalização comuns se cancelam na razão entre prioridades \citep{krejci2018}. O suplemento usa essa propriedade para testar o papel da soma ponderada nas inversões.
 
 \subsection{Escolha dos indicadores na capina do milho}
-A competição com plantas daninhas depende da infestação e do estádio da cultura \citep{kozlowski2002}. Estudos de campo distinguem controle, perda de plantas e rendimento \citep{filipovic2026,gerhards2024}. Lesão visível e perda de plantas são desfechos diferentes.
+A competição com plantas daninhas varia com a infestação e o estádio do milho \citep{kozlowski2002}. Estudos de campo distinguem controle, perda de plantas e rendimento \citep{filipovic2026,gerhards2024}. Uma lesão visível pode ocorrer sem perda da planta.
 
-A capacidade de trabalho e a supervisão afetam a adoção de robôs agrícolas \citep{slaughter2008,vahdanjoo2023}. Em milho, \citet{nikolic2024} compararam robô e trator em blocos. Em Lorena, cada manejo corresponde a um talhão, o que restringe a comparação de campo.
+A capacidade e a supervisão também afetam a adoção de robôs agrícolas \citep{slaughter2008,vahdanjoo2023}. Importam tanto a área atendida por hora quanto o tempo que a equipe dedica ao manejo.
+
+Em milho, \citet{nikolic2024} compararam robô e trator em blocos. Em Lorena, cada manejo ocupou um único talhão, o que limita a comparação de campo.
 
 \section{Metodologia}\label{sec:metodo}
 \subsection{Propriedade e unidade de decisão}
@@ -195,7 +201,7 @@ Como a mão de obra já compõe o custo, a análise principal avalia a operaçã
 \subsection{Comparações paritárias e consistência no AHP}
 Na matriz $A=(a_{ij})$, cada valor positivo indica a importância de $i$ em relação a $j$. Como $a_{ii}=1$ e $a_{ji}=1/a_{ij}$, bastam $n(n-1)/2$ comparações para $n$ elementos do mesmo nível. Para os quatro critérios, são seis (Q01 a Q06).
 
-Na escala de Saaty, 1 indica igual importância e 9, importância extrema do primeiro elemento \citep{saaty2008}. Em Q08, o que pesa mais, controlar as plantas daninhas ou evitar danos ao milho? João e Henrique priorizaram o controle ($3$) e Luiz, a prevenção de danos ($1/3$).
+Na escala de Saaty, 1 indica igual importância e 9, importância extrema do primeiro elemento \citep{saaty2008}. Em Q08, João e Henrique priorizaram o controle de plantas daninhas ($3$) e Luiz, a prevenção de danos ao milho ($1/3$).
 
 Para agregar os julgamentos individuais (AIJ), usou-se a média geométrica \citep{forman1998}. O número de participantes $D$ vale três no grupo, dois nos pares e um nos perfis individuais.
 \begin{equation}
@@ -285,7 +291,7 @@ Robô & 450,19 & 0,0833 & 12 & 80 & 3 & 0,729\\\bottomrule
 \nota{As taxas de controle e o dano do robô são estimativas locais. Danos de 4\% e 10\% são referências sem totais de plantas para conferência. Energia direta exclui metabolismo humano.}
 \end{table*}
 
-Na Tabela~\ref{tab:entradas}, a equipe manual opera por oito horas e o trator Massey Ferguson 275 de 1980 por três. A composição do custo do trator e seu consumo de energia carecem de documentação detalhada.
+Para limpar um hectare, a equipe manual leva oito horas e o trator Massey Ferguson 275 de 1980, três (Tabela~\ref{tab:entradas}). Faltam registros detalhados da composição do custo e do consumo de energia do trator.
 
 O produtor estima dois anos de vida útil para o robô, com manutenção de R\$~100 por safra. Uma cobertura dos seis hectares por safra totaliza 24~ha de serviço. A depreciação de R\$~208,33/ha soma-se à supervisão integral (R\$~225), à manutenção (R\$~16,67) e à recarga (R\$~0,19).
 
@@ -295,7 +301,7 @@ O filtro 80/10 admite manejos que controlem ao menos 80\% das plantas daninhas e
 Após o filtro, recalcularam-se as prioridades entre os manejos elegíveis. Testou-se também manter as notas iniciais e escolher a maior entre as elegíveis, com os mesmos dados.
 
 \subsection{Simulação de Monte Carlo}
-A simulação de Monte Carlo explora cenários de decisão \citep{tervonen2007}. A Tabela~\ref{tab:distrib} descreve as variações adotadas pelos autores. As frequências de liderança são condicionais ao modelo e não estimam a probabilidade de sucesso na lavoura.
+A simulação de Monte Carlo explora como a escolha varia entre cenários \citep{tervonen2007}. As frequências de liderança dependem das hipóteses da Tabela~\ref{tab:distrib} e não estimam a probabilidade de sucesso na lavoura.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -327,9 +333,9 @@ Em cada um dos 100.000 sorteios (semente 42), perturbaram-se independentemente a
 O tempo robótico determina capacidade, trabalho, energia e parte do custo. Controle e dano variam independentemente entre si e do tempo. A ficha de uma safra não permite estimar essas dependências.
 
 \subsection{Análise pareada e sensibilidade}
-Após os resultados iniciais, testaram-se as duas sínteses com razões contínuas e duas formas de combinar as preferências. As comparações usaram os mesmos sorteios.
+Após a análise inicial, combinaram-se os dois modos de síntese com as duas formas de decisão coletiva. As quatro combinações usaram razões contínuas e os mesmos sorteios.
 
-Na primeira forma, agregam-se os julgamentos antes de calcular os pesos (AIJ). Na segunda, calcula-se a média aritmética das prioridades finais individuais (AIP). Cada vetor soma um. Para a síntese ideal, o Apêndice~\ref{sec:diagnostico} examina o efeito de normalizar após a média.
+Na AIJ, a média geométrica dos julgamentos precede o cálculo dos pesos. Na AIP, normalizam-se as prioridades finais de cada pessoa para que somem um e calcula-se a média aritmética dos três vetores.
 
 \textbf{Comparação pareada.} Selecionaram-se os sorteios em que os três manejos atendiam ao filtro 80/10 e só o robô saía ao elevar o controle mínimo para 85\%. Em cada sorteio, mantiveram-se os mesmos dados nos dois filtros.
 
@@ -339,13 +345,15 @@ Seja $d_s(c)=p_{1s}(c)-p_{2s}(c)$ a margem do manual sobre o mecânico no sortei
 \mathbf 1\{d_s(80)d_s(85)<0\}.
 \end{equation}
 
-\textbf{Mudança do vencedor.} O vencedor muda se o robô liderava e saiu ou se um líder ainda elegível foi ultrapassado. Os eventos são disjuntos. Uma inversão entre o segundo e o terceiro colocados também conta na análise do par.
+\textbf{Mudança do vencedor.} Acompanhou-se também quem liderava em cada filtro. O vencedor muda em duas situações distintas. O robô liderava e foi excluído, ou o manejo que liderava continuou elegível e foi ultrapassado.
 
 Com AIJ, $X_s$ é o indicador de inversão distributiva menos o de inversão ideal. O contraste em pontos percentuais é $100\bar X$ e seu erro padrão de Monte Carlo é $100s_X/\sqrt{|R|}$, com $s_X$ o desvio padrão amostral. Repetiu-se o cálculo para a troca do vencedor.
 
-\textbf{Hierarquia e escala.} Testaram-se três cenários com dados fixos e nos sorteios de $R$. No primeiro, só a capacidade conta na operação. No segundo, a capacidade divide esse peso com o trabalho humano conforme os julgamentos. No terceiro, retira-se o peso global do trabalho $g_t$ e redistribuem-se os demais como $g_j/(1-g_t)$.
+\textbf{Hierarquia e escala.} Testaram-se três cenários com dados fixos e nos sorteios de $R$. No primeiro, só a capacidade conta na operação. No segundo, a capacidade divide esse peso com o trabalho humano conforme os julgamentos.
 
-Em teste separado, substituiu-se $1/d$ por $d^{-\beta}$ no dano, com $\beta$ de 0,5 a 2. Mantiveram-se os danos físicos, os pesos e os requisitos de elegibilidade. O Apêndice~\ref{sec:variantes} detalha as duas análises.
+O terceiro cenário parte do segundo. Retira-se o peso global do trabalho $g_t$ e redistribuem-se os demais proporcionalmente, como $g_j/(1-g_t)$.
+
+Em teste separado, substituiu-se $1/d$ por $d^{-\beta}$ na avaliação do dano. O expoente $\beta$ variou de 0,5 a 2, mantendo-se os danos físicos, os pesos e os requisitos de elegibilidade.
 
 \textbf{Controle ou prevenção de danos?} Variou-se a fração $q$ do peso do desempenho agronômico (C3) destinada ao controle. A parcela do dano é $1-q$. Para razões de $1/9$ a 9, $q$ varia de 0,10 a 0,90. Os demais pesos e desempenhos ficaram fixos.
 
@@ -356,13 +364,13 @@ p_i(q)=B_i+w_{C3}[q\,l_{ic}+(1-q)l_{id}],
 em que $c$ indica controle e $d$, dano. Igualaram-se as funções aos pares em cada corte e conferiu-se a liderança nos intervalos entre interseções. No modo ideal, usou-se o escore bruto $h_i$ nessa equação. Dividir todos os escores pela mesma soma preserva os pontos de empate.
 
 \subsection{Dados e verificação do modelo}
-Os julgamentos definem os pesos. As estimativas e os cálculos por hectare fornecem os desempenhos. A ficha permite contar as limpezas com pouco mato e sem dano visível. Esse confronto é descritivo. As categorias visuais não definem taxas, pesos ou distribuições.
+Os julgamentos definem os pesos e os dados por hectare descrevem os desempenhos. A ficha de campo permite contar as limpezas com pouco mato e sem dano visível. Essas categorias servem apenas à comparação descritiva.
 
-Conferiram-se as prioridades de M2 por razões diretas e autovetor nos dois cortes e a equação~\eqref{eq:equivalente} com tolerância absoluta de $10^{-12}$. O suplemento detalha as demais verificações.
+Nos dois filtros, compararam-se as prioridades obtidas por razões contínuas com as do autovetor. Verificou-se também a equação~\eqref{eq:equivalente}. A tolerância absoluta foi de $10^{-12}$. O suplemento detalha as demais verificações.
 
 \section{Resultados e discussão}\label{sec:resultados}
 \subsection{Construção das preferências no AHP}
-A média geométrica das seis comparações entre critérios gerou a matriz a seguir. As linhas e colunas seguem a ordem custo, operação, desempenho agronômico e recursos. O cálculo usou as razões do Apêndice~\ref{sec:apendice} sem arredondamento.
+A média geométrica dos julgamentos individuais gerou a matriz abaixo. As linhas e colunas seguem a ordem custo, operação, desempenho agronômico e recursos. Usaram-se as razões originais, sem arredondamento.
 \[
 A\simeq\begin{pmatrix}
 1&0{,}693&0{,}322&2{,}289\\
@@ -371,11 +379,11 @@ A\simeq\begin{pmatrix}
 0{,}437&0{,}322&0{,}146&1
 \end{pmatrix}.
 \]
-O autovalor principal foi $4{,}001806$, com $RC=0{,}067\%$. Os pesos dos critérios foram 16,92\% para custo, 24,62\% para operação, 50,89\% para desempenho agronômico e 7,57\% para recursos.
+O desempenho agronômico concentrou 50,89\% do peso da decisão, seguido por operação (24,62\%), custo (16,92\%) e recursos (7,57\%). O autovalor principal foi $4{,}001806$ e a razão de consistência, $0{,}067\%$.
 
-Dentro do desempenho agronômico, o controle recebeu 59,05\% e o dano, 40,95\%. O peso global do controle é, portanto, $0{,}5089\times0{,}5905\simeq0{,}3005$, ou 30,05\%.
+Dentro do desempenho agronômico, o controle recebeu 59,05\% e o dano, 40,95\%. Multiplicar cada parcela pelo peso do critério dá o peso global. Para o controle, $0{,}5089\times0{,}5905\simeq0{,}3005$.
 
-Os pesos globais de controle (30,05\%) e dano (20,84\%) se aproximam dos 30\% e 19\% de \citet{unal2024} para eficácia e dano na seleção de pulverizadores. Os equipamentos e os participantes distintos limitam essa comparação.
+Os pesos globais de controle (30,05\%) e dano (20,84\%) se aproximam dos 30\% e 19\% encontrados por \citet{unal2024} para eficácia e dano na seleção de pulverizadores. As diferenças entre equipamentos e participantes limitam a comparação.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -387,15 +395,17 @@ Luiz & 13,54 & 13,54 & 16,49 & 49,47 & 6,95 & 0,051\\
 Henrique & 15,39 & 47,73 & 21,60 & 7,20 & 8,09 & 0,783\\
 Grupo & 16,92 & 24,62 & 30,05 & 20,84 & 7,57 & 0,067\\\bottomrule
 \end{tabular*}
-\fonte{julgamentos do Apêndice~\ref{sec:apendice} e cálculos dos autores.}
+\fonte{cálculos dos autores a partir dos julgamentos dos três participantes.}
 \nota{A linha do grupo resulta da média geométrica dos julgamentos antes do cálculo dos pesos. A soma dos cinco pesos pode variar por arredondamento.}
 \end{table*}
 
-Henrique atribuiu 7,20\% do peso global ao dano e Luiz, 49,47\% (Tabela~\ref{tab:pesos}). A RC mede a coerência das razões na matriz. O valor coletivo de 0,067\% não mede o consenso entre os três participantes.
+A baixa razão de consistência indica coerência entre os julgamentos agregados. Ela pode coexistir com diferenças expressivas entre os participantes. Na Tabela~\ref{tab:pesos}, Henrique atribuiu 7,20\% do peso global ao dano e Luiz, 49,47\%.
 
-João e Henrique chegaram ao mesmo líder que o grupo em cada regra. Para Luiz, o manual liderou nas escalas discreta e linear e o robô, nas razões contínuas. Sem Henrique, o grupo reproduziu o resultado de Luiz (Tabela~\ref{tab:perfis}, Apêndice~\ref{sec:apendice}).
+Na síntese distributiva com controle mínimo de 80\%, o trator liderou para João, Henrique e o grupo nas três regras. Para Luiz, o manual liderou nas escalas discreta e linear e o robô, nas razões contínuas.
 
-Na variante com trabalho humano, a razão coletiva entre capacidade e trabalho foi $\sqrt[3]{5}$. A capacidade recebeu 63,10\% do peso da operação. Ao trabalho couberam 36,90\%, equivalentes a 9,09\% do peso global.
+Sem Henrique, o resultado coletivo coincidiu com o de Luiz. O Apêndice~\ref{sec:apendice} reúne os julgamentos e os resultados por perfil.
+
+Ao incluir o trabalho humano na operação, a razão coletiva entre capacidade e trabalho foi $\sqrt[3]{5}$. A capacidade recebeu 63,10\% do peso da operação e o trabalho, 36,90\%, ou 9,09\% do total.
 
 \begin{figure*}[t]
 \caption{Manejo líder conforme o peso do controle de plantas daninhas no desempenho agronômico (C3)}\label{fig:q08}
@@ -404,12 +414,14 @@ Na variante com trabalho humano, a razão coletiva entre capacidade e trabalho f
 \nota{O eixo horizontal indica a importância atribuída ao controle dentro do critério agronômico. Já o primeiro número do filtro indica o controle mínimo exigido na lavoura. Os triângulos marcam o peso do grupo e os limites entre faixas, os empates. Usaram-se razões contínuas, julgamentos agregados e desempenhos fixos.}
 \end{figure*}
 
-\textbf{Quanto pesa o controle?} Na síntese distributiva, com controle mínimo de 80\%, o trator supera o robô quando o peso local do controle ultrapassa 49,09\%. Com mínimo de 85\%, o trator supera o manual acima de 80,23\% (equação~\eqref{eq:limiar}).
+\textbf{Quanto pesa o controle?} A Figura~\ref{fig:q08} mostra os pontos de troca de liderança calculados pela equação~\eqref{eq:limiar}.
 
-Na síntese ideal, com mínimo de 80\%, o manual lidera entre 51,62\% e 64,28\% (Figura~\ref{fig:q08}). O peso do grupo, 59,05\%, está nessa faixa. Com mínimo de 85\%, o manual lidera até o empate em 73,21\%.
+Na síntese distributiva com controle mínimo de 80\%, o trator supera o robô quando o peso local do controle passa de 49,09\%. Com mínimo de 85\%, supera o manual acima de 80,23\%.
+
+Na síntese ideal, com mínimo de 80\%, o manual lidera entre 51,62\% e 64,28\%. O peso atribuído pelo grupo, 59,05\%, situa-se nesse intervalo. Com mínimo de 85\%, o manual lidera até o empate em 73,21\%.
 
 \subsection{Efeito da síntese sobre a ordem dos manejos}\label{sec:inversao}
-Com entradas fixas, os manejos manual e mecânico têm controle de 90\%. O robô atinge exatamente os 80\% exigidos no primeiro corte e o mecânico atinge o teto de dano de 10\%. Ao elevar o mínimo de controle a 85\%, apenas o robô sai. Se as notas iniciais forem preservadas, a ordem dos dois remanescentes se mantém.
+O controle estimado é de 90\% para manual e trator e de 80\% para o robô. O dano do trator atinge o teto de 10\%. Exigir 85\% de controle exclui só o robô. Se as notas iniciais forem mantidas, a ordem dos demais se conserva.
 
 
 \begin{table}[t]
@@ -427,7 +439,7 @@ Ideal & 85/10 & \textbf{51,31} & 48,69 & ---\\\bottomrule
 \nota{O filtro exige controle mínimo de 80\% ou 85\% e dano máximo de 10\%. O traço indica exclusão. As somas podem variar por arredondamento.}
 \end{table}
 
-Com a síntese distributiva, o trator perde a liderança para o manual nas três regras de pontuação (Tabela~\ref{tab:comparacao}). Com razões contínuas e síntese ideal, o manual lidera nos dois filtros (Tabela~\ref{tab:modos}). A interpretação da inversão depende da referência adotada \citep{millet2000,schenkerman1994}.
+Ao recalcular as notas na síntese distributiva, o manual ultrapassa o trator nas três regras de pontuação. Na síntese ideal com razões contínuas, o manual lidera nos dois filtros (Tabela~\ref{tab:modos}).
 
 \begin{table}[t]\centering\footnotesize
 \caption{Pesos do AHP e coeficientes da síntese ideal (\%). As últimas colunas mostram a margem do manual sobre o trator em pontos percentuais}\label{tab:coeficientes}
@@ -447,19 +459,23 @@ Saldo & & & & $-1{,}342$ & $+0{,}507$\\\bottomrule
 \nota{Razões contínuas e julgamentos agregados. Cálculos sem arredondamento pelas equações~\eqref{eq:margem} e~\eqref{eq:equivalente}.}
 \end{table}
 
-Por que a escolha muda mesmo com os três manejos disponíveis? Na Tabela~\ref{tab:coeficientes}, manual e trator empatam em custo e controle. Na síntese ideal, a vantagem do trator em capacidade cai 2,940 pontos, mais do que o manual perde em dano e energia. A margem passa de $-1{,}342$ para $+0{,}507$ ponto.
+\textbf{Com os três manejos.} Manual e trator empatam em custo e controle. A escolha depende de quanto a capacidade do trator compensa as vantagens do manual em dano e energia (Tabela~\ref{tab:coeficientes}).
 
-O coeficiente de 16,98\% permite expressar a contribuição da capacidade na escala distributiva (equação~\eqref{eq:equivalente}). Seu peso no AHP continua em 24,62\%.
+Ao trocar a soma pelo máximo como divisor, a vantagem do trator em capacidade cai 2,940 pontos. A redução supera a perda do manual em dano e energia. A margem do manual passa de $-1{,}342$ para $+0{,}507$ ponto.
 
-A equação~\eqref{eq:margem} explica a inversão na síntese distributiva. Sem o robô, a vantagem do manual sobre o trator em dano passa de $+4{,}57$ a $+8{,}93$ pontos e em energia, de $+3{,}56$ a $+6{,}88$.
+O peso da capacidade no AHP continua em 24,62\%. O coeficiente de 16,98\% expressa a contribuição desse indicador na síntese ideal quando os dois modos são comparados na mesma escala.
 
-A vantagem do trator em capacidade também cresce. Sua contribuição à margem do manual passa de $-9{,}47$ a $-11{,}19$ pontos. O ganho em dano e energia prevalece e o saldo passa de $-1{,}34$ a $+4{,}62$ pontos.
+\textbf{Sem o robô.} Na síntese distributiva, a soma das notas diminui em cada indicador. A vantagem do manual em dano passa de $+4{,}57$ a $+8{,}93$ pontos e em energia, de $+3{,}56$ a $+6{,}88$.
 
-Na síntese ideal, a saída do robô transfere ao manual a referência de menor dano. O manual já era a referência em energia, com consumo direto nulo.
+A vantagem do trator em capacidade também cresce. Sua contribuição à margem do manual passa de $-9{,}47$ a $-11{,}19$ pontos. Prevalece o ganho em dano e energia, e a margem passa de $-1{,}34$ a $+4{,}62$ pontos.
+
+Na síntese ideal, o manual passa a ser a referência de menor dano e continua a ser a de menor consumo de energia. O Apêndice~\ref{sec:comparacoes} examina o efeito das escalas e dos empates.
 
 
 \subsection{Inversões de ordem nas simulações}
-Dos 100.000 sorteios, 19.423 admitiram os três manejos com controle mínimo de 80\% e dano máximo de 10\%. Em 10.843 deles, elevar o mínimo para 85\% excluiu apenas o robô. Nesse conjunto, manual e trator nunca empataram. A Tabela~\ref{tab:cruzamento} compara os dois modos de síntese e as duas formas de agregação com razões contínuas.
+Dos 100.000 sorteios, 19.423 admitiram os três manejos com controle mínimo de 80\% e dano máximo de 10\%. Em 10.843 deles, elevar o mínimo para 85\% excluiu apenas o robô. Nesse conjunto, manual e trator nunca empataram.
+
+Com os julgamentos agregados, a ordem entre manual e trator se inverteu em 42,45\% desses 10.843 sorteios na síntese distributiva e em 9,51\% na ideal (Tabela~\ref{tab:cruzamento}).
 
 \begin{table}[t]\centering\footnotesize
 \caption{Inversões entre manual e trator ao elevar o controle mínimo de 80\% para 85\% nos mesmos 10.843 sorteios. As colunas Manual e Trator indicam quem passou à frente}\label{tab:cruzamento}
@@ -482,13 +498,13 @@ AIP & Ideal & 1.198 & 2 & 1.200 & 11,07\\\bottomrule
 \nota{Cada ponto compara as margens antes e depois da exclusão do robô. Valores positivos favorecem o manual. As áreas sombreadas indicam inversões do par. O detalhe em (b) amplia a região próxima ao zero.}
 \end{figure*}
 
-A Figura~\ref{fig:margens_pareadas} mostra que a maioria das inversões favoreceu o manual. Na síntese ideal, 9,41\% dos sorteios passaram a favorecer o manual e 0,10\% o mecânico. Nas 11 inversões em favor do mecânico, a margem absoluta ficou abaixo de 0,24 ponto percentual em ambos os cortes.
+Na distributiva, todas as inversões favoreceram o manual. Na ideal, o manual passou à frente em 9,41\% dos sorteios e o trator em 0,10\%. A Figura~\ref{fig:margens_pareadas} mostra que, nos 11 casos favoráveis ao trator, a margem absoluta ficou abaixo de 0,24 ponto nos dois filtros.
 
-Ao agregar os julgamentos (AIJ), houve 1.030 inversões comuns aos dois modos, 11 delas em sentidos opostos. Só a distributiva inverteu em 3.573 casos e só a ideal em um (Tabela~\ref{tab:pareamento}).
+Houve 1.030 inversões comuns aos dois modos, 11 delas em sentidos opostos. Em 3.573 sorteios, só a distributiva inverteu a ordem. Em um, só a ideal.
 
-A diferença entre as frequências de inversão foi de 32,94 pontos percentuais (42,45\% contra 9,51\%). O erro padrão de Monte Carlo de 0,45 ponto mede a precisão numérica dessa diferença. Os sorteios simulam cenários e não equivalem a repetições de campo.
+A diferença foi de 32,94 pontos percentuais. O erro padrão de Monte Carlo de 0,45 ponto mede a precisão numérica da diferença. Os sorteios não equivalem a repetições de campo.
 
-\textbf{Quando muda o vencedor?} Das inversões do par, 476 na distributiva e 494 na ideal ocorreram quando o robô liderava. Nesses casos, os manejos que trocaram de ordem ocupavam a segunda e a terceira posições iniciais.
+\textbf{Quando muda o vencedor?} Em 476 inversões na distributiva e 494 na ideal, o robô liderava. Manual e trator disputavam o segundo lugar e a saída do robô já exigia outro vencedor.
 
 
 \begin{table}[t]\centering\footnotesize
@@ -504,16 +520,16 @@ Frequência (\%) & 44,88 & 16,42\\\bottomrule
 \fonte{simulação dos autores.}
 \end{table}
 
-O vencedor geral mudou em 44,88\% dos sorteios na síntese distributiva e em 16,42\% na ideal (Tabela~\ref{tab:lider}). A diferença foi de 28,46 pontos, com erro padrão de 0,46. A saída do robô obriga a escolha de outro manejo sempre que ele lidera, mesmo que o par preserve a ordem.
+A Tabela~\ref{tab:lider} distingue a exclusão do líder da perda de sua vantagem. O vencedor mudou em 44,88\% dos sorteios na distributiva e 16,42\% na ideal. A diferença foi de 28,46 pontos, com erro padrão de 0,46.
 
 
-\textbf{O que muda ao excluir o robô?} Em 3.835 sorteios, a saída do robô preservou o melhor resultado em cada indicador. A síntese ideal manteve a ordem entre manual e trator nesses casos. A distributiva registrou 1.418 inversões, pois o robô contribuía para todas as somas.
+\textbf{O que explica a diferença?} Em 3.835 sorteios, a saída do robô preservou a melhor nota de cada indicador. A síntese ideal manteve a ordem em todos eles. A distributiva registrou 1.418 inversões, pois as somas mudaram.
 
-Nas 11 inversões em favor do trator na síntese ideal com julgamentos agregados, só a referência de custo mudou. O robô era o mais barato, seguido pelo trator. Sua saída ampliou a vantagem do trator sobre o manual. Em 989 das 1.020 inversões favoráveis ao manual, bastou mudar a referência de dano (Apêndice~\ref{sec:diagnostico}).
+Nas 11 inversões favoráveis ao trator na síntese ideal, só a referência de custo mudou. A saída do robô, o mais barato, ampliou a vantagem do trator sobre o manual. Em 989 das 1.020 inversões a favor do manual, bastou atualizar a referência de dano.
 
-Ao combinar as prioridades finais de cada pessoa (AIP), a diferença entre modos caiu para 27,37 pontos. Em relação à agregação dos julgamentos, as inversões diminuíram 4,01 pontos na distributiva e aumentaram 1,56 na ideal. Mudaram tanto a etapa da agregação quanto o tipo de média.
+Ao combinar as prioridades individuais em vez dos julgamentos, a frequência de inversões caiu 4,01 pontos na distributiva e subiu 1,56 na ideal. A diferença caiu para 27,37 pontos. Mudaram tanto a etapa de agregação quanto o tipo de média.
 
-Com julgamentos agregados e margem superior a um ponto nos dois filtros, houve inversão em 23,70\% dos sorteios na distributiva e em 1,28\% na ideal. A diferença persiste mesmo quando se excluem os resultados mais próximos do empate (Tabela~\ref{tab:tolerancias}).
+Com julgamentos agregados, mesmo exigindo margem acima de um ponto nos dois filtros, houve inversão em 23,70\% dos sorteios na distributiva e 1,28\% na ideal. O Apêndice~\ref{sec:diagnostico} detalha os testes.
 
 \begin{figure*}[t]
 \caption{Frequência de liderança por conjunto de manejos elegíveis com controle mínimo de 80\% e dano máximo de 10\%}\label{fig:elegiveis}
@@ -524,37 +540,47 @@ Com julgamentos agregados e margem superior a um ponto nos dois filtros, houve i
 
 
 \subsection{Implicações para a decisão na propriedade}
-\textbf{Quanto pesa o trabalho familiar?} Com dados fixos e controle mínimo de 80\%, incluir as horas de trabalho ao lado da capacidade levou o robô à liderança nos dois modos. Ele obteve 34,13\% na distributiva e 34,23\% na ideal. Ao redistribuir o peso do trabalho entre os demais indicadores, o robô liderou apenas na distributiva.
+\textbf{Quanto pesa o trabalho familiar?} Uma limpeza dos seis hectares requer 18 horas de trator, 48 de equipe manual ou 72 de robô sob supervisão integral. Se a família precisa da equipe em outras tarefas, o tempo de trabalho tem valor além do custo.
 
-Nas três formas de considerar o trabalho humano, a síntese distributiva apresentou mais inversões entre manual e trator. A diferença entre modos variou de 21,22 a 32,94 pontos percentuais (Tabela~\ref{tab:hierarquia}).
+Com dados fixos e controle mínimo de 80\%, incluir as horas de trabalho na operação levou o robô à liderança, com 34,13\% na distributiva e 34,23\% na ideal. Ao redistribuir esse peso entre os demais indicadores, o robô liderou só na distributiva.
 
-A mão de obra pode ter valor além da despesa se a família precisar de pessoas para outras tarefas na mesma janela de manejo. Uma cobertura dos seis hectares demanda 18 horas de trator, 48 de equipe manual ou 72 de robô sob supervisão integral.
-
-\textbf{Quanto vale reduzir o dano?} Com controle mínimo de 80\%, os líderes se mantiveram para $\beta=0{,}9$ e $1{,}1$. Com $\beta=0{,}5$, o trator liderou nos dois modos. Com $\beta=1{,}5$, o robô liderou em ambos. Quanto maior o expoente, mais se valoriza a redução do dano.
-
-O controle estimado do robô, 80\%, coincide com o mínimo exigido. Esse valor é a moda da distribuição triangular adotada. Nessa distribuição, a probabilidade de superar 80\% é de um terço. Já o dano de referência do trator coincide com o teto de 10\%.
-
-O manual liderou em 69,06\% dos 100.000 sorteios, mas em 27.802 era a única opção elegível (Figura~\ref{fig:elegiveis}). Entre os 19.423 sorteios com os três manejos disponíveis, o mecânico liderou em 70,57\%. A frequência global reflete tanto a elegibilidade quanto a posição entre os concorrentes.
-
-\textbf{Alcance da ficha.} Em três das quatro limpezas robóticas não houve dano visível. Só uma também deixou pouco mato. Sem esse registro, a fração conjunta cai de 1/4 para 0/3 (Tabela~\ref{tab:campoc3}).
-
-A ficha não confirma os 80\% de controle ou os 3\% de dano. A participação do desenvolvedor e a relação de trabalho podem influenciar julgamentos e relatos.
-
-A família pode começar verificando se há tempo e pessoas para cobrir os seis hectares. Um prazo obrigatório entraria no filtro. A janela local de manejo não foi registrada.
+Nas três formas de considerar o trabalho, a distributiva teve de 21,22 a 32,94 pontos percentuais mais inversões entre manual e trator. O Apêndice~\ref{sec:variantes} reúne os testes de sensibilidade e os registros de campo.
 
 
-\textbf{Quais dados priorizar?} O controle estimado do robô e o dano de referência do trator coincidem com os limites de 80\% e 10\%. Elevar o mínimo de controle a 80,01\% já exclui o robô no modelo. Os registros locais não distinguem esses dois níveis.
 
-Para rever essas taxas, seria útil contar as plantas daninhas antes e depois da capina na mesma área e registrar o total de pés de milho avaliados e quantos sofreram dano.
+\textbf{Quanto vale reduzir o dano?} Quanto maior o expoente $\beta$, mais se valoriza o menor dano. Com controle mínimo de 80\%, os líderes se mantiveram para $\beta=0{,}9$ e $1{,}1$. Nos dois modos, o trator liderou com $\beta=0{,}5$ e o robô com $\beta=1{,}5$.
 
-Repetições independentes em parcelas comparáveis permitiriam estimar a variação dessas taxas. Mantendo os pesos do AHP e a regra de síntese, a família poderia verificar se a ordem se mantém ao atualizar os desempenhos.
+Os filtros também afetam a escolha. O dano de referência do trator coincide com o teto de 10\%. O controle estimado do robô, 80\%, coincide com o mínimo e com a moda da distribuição triangular. Só um terço dessa distribuição supera o mínimo.
 
+O manual liderou em 69,06\% dos 100.000 sorteios, mas em 27.802 era a única opção elegível. Quando os três manejos puderam competir, o trator liderou em 70,57\% dos 19.423 sorteios (Figura~\ref{fig:elegiveis}).
+
+\textbf{Alcance da ficha.} Em três das quatro limpezas robóticas não houve dano visível. Só uma delas também deixou pouco mato. Sem esse registro, a fração conjunta cai de 1/4 para 0/3.
+
+A ficha não permite confirmar os 80\% de controle ou os 3\% de dano. A participação do desenvolvedor e a relação de trabalho podem influenciar julgamentos e relatos.
+
+
+
+
+\textbf{Quais dados priorizar?} Um prazo obrigatório para a capina poderia excluir manejos demorados. A janela local de manejo não foi registrada.
+
+Também importa conferir as taxas que coincidem com os limites do filtro. No modelo, elevar o controle mínimo a 80,01\% já exclui o robô. Os registros locais não distinguem 80\% de 80,01\%.
+
+Para rever o controle e o dano, seria útil contar as plantas daninhas na mesma área antes e depois da capina e registrar quantos pés de milho foram examinados e quantos sofreram dano.
+
+Repetições independentes em parcelas comparáveis permitiriam estimar a variação das taxas e testar se a classificação se mantém com os mesmos pesos e a mesma regra de síntese.
+\newpage
 \section{Conclusões}\label{sec:conclusoes}
-A escolha do manejo mostrou-se sensível à forma de combinar as prioridades do AHP. Com controle mínimo de 80\%, dano máximo de 10\% e desempenhos fixos, o trator liderou na síntese distributiva e o manual na ideal. Quando as horas de trabalho humano passaram a dividir com a capacidade o peso da operação, o robô liderou em ambas.
+A escolha do manejo foi sensível a duas decisões na aplicação do AHP. A primeira foi como comparar as notas. Com desempenhos fixos, controle mínimo de 80\% e dano máximo de 10\%, o trator liderou na síntese distributiva e o manual na ideal.
 
-Nas três formas de considerar o trabalho, a síntese ideal preservou com mais frequência a ordem entre manual e trator. Quando a exigência de 85\% de controle excluiu apenas o robô, a frequência de inversões foi de 21,22 a 32,94 pontos percentuais menor na síntese ideal. Essa estabilidade nas simulações não demonstra maior fidelidade às preferências da família.
+A segunda foi como representar o trabalho humano. Quando as horas de trabalho passaram a dividir com a capacidade o peso da operação, o robô liderou nos dois modos.
 
-Os oito registros de uma safra permitem iniciar a análise, mas não demonstram superioridade agronômica. O AHP ajuda a distinguir o que depende de medição e o que depende de preferência. Contagens em campo podem esclarecer se o robô atende ao controle exigido. Cabe à família decidir quanto vale liberar a equipe para outras tarefas.
+Quando elevar o controle mínimo de 80\% para 85\% excluiu apenas o robô, a síntese ideal preservou com mais frequência a ordem entre manual e trator.
+
+Nas três formas de considerar o trabalho, a frequência de inversões foi de 21,22 a 32,94 pontos percentuais menor na síntese ideal. Essa estabilidade nas simulações não demonstra que ela represente melhor as preferências da família.
+
+Os oito registros de uma safra permitem iniciar a análise, mas não demonstram superioridade agronômica. O AHP ajuda a distinguir o que a família pode medir do que precisa decidir.
+
+Contagens em campo podem esclarecer se o robô atinge o controle exigido. Cabe à família decidir quanto vale liberar a equipe para outras tarefas.
 
 \newpage
 \tituloLivre{Declarações}
@@ -630,6 +656,7 @@ Q08\quad Controle de plantas daninhas / dano ao milho & 3 & 1/3 & 3\\
 \end{tabular*}
 \fonte{transcrição dos julgamentos no código do estudo.}
 \nota{Em cada linha, 1 indica igual importância. Valores maiores que 1 favorecem o primeiro elemento e menores que 1, o segundo. A comparação entre energia e ingrediente ativo (Q09) integra apenas o suplemento. Os formulários originais não integram o pacote.}\par\end{bloco}
+A Tabela~\ref{tab:perfis} mostra como a composição do grupo afeta a escolha quando se mantêm os mesmos desempenhos.
 \begin{bloco}
 \centering\footnotesize
 \captionof{table}{Manejo líder por composição do grupo e regra de pontuação, com síntese distributiva, dados fixos, controle mínimo de 80\% e dano máximo de 10\%}\label{tab:perfis}
@@ -696,6 +723,7 @@ $\varepsilon$ (p.p.) & Inversões & \% & Inversões & \%\\\midrule
 Se $H_d=\sum_i h_i^{(d)}$, calcular a média dos escores brutos antes de normalizar equivale a ponderar cada vetor unitário por $H_d/\sum_r H_r$. Nessa variante foram 1.030 inversões (9,50\%), das quais 1.016 favoreceram o manual e 14 o mecânico. A Tabela~\ref{tab:cruzamento} usa contribuição igual de cada vetor normalizado. Essa convenção produziu 1.200 inversões.
 
 \subsection{Concordância sobre a ocorrência da inversão}
+A Tabela~\ref{tab:pareamento} mostra em quantos sorteios os dois modos concordaram quanto à inversão.
 \begin{bloco}\centering\footnotesize
 \captionof{table}{Inversões entre manual e trator com julgamentos agregados. Cada sorteio aparece uma vez. Manter a ordem nos dois modos admite líderes distintos}\label{tab:pareamento}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -728,7 +756,7 @@ Redistribuição proporcional & Robô & Manual & 26,39 & 5,17 & 21,22\\\bottomru
 \end{bloco}
 
 \subsection{Função de valor para o dano}
-A razão de utilidades para dois danos positivos $d_a$ e $d_b$ é $(d_b/d_a)^\beta$. Aumentar o expoente amplia a vantagem do menor dano. Os valores de $\beta$ são testes exploratórios, sem calibração pelos participantes.
+Na análise da Tabela~\ref{tab:expoentes}, a razão de utilidades para dois danos positivos $d_a$ e $d_b$ é $(d_b/d_a)^\beta$. Aumentar o expoente amplia a vantagem do menor dano. Os valores de $\beta$ são testes exploratórios, sem calibração pelos participantes.
 
 \begin{bloco}\centering\footnotesize
 \captionof{table}{Efeito do valor atribuído à redução do dano. Usaram-se razões contínuas, julgamentos agregados, apenas a capacidade no critério operação e os mesmos 10.843 sorteios. A referência é $\beta=1$}\label{tab:expoentes}
@@ -744,10 +772,11 @@ $\beta$ & Distributiva & Ideal & Distributiva & Ideal\\\midrule
 2,0 & Robô & Robô & 34,74 & 18,15\\\bottomrule
 \end{tabular*}
 \fonte{cálculos e simulações dos autores.}
-\nota{Por bisseção, o empate entre trator e robô na liderança distributiva ocorreu em $\beta\simeq1{,}375$. Na ideal, as transições foram de trator para manual em 0,720 e de manual para robô em 1,318 (Tabela~\ref{tab:expoentes}). Esses valores são expoentes da função, não percentuais de dano.}
+\nota{Por bisseção, o empate entre trator e robô na liderança distributiva ocorreu em $\beta\simeq1{,}375$. Na ideal, as transições foram de trator para manual em 0,720 e de manual para robô em 1,318. Esses valores são expoentes da função, não percentuais de dano.}
 \end{bloco}
 
 \subsection{O que a ficha permite conferir}
+A Tabela~\ref{tab:campoc3} compara os registros visuais com as prioridades calculadas pelo AHP.
 \begin{bloco}
 \centering\footnotesize
 \captionof{table}{Limpezas registradas e prioridades no desempenho agronômico. As frações descrevem as limpezas de cada manejo. Os percentuais distribuem o peso de controle e dano entre os manejos}\label{tab:campoc3}
@@ -764,7 +793,7 @@ Robô & 4 & 2/4 & 3/4 & 1/4 & 33,42 & \textbf{38,14} & 23,58\\
 \bottomrule
 \end{tabular*}
 \fonte{ficha da propriedade e cálculos dos autores com as entradas de referência.}
-\nota{A coluna \emph{Ambos} foi calculada a partir das duas respostas na mesma linha. Em cada manejo, as frações da Tabela~\ref{tab:campoc3} se referem às limpezas do mesmo talhão. Apenas uma anotação de outubro reuniu pouco mato e ausência de dano visível. Ao retirá-la, a fração robótica passa de 1/4 a 0/3.}
+\nota{A coluna \emph{Ambos} reúne as limpezas com pouco mato e sem dano visível. Cada manejo corresponde a um talhão. Apenas uma anotação de outubro reuniu essas condições para o robô. Sem ela, a fração passa de 1/4 para 0/3.}
 \end{bloco}
 
 O trator e o robô deixaram pouco mato em metade dos registros. Sem a infestação inicial, o mesmo resíduo pode corresponder a reduções distintas. As prioridades calculadas não medem taxas de controle.
