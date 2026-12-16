@@ -248,24 +248,68 @@ Os julgamentos do Quadro~\ref{qua:comparacoes} definem os pesos. O desempenho po
 
 Despesa e disponibilidade de pessoas são restrições distintas. Se a preocupação for apenas financeira, considerar também as horas pode contar o trabalho duas vezes.
 
-\subsection{Comparações e consistência no AHP}
-Na matriz positiva $A=(a_{ij})$, $a_{ij}$ indica a importância de $i$ em relação a $j$. Como $a_{ii}=1$ e $a_{ji}=1/a_{ij}$, bastam $n(n-1)/2$ comparações, ou seis para quatro critérios (Q01 a Q06).
+\subsection{Obtenção dos pesos e verificação da consistência no AHP}
+Quanto peso dar ao controle de plantas daninhas e à prevenção de danos ao milho? Para responder a essa questão, cada participante indicou qual dos dois objetivos considerava mais importante e com que intensidade.
 
-Na escala de Saaty, 1 indica igual importância e 9, importância extrema do primeiro elemento \citep{saaty2008}. Em Q08, João e Henrique priorizaram o controle de plantas daninhas ($3$) e Luiz, a prevenção de danos ao milho ($1/3$).
+O mesmo procedimento se aplicou aos quatro critérios da hierarquia. Ao comparar um par por vez, os participantes puderam expressar suas preferências na escala de Saaty (Quadro~\ref{qua:escala}) sem precisar atribuir percentuais aos critérios de antemão.
 
-A média geométrica agrega os julgamentos de $D$ pessoas com a mesma influência \citep{forman1998}. Usou-se $D=3$ no grupo, $D=2$ nos pares e $D=1$ nos perfis individuais.
+\begin{table}[htb]\centering\footnotesize
+\refstepcounter{quadro}\label{qua:escala}
+{\raggedright\textbf{Quadro~\thequadro} --- Escala de Saaty nas comparações\par}\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}\toprule
+Valor & Intensidade da preferência\\\midrule
+1 & Igual importância\\
+3 & Moderada\\
+5 & Forte\\
+7 & Muito forte\\
+9 & Extrema\\
+2, 4, 6 e 8 & Graus intermediários\\\bottomrule
+\end{tabular*}
+\fonte{adaptado de \citet{saaty2008}.}
+\nota{Se o primeiro elemento é o preferido, usa-se o valor da escala. Se o segundo é o preferido, usa-se o recíproco.}
+\end{table}
+
+Na matriz de comparações $A$, cada resposta $a_{ij}$ expressa a importância do elemento $i$ em relação a $j$. Uma vez conhecida essa razão, a comparação inversa é dada por $a_{ji}=1/a_{ij}$. Como a comparação de um elemento consigo mesmo indica igualdade, $a_{ii}=1$.
+
+Basta, portanto, avaliar cada par uma vez. Para $n$ elementos, são necessárias $n(n-1)/2$ comparações. Os quatro critérios exigiram seis julgamentos por participante (Q01 a Q06).
+
+\textbf{Julgamentos do grupo.} Para representar a família como uma única unidade de decisão, adotou-se a agregação dos julgamentos individuais (AIJ), com igual influência de cada participante.
+
+A média geométrica foi escolhida porque preserva a reciprocidade das comparações \citep{forman1998}. Assim, inverter a ordem dos elementos inverte também a razão coletiva. Duas preferências opostas de mesma intensidade, como $3$ e $1/3$, se equilibram e resultam em igual importância.
+
+Para cada par, combinaram-se as respostas $a_{ij}^{(d)}$ dos $D$ participantes pela expressão
 \begin{equation}
 a_{ij}=\left(\prod_{d=1}^{D} a_{ij}^{(d)}\right)^{1/D}.
 \end{equation}
-Essa média preserva a reciprocidade. Para controle e dano, as respostas $3$, $1/3$ e $3$ produzem $r=\sqrt[3]{3}$. O peso local do controle é $r/(1+r)$ e o do dano, $1/(1+r)$.
+Usou-se $D=3$ para a equipe, $D=2$ para as duplas e $D=1$ para os perfis individuais.
 
-Há consistência exata se $a_{ij}a_{jk}=a_{ik}$ em todo trio. Nesse caso, $a_{ij}=w_i/w_j$, $Aw=nw$ e o maior autovalor é $n$ \citep{saaty1977}.
+Na comparação entre controle e prevenção de danos (Q08), João e Henrique priorizaram o controle ($3$), enquanto Luiz priorizou a prevenção de danos ($1/3$). A razão coletiva foi
+\[
+r=\sqrt[3]{3\times(1/3)\times3}=\sqrt[3]{3}\simeq1{,}442.
+\]
+Os pesos locais devem somar 1 e manter a proporção de $r$ para 1. Assim, o controle recebeu $r/(1+r)\simeq59{,}05\%$ do peso agronômico e a prevenção de danos, $1/(1+r)\simeq40{,}95\%$.
 
-Em geral, estima-se $w$ por $Aw=\lambda_{\max}w$, com $\sum_i w_i=1$. Para $n>2$, o índice aleatório $RI_n$ permite calcular a razão de consistência ($RC$).
+\textbf{Dos pares ao conjunto de critérios.} Para dois indicadores, uma única razão determina os pesos. Com quatro critérios, porém, a comparação direta entre dois deles pode divergir da que se obtém por intermédio de um terceiro.
+
+Na matriz da equipe (Apêndice~\ref{sec:apendice}), a razão entre custo e recursos foi de 2,29. No entanto, a razão custo/operação multiplicada pela razão operação/recursos foi de 2,15. Nenhum conjunto de pesos reproduz exatamente os dois valores.
+
+Para entender como o AHP lida com essa diferença, considere primeiro o caso em que as comparações diretas e indiretas coincidem. Se $a_{ij}a_{jk}=a_{ik}$ em todos os trios, existe um vetor de pesos $w$ que reproduz cada julgamento, ou seja, $a_{ij}=w_i/w_j$.
+
+Nesse caso, cada termo $a_{ij}w_j$ equivale a $w_i$. Ao somar os $n$ termos de cada linha, obtém-se $Aw=nw$. A multiplicação pela matriz preserva, portanto, as proporções entre os pesos.
+
+Quando há divergências, o método do autovetor principal mantém essa propriedade e considera todas as comparações em conjunto \citep{saaty1977}. O fator $n$ dá lugar ao maior autovalor da matriz, $\lambda_{\max}$. O autovetor positivo associado a ele fornece os pesos, normalizados para que somem 1.
+\[
+Aw=\lambda_{\max}w,\qquad \sum_i w_i=1.
+\]
+
+\textbf{Consistência dos julgamentos.} Quanto mais $\lambda_{\max}$ se afasta de $n$, maior é a inconsistência da matriz. Para interpretar esse desvio, compara-se o índice observado com o índice médio de matrizes recíprocas aleatórias de mesma ordem ($RI_n$). Para $n>2$, obtém-se assim a razão de consistência ($RC$).
 \begin{equation}
 RC=\frac{\lambda_{\max}-n}{(n-1)RI_n}.
 \end{equation}
-Adotaram-se $RI_3=0{,}58$ e $RI_4=0{,}90$ \citep{chen2021} e o limite operacional $RC\leq0{,}10$. Matrizes recíprocas de ordem dois são consistentes por construção.
+Adotaram-se $RI_4=0{,}90$ para os quatro critérios e $RI_3=0{,}58$ na análise sem energia \citep{chen2021}. Com apenas dois elementos, há uma única comparação e a consistência é automática.
+
+Para os quatro critérios, $\lambda_{\max}\simeq4{,}001806$ e $RC\simeq0{,}067\%$, abaixo do limite operacional de 10\% ($RC\leq0{,}10$). A matriz do grupo mostrou coerência interna mesmo com a divergência entre os participantes sobre a importância de evitar danos ao milho.
 
 \subsection{Indicadores e pontuação dos manejos}
 \begin{table*}[t]\centering\footnotesize
