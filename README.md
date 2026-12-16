@@ -1,4 +1,6 @@
-# Como a síntese do AHP afeta a escolha do manejo de plantas daninhas no milho? Um estudo de caso com simulação de Monte Carlo
+# Análise da sensibilidade e da robustez do AHP na seleção de estratégias de manejo de plantas daninhas no milho
+
+*Um estudo de caso na agricultura familiar*
 
 Suplemento computacional `AHP-Graficos-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
 
