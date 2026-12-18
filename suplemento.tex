@@ -319,6 +319,8 @@ O manual manteve a liderança mais frequente com pelo menos um concorrente. Quan
 
 Com os mesmos elegíveis em 80/10, trocar as notas preservadas pelas recalculadas mudou o vencedor em 4.576, 18.261 e 14.284 sorteios de M1, M2 e M3. Em M2, a liderança manual subiu de 50,80\% para 69,06\%.
 \subsection{Variação dos requisitos mínimos}
+O teto de 10\% representa a tolerância adotada no estudo para limitar o risco de perda de produção e de lucro. Variar o teto altera a elegibilidade. As simulações não convertem plantas atingidas em perdas monetárias.
+
 \begin{center}\begin{minipage}{.94\linewidth}\centering\small
 \captionof{table}{Elegibilidade e liderança por limites de controle e dano no cenário principal. Cada percentual usa as 100.000 iterações, inclusive aquelas sem opções. As três últimas colunas indicam a frequência de vitória do manual.}\label{tab:limiares}
 \setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrrr}\toprule
@@ -393,7 +395,7 @@ Nos 16.483 casos em que a liderança passou do mecânico ao manual, a média mud
 Quando concorrem apenas manual e robô, o maior deslocamento ocorre na capacidade. Sua contribuição média para o manual sobe de 2,04 para 5,41 pontos. O saldo médio aumenta de 3,20 para 7,07 pontos, já favorável ao manual antes do recálculo.
 
 \subsection{Sensibilidade à energia e à dispersão}\label{sec:energia}
-No cenário principal, C4 representa a energia direta. As bases de cálculo diferem. O manual exclui o metabolismo, o mecânico usa 720~MJ/ha sem composição documentada e o robô usa uma estimativa de recarga.
+No cenário principal, C4 mede a energia direta. Excluiu-se o metabolismo humano, estimou-se a recarga do robô e adotou-se para o trator a premissa de 20~L/ha de diesel a 36~MJ/L, equivalentes a 720~MJ/ha.
 
 \begin{center}\begin{minipage}{.94\linewidth}
 \centering\small
@@ -430,6 +432,15 @@ Isso ocorre porque, em 80/10, o dano do mecânico e o controle do robô têm o c
 A concentração alterou as distâncias entre desempenhos e, com elas, as prioridades. A frequência de liderança depende da distribuição adotada mesmo quando a elegibilidade permanece igual. A ficha de campo não permite escolher entre as duas dispersões.
 
 Também cabe distinguir despesa e consumo físico. A recarga entra em C1 pelo valor pago e em C4 pela energia utilizada. Manter ambos faz sentido se a equipe atribui valor à economia de energia além da redução da despesa. A composição do custo do trator é desconhecida.
+
+\textbf{Valores críticos da escala de energia em M2.} Com pesos do grupo, hierarquia de referência e desempenhos fixos, seja $B_S$ a diferença entre as contribuições da capina manual e do trator nos demais indicadores. Para o conjunto elegível $S$, a margem distributiva em fração da prioridade global é
+\[
+  D_S(k)=B_S+g_E\,\frac{1-u_T(k)}{1+u_T(k)+I_S u_R(k)},\qquad
+  u_T(k)=\frac{k}{k+720},\quad u_R(k)=\frac{k}{k+0{,}729}.
+\]
+Aqui, $g_E$ é o peso da energia e $I_S$ vale 1 se o robô é elegível e 0 caso contrário. A nota da capina manual é 1. Para $k>0$, o numerador diminui e o denominador aumenta, de modo que há no máximo um empate em cada filtro.
+
+O programa \texttt{verificar\_estudo.py} localiza os zeros por bisseção entre 0,001 e 1.000~MJ/ha. O empate ocorre em 0,865373~MJ/ha com 80/10 e em 844,304531~MJ/ha com 85/10. Em 80/10, a capina manual supera o robô tanto na soma das demais contribuições quanto na nota de energia para todo $k>0$.
 
 \subsection{Distribuição dos escores e estabilidade}
 \begin{center}\begin{minipage}{.72\linewidth}
@@ -516,7 +527,7 @@ O modelo atribui à equipe manual oito horas de operação e 24~h-pessoa por hec
 
 No manejo mecânico, utilizou-se um trator Massey Ferguson 275, ano 1980. Adotaram-se três horas de operação e oito horas-pessoa por hectare.
 
-Para o trator, faltam dados sobre o implemento, a equipe e a composição dos R\$~450/ha e dos 720~MJ/ha. Os danos de 4\% em A1 e 10\% em A2 são referências sem totais de plantas disponíveis para conferência.
+Para o trator, faltam dados sobre o implemento, a equipe, a composição dos R\$~450/ha e a medição do consumo de diesel. Os danos de 4\% em A1 e 10\% em A2 são referências sem totais de plantas disponíveis para conferência.
 
 O produtor estima vida útil de dois anos com manutenção preventiva a cada safra. Para o rateio, informou uma limpeza integral dos seis hectares por safra. As quatro limpezas localizadas no talhão 3 não representam quatro coberturas da fazenda.
 

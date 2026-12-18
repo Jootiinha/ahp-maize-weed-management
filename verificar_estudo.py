@@ -143,6 +143,29 @@ def verificar_simulacoes():
     assert np.isclose(ler("comparacao_10k_100k").diferenca_pp.max(), 0.756)
 
 
+def verificar_limites_energia():
+    """Empates entre manual e trator em M2 com pesos e desempenhos fixos."""
+    for corte, publicado in [(80, 0.865), (85, 844.305)]:
+        def margem(k):
+            ids, p = run(X, "principal", "continuo", filtering=True, threshold=corte, k=k)
+            assert ids.tolist() == ([0, 1, 3] if corte == 80 else [0, 1])
+            assert len(ids) == 2 or p[2] < p[0]
+            return p[0] - p[1]
+
+        inferior, superior = 0.001, 1000.0
+        assert margem(inferior) > 0 > margem(superior)
+        while superior - inferior > 1e-9:
+            meio = (inferior + superior) / 2
+            if margem(meio) > 0:
+                inferior = meio
+            else:
+                superior = meio
+        k = (inferior + superior) / 2
+        assert round(k, 3) == publicado and abs(margem(k)) < 1e-10
+        assert margem(k - 0.001) > 0 > margem(k + 0.001)
+        print(f"M2 distributiva, filtro {corte}/10: empate em k = {k:.6f} MJ/ha.")
+
+
 def verificar_robustez():
     opcoes = ["Manual", "Mecânico", "Robô"]
     cortes = ler("cortes").set_index(["metodo", "controle_minimo"])
@@ -365,6 +388,7 @@ if __name__ == "__main__":
     verificar_campo()
     verificar_referencia()
     verificar_simulacoes()
+    verificar_limites_energia()
     verificar_robustez()
     verificar_cortes_pareados()
     verificar_sintese_ahp()
