@@ -1,98 +1,68 @@
-% !TeX program = xelatex
-\documentclass[12pt,a4paper,twocolumn]{article}
+% !TeX program = pdflatex
+% Versão PODes. Compilar este arquivo na raiz do projeto.
+\documentclass[a4paper,11pt,fleqn]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{babel}
-\babelprovide[import,main]{brazilian}
-\usepackage{amsmath,booktabs,graphicx,geometry,microtype,xcolor}
-\usepackage[authoryear,round,semicolon]{natbib}
-\usepackage{caption}
+\usepackage{podes-template}
+\usepackage{booktabs,xcolor,microtype}
 \usepackage[hidelinks]{hyperref}
-\geometry{left=18mm,right=18mm,top=18mm,bottom=19mm,footskip=26pt}
-\setlength{\columnsep}{7mm}
-\setlength{\parindent}{1.25em}
-\setlength{\emergencystretch}{1.5em}
+\setcitestyle{authoryear,round,semicolon,aysep={,}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1cm}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{4pt}
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\floatsep}{11pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
-\renewcommand{\arraystretch}{1.06}
-\DeclareCaptionLabelSeparator{travessao}{\space\textemdash\space}
-\captionsetup{font=footnotesize,labelfont=bf,labelsep=travessao,
-  justification=raggedright,singlelinecheck=false,position=above,skip=5pt}
-\newcommand{\fonte}[1]{\par\smallskip\raggedright\footnotesize Fonte: #1\par}
-\newcounter{quadro}
-\newcommand{\nota}[1]{\noindent Nota: #1\par}
-\newcommand{\universidade}{Universidade Federal Fluminense}
-\newcommand{\filete}{\par\nointerlineskip\hrule height .4pt}
-\makeatletter
-\def\ps@artigo{%
-  \let\@oddhead\@empty\let\@evenhead\@empty
-  \def\@oddfoot{\hfil\footnotesize\thepage\hfil}%
-  \let\@evenfoot\@oddfoot}
-\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\enspace}
-\renewcommand{\section}{\@startsection{section}{1}{0pt}
-  {-13pt plus -2pt minus -2pt}{6pt plus 1pt}
-  {\raggedright\bfseries\large}}
-\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
-  {-11pt plus -1pt minus -1pt}{5pt plus 1pt}
-  {\raggedright\bfseries\normalsize}}
-\makeatother
-\pagestyle{artigo}
-\raggedbottom
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.08}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.70}
 \clubpenalty=10000
 \widowpenalty=10000
-\setcounter{topnumber}{3}
-\setcounter{dbltopnumber}{3}
-\renewcommand{\topfraction}{.92}
-\renewcommand{\dbltopfraction}{.57}
-\renewcommand{\textfraction}{.07}
-\renewcommand{\floatpagefraction}{.70}
-\renewcommand{\dblfloatpagefraction}{.70}
+\raggedbottom
+\newcounter{quadro}
+\newcommand{\filete}{\par\nointerlineskip\hrule height .4pt}
+\newcommand{\fonte}[1]{\par\smallskip\raggedright\small Fonte: #1\par}
+\newcommand{\nota}[1]{\noindent Nota: #1\par}
+\newcommand{\apendice}[1]{\refstepcounter{section}%
+  \section*{Apêndice \thesection\space --- #1}}
+\setlength{\bibsep}{4pt plus 1pt}
+\newenvironment{bloco}{\par\smallskip\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par\smallskip}
 \hypersetup{pdftitle={Universidade Federal Fluminense \textemdash{} Análise da sensibilidade e da robustez do AHP na seleção de estratégias de manejo de plantas daninhas no milho --- Um estudo de caso na agricultura familiar},pdfauthor={João Carlos Romero Monteiro; Cecilia Toledo Hernandez}}
 \graphicspath{{figuras/}}
-\title{Análise da sensibilidade e da robustez do AHP na seleção\\de estratégias de manejo de plantas daninhas no milho}
-\author{João Carlos Romero Monteiro\textsuperscript{1}\qquad
-        Cecilia Toledo Hernandez\textsuperscript{2}}
-\makeatletter
-\renewcommand{\maketitle}{%
-  {\centering
-    {\bfseries\fontsize{16.5}{21}\selectfont\@title\par}
-    \vspace{4pt}
-    {\large Um estudo de caso na agricultura familiar\par}
-    \vspace{10pt}
-    \@author\par
-    \vspace{3pt}
-    \universidade\ (UFF)\par
-    \vspace{4pt}
-    {\footnotesize
-    \textsuperscript{1}Mestrando em Modelagem Computacional.
-    \href{mailto:joaocrm@id.uff.br}{joaocrm@id.uff.br}\par
-    \textsuperscript{2}Orientadora. \href{mailto:ctoledo@id.uff.br}{ctoledo@id.uff.br}\par}}}
-\makeatother
-% Inserir as datas de submissão e aprovação somente quando informadas pelo periódico.
-\newcommand{\tituloResumo}[1]{\par\vspace{9pt}{\centering\bfseries #1\par}\vspace{4pt}}
-\newcommand{\chaves}[1]{\par\vspace{4pt}\noindent\textbf{#1:} }
-\newcommand{\tituloLivre}[1]{\par\medskip{\centering\large\bfseries #1\par}\medskip}
-\renewcommand{\bibsection}{\tituloLivre{Referências}}
-\setlength{\bibhang}{0pt}
-\renewcommand{\bibfont}{\small}
-\setlength{\bibsep}{12pt minus 2pt}
-\newcommand{\apendice}[1]{\clearpage\refstepcounter{section}%
-  \addcontentsline{toc}{section}{Apêndice \thesection\space --- #1}%
-  {\centering\large\bfseries Apêndice \thesection\space --- #1\par}\medskip}
-\begin{document}
-\twocolumn[{\setlength{\parindent}{0pt}
-\maketitle
-\tituloResumo{Resumo}
-Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na estrutura inicial, a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
-{\spaceskip=.248em plus .15em minus .1em\chaves{Palavras-chave}apoio multicritério à decisão; AHP; inversão de classificação; simulação de Monte Carlo.\par}
-\tituloResumo{Abstract}
-How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the initial hierarchy, tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
-\chaves{Keywords}multicriteria decision analysis; AHP; rank reversal; Monte Carlo simulation.
-\par\vspace{9pt}}]
+\title{Análise da sensibilidade e da robustez do AHP\\na seleção de estratégias de manejo\\de plantas daninhas no milho\\
+Um estudo de caso na agricultura familiar$^{1}$}
+\author{%
+  \name{João Carlos Romero Monteiro\authortag{a}\corresponding{joaocrm@id.uff.br}},
+  \name{Cecilia Toledo Hernandez\authortag{b}}\\[2mm]
+  \institute{\textit{Universidade Federal Fluminense (UFF)}\\
+  \authortag{a}\textit{Mestrando em Modelagem Computacional.}\quad
+  \authortag{b}\textit{Orientadora.} \href{mailto:ctoledo@id.uff.br}{ctoledo@id.uff.br}}}
+\authorrunning{Monteiro}
 
-\setlength{\rightskip}{0pt plus 5pt}
+\begin{document}
+% Reservar espaço para o cabeçalho e as notas editoriais da capa.
+\newgeometry{top=4.8cm,bottom=1.1cm,left=3cm,right=3cm,headheight=89pt,headsep=8mm}
+\maketitle
+\begin{resumo}
+Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na estrutura inicial, a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
+\end{resumo}
+
+\begin{palavras}
+apoio multicritério à decisão, AHP, inversão de classificação, simulação de Monte Carlo.
+\end{palavras}
+
+\begin{abstract}
+How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the initial hierarchy, tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
+\end{abstract}
+
+\begin{keywords}
+multicriteria decision analysis, AHP, rank reversal, Monte Carlo simulation.
+\end{keywords}
+
+\restoregeometry
+\thispagestyle{defaultPage}
 \section{Introdução}
 Em Lorena (SP), uma família leva oito horas para capinar à mão um hectare de milho. Com o trator, termina em três horas, mas o dano estimado passa de 4\% para 10\% das plantas.
 
@@ -106,25 +76,20 @@ Este estudo avalia a estabilidade da recomendação do AHP ao variar a hierarqui
 
 As simulações também isolam os efeitos dos julgamentos e dos desempenhos para identificar quais informações mais influenciam a decisão.
 
-\clearpage
 \section{Referencial teórico}\label{sec:referencial}
 \subsection{Métodos de apoio multicritério à decisão}
 O Quadro~\ref{qua:metodos} compara quatro formas de estruturar a escolha do manejo.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \refstepcounter{quadro}\label{qua:metodos}
-{\raggedright\textbf{Quadro~\thequadro} --- Métodos de apoio à decisão\par}\smallskip
+{\centering\XIPT Quadro~\thequadro: Métodos de apoio à decisão\par}\smallskip
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
 Método & Princípio & Aplicação possível\\\midrule
-AHP & Comparações & Avaliar pesos\\
-& aos pares & e consistência.\\[2pt]
-TOPSIS & Distâncias & Priorizar o mais\\
-& a ideais & próximo do ideal.\\[2pt]
-ELECTRE & Sobreclassificação & Admitir vetos em\\
-& & certas variantes.\\[2pt]
-PROMETHEE & Fluxos de & Avaliar cada par\\
-& preferência & por critério.\\\bottomrule
+AHP & Comparações aos pares & Avaliar pesos e consistência.\\
+TOPSIS & Distâncias a ideais & Priorizar o mais próximo do ideal.\\
+ELECTRE & Sobreclassificação & Admitir vetos em certas variantes.\\
+PROMETHEE & Fluxos de preferência & Avaliar cada par por critério.\\\bottomrule
 \end{tabular*}
 \fonte{elaboração dos autores com base em \citet{saaty2008}, \citet{behzadian2012}, \citet{figueira2013} e \citet{brans1985}.}
 \end{table}
@@ -162,7 +127,6 @@ Na operação, a área coberta por hora indica rapidez. Para avaliar a economia 
 
 Para comparar trator e robô, \citet{nikolic2024} usaram blocos. Em Lorena, os indicadores de cada manejo provêm de um único talhão.
 
-\clearpage
 \section{Metodologia}\label{sec:metodo}
 \subsection{Caracterização do estudo de caso}
 Em Lorena (SP), a família cultiva seis hectares de milho em plantio direto com 50~cm entre linhas. Usa o robô em duas safras por ano. A ficha de campo abrange uma delas.
@@ -175,9 +139,9 @@ João, proprietário e desenvolvedor do robô, e os funcionários Luiz e Henriqu
 
 Os três tiveram a mesma influência. Para avaliar o efeito da composição do grupo, analisaram-se também os perfis individuais e os três pares.
 
-\begin{figure}[htb]\centering
+\begin{figure}[!htbp]\centering
 \caption{Protótipo de capina usado em Lorena}\label{fig:robo}
-\includegraphics[width=\linewidth]{robo1.jpg}
+\includegraphics[width=.54\linewidth]{robo1.jpg}
 \fonte{acervo do primeiro autor.}
 \end{figure}
 O protótipo (Figura~\ref{fig:robo}) mede cerca de $40\times50$~cm, pesa 10~kg e custou aproximadamente R\$~5.000. Possui roçadeira rotativa, garfo de roçada e câmera para identificação de plantas daninhas e navegação.
@@ -188,7 +152,7 @@ A contagem manual em 2~m$^2$ indicou dano de 3\% no manejo robótico. Registrara
 
 A Tabela~\ref{tab:safra} registra oito limpezas distintas, quatro delas com o robô. Cada anotação descreve o mato residual e o dano visível.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Limpezas com pouco mato residual e com dano visível ao milho, por talhão e mês}\label{tab:safra}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
@@ -207,7 +171,7 @@ Talhão e manejo & Mês & Pouco mato & Dano visível\\\midrule
 \subsection{Estruturação do problema decisório}
 A Figura~\ref{fig:hierarquia} organiza a escolha entre capina manual (A1), manejo mecanizado com trator (A2) e manejo robótico (A4). A opção química (A3) integra apenas o cenário hipotético do suplemento.
 
-\begin{figure*}[t]\centering
+\begin{figure}[!htbp]\centering
 \caption{Hierarquia do AHP para a escolha do manejo}\label{fig:hierarquia}
 \begingroup\footnotesize
 \newcommand{\nivel}[2]{\textbf{#1}\quad #2}
@@ -226,7 +190,7 @@ A Figura~\ref{fig:hierarquia} organiza a escolha entre capina manual (A1), manej
 \nota{O peso total da operação é o mesmo nas duas hierarquias. O custo por hectare inclui a mão de obra em ambas.}
 \medskip
 \refstepcounter{quadro}\label{qua:comparacoes}
-{\noindent\textbf{Quadro~\thequadro} --- Comparações de importância feitas pelos participantes\par}\smallskip
+{\centering\XIPT Quadro~\thequadro: Comparações de importância feitas pelos participantes\par}\smallskip
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}\hline
 \textbf{Código} & \textbf{Primeiro elemento} & \textbf{Segundo elemento} & \textbf{Uso na análise}\\\hline
 Q01 & Custo & Operação & Pesos dos critérios\\
@@ -241,7 +205,7 @@ Q09 & Energia direta & Massa de ingrediente ativo & Apenas no suplemento\\\hline
 \end{tabular*}
 \fonte{elaboração dos autores com base nos julgamentos registrados no estudo.}
 \nota{Acima de 1, prioriza-se o primeiro elemento. Abaixo de 1, o segundo. O valor 1 indica igual importância.}
-\end{figure*}
+\end{figure}
 
 Os julgamentos do Quadro~\ref{qua:comparacoes} definem os pesos. O desempenho por hectare determina as notas.
 
@@ -258,9 +222,9 @@ Quanto peso dar ao controle de plantas daninhas e à prevenção de danos ao mil
 
 O mesmo procedimento se aplicou aos quatro critérios da hierarquia. Ao comparar um par por vez, os participantes puderam expressar suas preferências na escala de Saaty (Quadro~\ref{qua:escala}) sem precisar atribuir percentuais aos critérios de antemão.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \refstepcounter{quadro}\label{qua:escala}
-{\raggedright\textbf{Quadro~\thequadro} --- Escala de Saaty nas comparações\par}\smallskip
+{\centering\XIPT Quadro~\thequadro: Escala de Saaty nas comparações\par}\smallskip
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}\toprule
 Valor & Intensidade da preferência\\\midrule
@@ -290,9 +254,9 @@ a_{ij}=\left(\prod_{d=1}^{D} a_{ij}^{(d)}\right)^{1/D}.
 Usou-se $D=3$ para a equipe, $D=2$ para as duplas e $D=1$ para os perfis individuais.
 
 Na comparação entre controle e prevenção de danos (Q08), João e Henrique priorizaram o controle ($3$), enquanto Luiz priorizou a prevenção de danos ($1/3$). A razão coletiva foi
-\[
+\begin{equation}
 r=\sqrt[3]{3\times(1/3)\times3}=\sqrt[3]{3}\simeq1{,}442.
-\]
+\end{equation}
 Os pesos locais devem somar 1 e manter a proporção de $r$ para 1. Assim, o controle recebeu $r/(1+r)\simeq59{,}05\%$ do peso agronômico e a prevenção de danos, $1/(1+r)\simeq40{,}95\%$.
 
 \textbf{Dos pares ao conjunto de critérios.} Para dois indicadores, uma única razão determina os pesos. Com quatro critérios, porém, a comparação direta entre dois deles pode divergir da que se obtém por intermédio de um terceiro.
@@ -304,9 +268,9 @@ Para entender como o AHP lida com essa diferença, considere primeiro o caso em 
 Nesse caso, cada termo $a_{ij}w_j$ equivale a $w_i$. Ao somar os $n$ termos de cada linha, obtém-se $Aw=nw$. A multiplicação pela matriz preserva, portanto, as proporções entre os pesos.
 
 Quando há divergências, o método do autovetor principal mantém essa propriedade e considera todas as comparações em conjunto \citep{saaty1977}. O fator $n$ dá lugar ao maior autovalor da matriz, $\lambda_{\max}$. O autovetor positivo associado a ele fornece os pesos, normalizados para que somem 1.
-\[
+\begin{equation}
 Aw=\lambda_{\max}w,\qquad \sum_i w_i=1.
-\]
+\end{equation}
 
 \textbf{Consistência dos julgamentos.} Quanto mais $\lambda_{\max}$ se afasta de $n$, maior é a inconsistência da matriz. Para interpretar esse desvio, compara-se o índice observado com o índice médio de matrizes recíprocas aleatórias de mesma ordem ($RI_n$). Para $n>2$, obtém-se assim a razão de consistência ($RC$).
 \begin{equation}
@@ -317,7 +281,7 @@ Adotaram-se $RI_4=0{,}90$ para os quatro critérios e $RI_3=0{,}58$ na análise 
 Para os quatro critérios, $\lambda_{\max}\simeq4{,}001806$ e $RC\simeq0{,}067\%$, abaixo do limite operacional de 10\% ($RC\leq0{,}10$). A matriz do grupo mostrou coerência interna mesmo com a divergência entre os participantes sobre a importância de evitar danos ao milho.
 
 \subsection{Indicadores e pontuação dos manejos}
-\begin{table*}[t]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Entradas por hectare físico, com duas passadas por linha no manejo robótico}\label{tab:entradas}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 Manejo & Custo & Capacidade & Trabalho & Controle & Dano & Energia\\
@@ -328,7 +292,7 @@ Robô & 450,19 & 0,0833 & 12 & 80 & 3 & 0,729\\\bottomrule
 \end{tabular*}
 \fonte{registros da propriedade e estimativas dos autores.}
 \nota{O controle dos três manejos e o dano do robô são estimativas locais. Os danos de 4\% e 10\% são referências. Para o trator, adotou-se a premissa histórica de 20~L/ha de diesel a 36~MJ/L (720~MJ/ha), sem medição local documentada. A energia direta exclui o metabolismo humano.}
-\end{table*}
+\end{table}
 
 Para limpar um hectare, a equipe manual leva oito horas e o trator Massey Ferguson 275, de 1980, leva três (Tabela~\ref{tab:entradas}).
 
@@ -355,9 +319,9 @@ Se o dano caísse de 10\% para 9\%, a mesma redução de um ponto percentual ele
 Em M2, as razões são consistentes por construção, pois $(u_i/u_a)(u_a/u_b)=u_i/u_b$. Essa identidade vale para qualquer conjunto de notas positivas. A adequação da função escolhida à decisão precisa ser avaliada separadamente.
 
 Dividir as notas pela soma fornece o autovetor normalizado. Na síntese distributiva, a prioridade do robô na prevenção de danos é
-\[
+\begin{equation}
 \frac{1/3}{1/4+1/10+1/3}\simeq48{,}78\%.
-\]
+\end{equation}
 Como a energia direta da capina manual é zero, $1/x$ seria indefinido. A função a seguir dá nota 1 para $x=0$ e 0,5 para $x=k$.
 \begin{equation}
 u(x)=\frac{1}{1+x/k}.
@@ -372,7 +336,7 @@ Na escala de referência, os 720~MJ/ha do trator recebem nota $1/21$. A razão m
 
 \textbf{Escala linear (M3).} As notas variam de 0,1 para o pior resultado a 1 para o melhor. Divide-se cada nota pela soma. Empates completos geram prioridades iguais. O suplemento detalha M1 e M3.
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering\footnotesize
 \caption{Distribuições de Monte Carlo. $T(a,m,b)$ indica o mínimo, a moda e o máximo da triangular}\label{tab:distrib}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
@@ -394,7 +358,7 @@ Julgamentos individuais & multiplicador $\exp(\varepsilon)$, $\varepsilon\sim N(
 \end{tabular*}
 \fonte{modelo de simulação dos autores.}
 \nota{As modas de vida útil e manutenção correspondem às estimativas do produtor. Os extremos são hipóteses de sensibilidade. Os indicadores não listados permanecem fixos.}
-\end{table*}
+\end{table}
 
 \subsection{Elegibilidade e síntese das prioridades}
 O teto de 10\% de plantas atingidas busca proteger a lavoura e o resultado econômico da família. Se o dano reduzir a produção comercializável, a receita e o lucro por hectare caem, mantidos o preço de venda e os custos.
@@ -446,21 +410,6 @@ Os oito registros de capina não permitem estimar a dispersão desses indicadore
 
 O tempo do robô determina capacidade, trabalho, energia e parte do custo. Na ausência de séries quantitativas por operação, assumiu-se que controle e dano variam independentemente entre si e do tempo.
 
-\begin{table*}[t]
-\centering\footnotesize
-\caption{Pesos globais e razão de consistência (RC) na hierarquia de referência, em porcentagem, e amplitude entre participantes, em pontos percentuais}\label{tab:pesos}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
-Perfil & Custo & Capacidade & Controle & Dano & Energia & RC (\%)\\\midrule
-João & 18,75 & 18,75 & 42,19 & 14,06 & 6,25 & 0,000\\
-Luiz & 13,54 & 13,54 & 16,49 & 49,47 & 6,95 & 0,051\\
-Henrique & 15,39 & 47,73 & 21,60 & 7,20 & 8,09 & 0,783\\
-Grupo & 16,92 & 24,62 & 30,05 & 20,84 & 7,57 & 0,067\\\midrule
-Amplitude & 5,21 & 34,19 & 25,70 & 42,28 & 1,84 & ---\\\bottomrule
-\end{tabular*}
-\fonte{cálculos dos autores a partir dos julgamentos dos três participantes.}
-\nota{Agregaram-se os julgamentos por média geométrica antes do cálculo dos pesos. A amplitude é a diferença entre o maior e o menor peso individual, calculada antes do arredondamento.}
-\end{table*}
-
 Para avaliar se a forma de reunir as preferências altera a escolha, aplicaram-se as duas sínteses aos mesmos sorteios, primeiro com pesos comuns (AIJ) e depois com os pesos de cada participante (AIP).
 
 Na AIP, as prioridades de cada pessoa somam 1 antes do cálculo da média aritmética. Assim, cada participante contribui igualmente para a classificação coletiva.
@@ -510,25 +459,40 @@ Conferiram-se as prioridades por razões diretas e autovetor nos dois filtros e 
 \subsection{O que os pesos revelam sobre a decisão}
 Os participantes deram respostas distintas à mesma pergunta. João atribuiu mais peso ao controle das plantas daninhas, Luiz à prevenção de danos e Henrique à capacidade de trabalho (Tabela~\ref{tab:pesos}).
 
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Pesos globais e razão de consistência (RC) na hierarquia de referência, em porcentagem, e amplitude entre participantes, em pontos percentuais}\label{tab:pesos}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Perfil & Custo & Capacidade & Controle & Dano & Energia & RC (\%)\\\midrule
+João & 18,75 & 18,75 & 42,19 & 14,06 & 6,25 & 0,000\\
+Luiz & 13,54 & 13,54 & 16,49 & 49,47 & 6,95 & 0,051\\
+Henrique & 15,39 & 47,73 & 21,60 & 7,20 & 8,09 & 0,783\\
+Grupo & 16,92 & 24,62 & 30,05 & 20,84 & 7,57 & 0,067\\\midrule
+Amplitude & 5,21 & 34,19 & 25,70 & 42,28 & 1,84 & ---\\\bottomrule
+\end{tabular*}
+\fonte{cálculos dos autores a partir dos julgamentos dos três participantes.}
+\nota{Agregaram-se os julgamentos por média geométrica antes do cálculo dos pesos. A amplitude é a diferença entre o maior e o menor peso individual, calculada antes do arredondamento.}
+\end{table}
+
 Os julgamentos agregados são coerentes entre si, mas há divergência na escolha. Em 80/10, com M2 e síntese distributiva, o perfil de Luiz favorece o robô e os outros dois favorecem o trator (Apêndice~\ref{sec:apendice}).
 
 O controle e a prevenção de danos receberam 30,05\% e 20,84\% do peso global. Na seleção de pulverizadores para milho, \citet{unal2024} encontrou pesos próximos para eficácia (30\%) e dano à cultura (19\%).
 
 Já o custo recebeu 16,92\% em Lorena e 23\% no estudo de pulverização. A proximidade dos pesos agronômicos sugere uma preocupação comum com a proteção da cultura. As diferenças de critérios e participantes limitam a transferência dos pesos entre casos.
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \caption{Manejo prioritário conforme o peso local do controle de plantas daninhas e do trabalho humano}\label{fig:q08}
 \centering\includegraphics[width=\linewidth]{lideranca_q08.pdf}
 \fonte{cálculos dos autores.}
 \nota{Os triângulos marcam os pesos do grupo e os limites entre cores indicam empates. No painel (a), a capacidade recebe todo o peso da operação. No painel (b), o trabalho divide esse peso com a capacidade. Usam-se razões contínuas, julgamentos agregados e desempenhos fixos.}
-\end{figure*}
+\end{figure}
 
 Na Figura~\ref{fig:q08}a, o triângulo marca o peso do controle. No filtro 80/10, ele coincide com a faixa do trator na síntese distributiva e com a da capina manual na ideal.
 
 \subsection{O efeito de incluir o trabalho humano}
 No filtro 80/10, o robô passa à frente nas duas sínteses quando o trabalho divide com a capacidade o peso da operação. Como isso ocorre se o trator é mais rápido e exige menos trabalho?
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Duração da capina em seis hectares, trabalho da equipe e efeito de incluir o trabalho na prioridade global}\label{tab:trabalho_area}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -546,17 +510,10 @@ O robô exige metade das horas da equipe manual (Tabela~\ref{tab:trabalho_area})
 
 Ao repartir o peso da operação, a rapidez perde influência. A economia de energia e o menor dano dão a liderança ao robô nas duas sínteses (Figura~\ref{fig:q08}b).
 
-\begin{figure*}[t]
-\caption{Margem da capina manual sobre o trator, em pontos percentuais, com razões contínuas e julgamentos agregados}\label{fig:margens_pareadas}
-\centering\includegraphics[width=\linewidth]{margens_pareadas.pdf}
-\fonte{simulação dos autores com 10.843 sorteios pareados.}
-\nota{Cada ponto compara as margens antes e depois da exclusão do robô. Valores positivos favorecem o manual. As áreas sombreadas indicam inversões do par. O detalhe em (b) amplia a região próxima ao zero.}
-\end{figure*}
-
 \subsection{Por que a ordem muda quando o robô sai?}\label{sec:inversao}
 Na hierarquia de referência, elevar o controle mínimo de 80\% para 85\% exclui o robô. Os desempenhos da capina manual e do trator permanecem iguais. Ainda assim, a síntese distributiva muda a recomendação (Tabela~\ref{tab:modos}).
 
-\begin{table}[htb]
+\begin{table}[!htbp]
 \centering\footnotesize
 \caption{Prioridade de cada manejo (\%) antes e depois da exclusão do robô, com razões contínuas}\label{tab:modos}
 \setlength{\tabcolsep}{3pt}
@@ -573,7 +530,7 @@ Ideal & 85/10 & \textbf{51,31} & 48,69 & ---\\\bottomrule
 
 Se as notas fossem preservadas, o trator continuaria à frente. A Tabela~\ref{tab:coeficientes} mostra como a normalização, discutida por \citet{schenkerman1994}, altera o efeito de cada indicador sobre a margem.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Contribuição de cada indicador para a margem da capina manual sobre o trator na síntese distributiva, em pontos percentuais}\label{tab:coeficientes}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
@@ -598,18 +555,18 @@ Com pequenos ajustes em custo e controle, só M2 preservou a inversão na distri
 \subsection{Estabilidade da classificação nas simulações}
 Em quantos cenários se repete a inversão observada com os dados fixos? Dos 100.000 sorteios, 19.423 admitiram os três manejos. Em 10.843 deles, somente o robô saiu quando o controle mínimo aumentou. A Figura~\ref{fig:margens_pareadas} acompanha esses mesmos casos nas duas sínteses.
 
-\begin{figure*}[t]
-\caption{Frequência de liderança por conjunto de manejos elegíveis com controle mínimo de 80\% e dano máximo de 10\%}\label{fig:elegiveis}
-\centering\includegraphics[width=\linewidth]{lideranca_elegiveis.pdf}
-\fonte{simulação dos autores com 100.000 sorteios.}
-\nota{Síntese distributiva com razões contínuas e julgamentos agregados. Cada linha usa o número de sorteios indicado. O total reúne os quatro conjuntos sem sobreposição. As somas podem variar por arredondamento.}
-\end{figure*}
+\begin{figure}[!htbp]
+\caption{Margem da capina manual sobre o trator, em pontos percentuais, com razões contínuas e julgamentos agregados}\label{fig:margens_pareadas}
+\centering\includegraphics[width=\linewidth]{margens_pareadas.pdf}
+\fonte{simulação dos autores com 10.843 sorteios pareados.}
+\nota{Cada ponto compara as margens antes e depois da exclusão do robô. Valores positivos favorecem o manual. As áreas sombreadas indicam inversões do par. O detalhe em (b) amplia a região próxima ao zero.}
+\end{figure}
 
 Cada ponto mostra a margem da capina manual sobre o trator no mesmo sorteio. O eixo horizontal registra a margem antes da exclusão do robô e o vertical, depois. Valores negativos favorecem o trator e positivos, a capina manual.
 
 No quadrante superior esquerdo, o trator estava à frente e foi ultrapassado pela capina manual. O painel (a) concentra ali todas as inversões. No painel (b), a ampliação junto à origem revela também 11 inversões no sentido oposto.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Inversões nos 10.843 pares de simulações. As colunas Manual e Trator indicam quem passou à frente}\label{tab:cruzamento}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
@@ -633,7 +590,7 @@ Nos 3.835 casos em que os melhores desempenhos se mantiveram, a ideal preservou 
 
 \textbf{Quando muda o vencedor?} Se o robô liderava, sua exclusão exige outra escolha mesmo que os demais conservem a ordem. Se o líder permanece elegível, só perde a posição quando é ultrapassado.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Motivos da troca de vencedor nos 10.843 sorteios com julgamentos agregados}\label{tab:lider}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
@@ -655,9 +612,16 @@ A escolha da síntese depende, portanto, do que se deseja preservar na decisão 
 \subsection{O que torna a recomendação sensível?}
 \textbf{Alternativas disponíveis.} A capina manual liderou com mais frequência no conjunto das simulações. Quando os três manejos eram elegíveis, o trator foi o líder mais frequente (Figura~\ref{fig:elegiveis}).
 
+\begin{figure}[!htbp]
+\caption{Frequência de liderança por conjunto de manejos elegíveis com controle mínimo de 80\% e dano máximo de 10\%}\label{fig:elegiveis}
+\centering\includegraphics[width=.84\linewidth]{lideranca_elegiveis.pdf}
+\fonte{simulação dos autores com 100.000 sorteios.}
+\nota{Síntese distributiva com razões contínuas e julgamentos agregados. Cada linha usa o número de sorteios indicado. O total reúne os quatro conjuntos sem sobreposição. As somas podem variar por arredondamento.}
+\end{figure}
+
 Em mais de um quarto dos sorteios, apenas a capina manual atendia aos requisitos. Nenhuma mudança nos pesos alteraria essa escolha.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Frequência de liderança (\%) conforme o tratamento da energia direta}\label{tab:energia_sens}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -673,7 +637,7 @@ Sem energia & & & \\
 \nota{Razões contínuas e síntese distributiva com julgamentos agregados. A recarga integra o custo em todos os cenários.}
 \end{table}
 
-\begin{table*}[t]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Liderança e margem sobre o segundo colocado sob diferentes escolhas de modelagem}\label{tab:robustez}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrllr@{}}\toprule
@@ -689,7 +653,7 @@ Controle mínimo de 85\% & Manual & Trator & 4,62 & Manual & Trator & 2,62\\\bot
 \end{tabular*}
 \fonte{cálculos dos autores com razões contínuas e julgamentos agregados.}
 \nota{Margens em pontos percentuais, calculadas antes do arredondamento. A referência considera apenas a capacidade na operação, $\beta=1$ e o filtro 80/10. Na terceira linha, o peso do trabalho da segunda linha é repartido entre os demais indicadores. O teto de dano permanece em 10\%.}
-\end{table*}
+\end{table}
 
 \textbf{Energia.} A capina manual foi a líder mais frequente nas três escalas. Sem o indicador, o trator liderou com maior frequência nos dois ajustes de pesos (Tabela~\ref{tab:energia_sens}).
 
@@ -699,12 +663,12 @@ Com dados fixos, a inversão na distributiva ocorre entre os empates em $k\simeq
 
 \textbf{Julgamentos e desempenhos.} A Figura~\ref{fig:fontes} separa o efeito de cada fonte de variação quando o trabalho integra a decisão.
 
-\begin{figure}[htb]\centering\footnotesize
+\begin{figure}[!htbp]\centering\small
 \caption{Frequência de liderança do robô ao incluir o trabalho humano na operação}\label{fig:fontes}
 \definecolor{distrib}{HTML}{006BA6}
 \definecolor{ideal}{HTML}{B94709}
 \newcommand{\barra}[3]{\makebox[.72\linewidth][l]{\rlap{\color{black!7}\rule{.72\linewidth}{6pt}}\color{#1}\rule{#2\linewidth}{6pt}}\hfill #3\%\par}
-\begin{minipage}{.98\linewidth}\raggedright\footnotesize
+\begin{minipage}{.72\linewidth}\raggedright\footnotesize
 \textcolor{distrib}{\rule{8pt}{6pt}} Distributiva\quad
 \textcolor{ideal}{\rule{8pt}{6pt}} Ideal\par\smallskip
 \textbf{Variam apenas os julgamentos}\par
@@ -730,7 +694,7 @@ A capina manual e o trator custam R\$~450 por hectare. Ainda assim, diferenças 
 
 O peso do dano orienta a escolha entre os elegíveis. O teto define quem concorre. Com os dados de referência, baixar o teto de 10\% para 8\% já exclui o trator.
 
-\begin{table}[htb]\centering\footnotesize
+\begin{table}[!htbp]\centering\small
 \caption{Efeito do teto de dano ao milho na elegibilidade do trator e na liderança da capina manual}\label{tab:tetodano}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}\toprule
 Teto de dano & Trator elegível & Manual líder\\\midrule
@@ -750,7 +714,6 @@ Na interpretação dos resultados, importam também as condições do estudo. Ca
 
 As comparações de energia dependem do consumo de diesel adotado para o trator e da recarga estimada para o robô. A análise de sensibilidade permite verificar se a escolha resiste a mudanças na escala usada para pontuar esses consumos.
 
-\clearpage
 \section{Conclusões}\label{sec:conclusoes}
 A análise de sensibilidade mostra em que condições uma recomendação do AHP se mantém e ajuda os decisores a explicar por que ela muda.
 
@@ -772,65 +735,55 @@ Em outras aplicações, o analista pode definir com os decisores os requisitos m
 
 A recomendação ganha utilidade quando indica o que faria a opção preferida perder a liderança e quais informações ajudariam a decidir se vale a pena rever a escolha.
 
-\newpage
-
-\tituloLivre{Declarações}
-\begingroup\raggedright\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\section*{Declarações}
+\begingroup\setlength{\parskip}{3pt}
 \textbf{Conflito de interesses.} O primeiro autor desenvolveu o robô e é proprietário da fazenda onde trabalham os outros participantes. Esses vínculos podem influenciar avaliações e relatos. A análise por perfil inclui a decisão sem o julgamento do primeiro autor.\par
-\textbf{Participação e consentimento.} João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes. A documentação disponível não inclui parecer de comitê de ética nem declaração de dispensa.\par
-\textbf{Aprovação e exclusividade.} Os autores e a instituição aprovaram a submissão deste artigo, destinado exclusivamente à revista Pesquisa Operacional para o Desenvolvimento.\par
+\textbf{Participação e consentimento.} João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes.\par
 \textbf{Dados e código.} A \href{https://github.com/Jootiinha/ahp-maize-weed-management/tree/6adeaa5f3235f6c831864abf37f2136252efed07}{\underline{versão de referência do repositório}} reúne registros de campo, julgamentos e programas de análise. O suplemento descreve os testes adicionais de sensibilidade e o pacote de reprodução inclui o código correspondente.\par
 \textbf{Ferramentas de IA.} ChatGPT e Codex auxiliaram na organização e redação do texto, na geração de código e na verificação computacional. Os autores assumem responsabilidade integral pelas análises, interpretações e conclusões.\par\endgroup
 
-\onecolumn
 \setlength{\rightskip}{0pt}
 \urlstyle{same}
+% Referências mantidas no próprio artigo, com as chaves e os links originais.
+% O arquivo podes-bibstyle.bst acompanha o projeto para uso futuro com BibTeX.
 \begin{thebibliography}{99}
 \raggedright
 \interlinepenalty=10000
 \setlength{\rightskip}{0pt plus 4em}
-\setlength{\spaceskip}{.27em plus .09em minus .1em}
+
 \setlength{\parfillskip}{0pt plus 1fil}
 \Urlmuskip=0mu plus 1mu
 \def\UrlBreaks{\do\.\do\/\do\-\do\_\do\(\do\)\do\:}
-\bibitem[Ahonen-Jonnarth, Andersson e Bökman(2022)]{ahonen2022} AHONEN-JONNARTH, U.; ANDERSSON, H.; BÖKMAN, F. How do people aggregate value? An experiment with relative importance of criteria and relative goodness of alternatives as inputs. \textbf{Journal of Multi-Criteria Decision Analysis}, [Chichester], v. 29, n. 3--4, p. 259--273, May 2022. DOI: \href{https://doi.org/10.1002/mcda.1773}{\nolinkurl{10.1002/mcda.1773}}. Disponível em: \url{https://doi.org/10.1002/mcda.1773}. Acesso em: 15 dez. 2026.
-\bibitem[Behzadian \textit{et al.}(2012)]{behzadian2012} BEHZADIAN, M. \textit{et al.} A state-of-the-art survey of TOPSIS applications. \textbf{Expert Systems with Applications}, [Oxford], v. 39, n. 17, p. 13051--13069, Dec. 2012. DOI: \href{https://doi.org/10.1016/j.eswa.2012.05.056}{\nolinkurl{10.1016/j.eswa.2012.05.056}}. Disponível em: \url{https://doi.org/10.1016/j.eswa.2012.05.056}. Acesso em: 15 dez. 2026.
-\bibitem[Brans; Vincke(1985)]{brans1985} BRANS, J. P.; VINCKE, Ph. A preference ranking organisation method (The PROMETHEE method for multiple criteria decision-making). \textbf{Management Science}, [Providence, RI], v. 31, n. 6, p. 647--656, June 1985. DOI: \href{https://doi.org/10.1287/mnsc.31.6.647}{\nolinkurl{10.1287/mnsc.31.6.647}}. Disponível em: \url{https://doi.org/10.1287/mnsc.31.6.647}. Acesso em: 15 dez. 2026.
-\bibitem[Chen(2021)]{chen2021} CHEN, T. A diversified AHP-tree approach for multiple-criteria supplier selection. \textbf{Computational Management Science}, [Heidelberg], v. 18, n. 4, p. 431--453, Oct. 2021. DOI: \href{https://doi.org/10.1007/s10287-021-00397-6}{\nolinkurl{10.1007/s10287-021-00397-6}}. Disponível em: \url{https://doi.org/10.1007/s10287-021-00397-6}. Acesso em: 15 dez. 2026.
-\bibitem[Coulter \textit{et al.}(2011)]{coulter2011} COULTER, J. A. \textit{et al.} Agronomic responses of corn to stand reduction at vegetative growth stages. \textbf{Agronomy Journal}, [Madison], v. 103, n. 3, p. 577--583, May 2011. DOI: \href{https://doi.org/10.2134/agronj2010.0405}{\nolinkurl{10.2134/agronj2010.0405}}. Disponível em: \url{https://doi.org/10.2134/agronj2010.0405}. Acesso em: 16 dez. 2026.
-\bibitem[EPE(2025)]{epe2025} EMPRESA DE PESQUISA ENERGÉTICA (EPE). \textbf{Densidade energética B7 de referência}. [Rio de Janeiro]: EPE, out. 2025. Nota Técnica EPE/DPG/SDB/007/2025, tabela 9. Disponível em: \url{https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-908/NT-EPE-DPG-SDB-2025-07_Densidade%20Energ%C3%A9tica%20B7.pdf}. Acesso em: 16 dez. 2026.
-\bibitem[Figueira \textit{et al.}(2013)]{figueira2013} FIGUEIRA, J. R. \textit{et al.} An overview of ELECTRE methods and their recent extensions. \textbf{Journal of Multi-Criteria Decision Analysis}, [Chichester], v. 20, n. 1--2, p. 61--85, Jan. 2013. DOI: \href{https://doi.org/10.1002/mcda.1482}{\nolinkurl{10.1002/mcda.1482}}. Disponível em: \url{https://doi.org/10.1002/mcda.1482}. Acesso em: 15 dez. 2026.
-\bibitem[Filipovic \textit{et al.}(2026)]{filipovic2026} FILIPOVIC, D. \textit{et al.} Effects of mechanical weed control and manual hoeing on weed infestation and maize grain yield: A three-year field experiment. \textbf{Agronomy}, [Basel], v. 16, n. 16, art. 1589, Aug. 2026. DOI: \href{https://doi.org/10.3390/agronomy16161589}{\nolinkurl{10.3390/agronomy16161589}}. Disponível em: \url{https://doi.org/10.3390/agronomy16161589}. Acesso em: 15 dez. 2026.
-\bibitem[Forman; Peniwati(1998)]{forman1998} FORMAN, E.; PENIWATI, K. Aggregating individual judgments and priorities with the analytic hierarchy process. \textbf{European Journal of Operational Research}, [Amsterdam], v. 108, n. 1, p. 165--169, July 1998. DOI: \href{https://doi.org/10.1016/S0377-2217(97)00244-0}{\nolinkurl{10.1016/S0377-2217(97)00244-0}}. Disponível em: \url{https://doi.org/10.1016/S0377-2217(97)00244-0}. Acesso em: 15 dez. 2026.
-\bibitem[Gerhards \textit{et al.}(2024)]{gerhards2024} GERHARDS, R. \textit{et al.} A comparison of seven innovative robotic weeding systems and reference herbicide strategies in sugar beet (Beta vulgaris subsp. vulgaris L.) and rapeseed (Brassica napus L.). \textbf{Weed Research}, [Oxford], v. 64, n. 1, p. 42--53, Feb. 2024. DOI: \href{https://doi.org/10.1111/wre.12603}{\nolinkurl{10.1111/wre.12603}}. Disponível em: \url{https://doi.org/10.1111/wre.12603}. Acesso em: 15 dez. 2026.
-\bibitem[Jiang; Liao; De Baets(2024)]{jiang2024} JIANG, L.; LIAO, H.; DE BAETS, B. A simulation study on the probabilities of rank reversal, tie making, and tie breaking for multiple criteria decision making methods. \textbf{Omega}, [Oxford], v. 125, art. 103033, June 2024. DOI: \href{https://doi.org/10.1016/j.omega.2023.103033}{\nolinkurl{10.1016/j.omega.2023.103033}}. Disponível em: \url{https://doi.org/10.1016/j.omega.2023.103033}. Acesso em: 15 dez. 2026.
-\bibitem[Kozlowski(2002)]{kozlowski2002} KOZLOWSKI, L. A. Período crítico de interferência das plantas daninhas na cultura do milho baseado na fenologia da cultura. \textbf{Planta Daninha}, [Viçosa, MG], v. 20, n. 3, p. 365--372, dez. 2002. DOI: \href{https://doi.org/10.1590/S0100-83582002000300006}{\nolinkurl{10.1590/S0100-83582002000300006}}. Disponível em: \url{https://doi.org/10.1590/S0100-83582002000300006}. Acesso em: 15 dez. 2026.
-\bibitem[Krej\v{c}\'{i}; Stoklasa(2018)]{krejci2018} KREJ\v{C}\'{I}, J.; STOKLASA, J. Aggregation in the analytic hierarchy process: Why weighted geometric mean should be used instead of weighted arithmetic mean. \textbf{Expert Systems with Applications}, [Oxford], v. 114, p. 97--106, Dec. 2018. DOI: \href{https://doi.org/10.1016/j.eswa.2018.06.060}{\nolinkurl{10.1016/j.eswa.2018.06.060}}. Disponível em: \url{https://doi.org/10.1016/j.eswa.2018.06.060}. Acesso em: 15 dez. 2026.
-\bibitem[Millet; Saaty(2000)]{millet2000} MILLET, I.; SAATY, T. L. On the relativity of relative measures -- accommodating both rank preservation and rank reversals in the AHP. \textbf{European Journal of Operational Research}, [Amsterdam], v. 121, n. 1, p. 205--212, Feb. 2000. DOI: \href{https://doi.org/10.1016/S0377-2217(99)00040-5}{\nolinkurl{10.1016/S0377-2217(99)00040-5}}. Disponível em: \url{https://doi.org/10.1016/S0377-2217(99)00040-5}. Acesso em: 15 dez. 2026.
-\bibitem[Nikoli\'{c} \textit{et al.}(2024)]{nikolic2024} NIKOLI\'{C}, N. \textit{et al.} Comparative analysis of autonomous agricultural robots and traditional tractors in mechanical weed control efficiency. \textit{In}: EGU GENERAL ASSEMBLY, 2024, Vienna. \textbf{Abstracts}. [Göttingen]: Copernicus, 2024. EGU24-10835. DOI: \href{https://doi.org/10.5194/egusphere-egu24-10835}{\nolinkurl{10.5194/egusphere-egu24-10835}}. Disponível em: \url{https://doi.org/10.5194/egusphere-egu24-10835}. Acesso em: 15 dez. 2026.
-\bibitem[Saaty(1977)]{saaty1977} SAATY, T. L. A scaling method for priorities in hierarchical structures. \textbf{Journal of Mathematical Psychology}, [New York], v. 15, n. 3, p. 234--281, June 1977. DOI: \href{https://doi.org/10.1016/0022-2496(77)90033-5}{\nolinkurl{10.1016/0022-2496(77)90033-5}}. Disponível em: \url{https://doi.org/10.1016/0022-2496(77)90033-5}. Acesso em: 15 dez. 2026.
-\bibitem[Saaty(2003)]{saaty2003} SAATY, T. L. Rank, normalization and idealization in the analytic hierarchy process. \textit{In}: INTERNATIONAL SYMPOSIUM ON THE ANALYTIC HIERARCHY PROCESS, 7., 2003, Bali. \textbf{Proceedings}. Bali: ISAHP, 2003. p. 57--63. Disponível em: \url{https://www.isahp.org/uploads/p03.pdf}. Acesso em: 15 dez. 2026.
-\bibitem[Saaty(2008)]{saaty2008} SAATY, T. L. Decision making with the analytic hierarchy process. \textbf{International Journal of Services Sciences}, [Genève], v. 1, n. 1, p. 83--98, 2008. DOI: \href{https://doi.org/10.1504/IJSSCI.2008.017590}{\nolinkurl{10.1504/IJSSCI.2008.017590}}. Disponível em: \url{https://doi.org/10.1504/IJSSCI.2008.017590}. Acesso em: 15 dez. 2026.
-\bibitem[Schenkerman(1994)]{schenkerman1994} SCHENKERMAN, S. Avoiding rank reversal in AHP decision-support models. \textbf{European Journal of Operational Research}, [Amsterdam], v. 74, n. 3, p. 407--419, May 1994. DOI: \href{https://doi.org/10.1016/0377-2217(94)90220-8}{\nolinkurl{10.1016/0377-2217(94)90220-8}}. Disponível em: \url{https://doi.org/10.1016/0377-2217(94)90220-8}. Acesso em: 15 dez. 2026.
-\bibitem[Slaughter; Giles; Downey(2008)]{slaughter2008} SLAUGHTER, D. C.; GILES, D. K.; DOWNEY, D. Autonomous robotic weed control systems: a review. \textbf{Computers and Electronics in Agriculture}, [Amsterdam], v. 61, n. 1, p. 63--78, Apr. 2008. DOI: \href{https://doi.org/10.1016/j.compag.2007.05.008}{\nolinkurl{10.1016/j.compag.2007.05.008}}. Disponível em: \url{https://doi.org/10.1016/j.compag.2007.05.008}. Acesso em: 15 dez. 2026.
-\bibitem[Tervonen; Lahdelma(2007)]{tervonen2007} TERVONEN, T.; LAHDELMA, R. Implementing stochastic multicriteria acceptability analysis. \textbf{European Journal of Operational Research}, [Amsterdam], v. 178, n. 2, p. 500--513, Apr. 2007. DOI: \href{https://doi.org/10.1016/j.ejor.2005.12.037}{\nolinkurl{10.1016/j.ejor.2005.12.037}}. Disponível em: \url{https://doi.org/10.1016/j.ejor.2005.12.037}. Acesso em: 15 dez. 2026.
-\bibitem[Ünal(2024)]{unal2024} ÜNAL, Z. Plant Protection Machine Selection with Analytical Hierarchy Process: Maize Plant Example. \textbf{Turkish Journal of Agriculture -- Food Science and Technology}, [Sivas], v. 12, n. 3, p. 453--461, Mar. 2024. DOI: \href{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}{\nolinkurl{10.24925/turjaf.v12i3.453-461.6722}}. Disponível em: \url{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}. Acesso em: 15 dez. 2026.
-\bibitem[Vahdanjoo; Gislum; Sørensen(2023)]{vahdanjoo2023} VAHDANJOO, M.; GISLUM, R.; SØRENSEN, C. A. G. Operational, Economic, and Environmental Assessment of an Agricultural Robot in Seeding and Weeding Operations. \textbf{AgriEngineering}, [Basel], v. 5, n. 1, art. 299--324, Feb. 2023. DOI: \href{https://doi.org/10.3390/agriengineering5010020}{\nolinkurl{10.3390/agriengineering5010020}}. Disponível em: \url{https://doi.org/10.3390/agriengineering5010020}. Acesso em: 15 dez. 2026.
+\bibitem[Ahonen-Jonnarth et~al.(2022)]{ahonen2022} Ahonen-Jonnarth, U., Andersson, H. e Bökman, F. How do people aggregate value? An experiment with relative importance of criteria and relative goodness of alternatives as inputs. \emph{Journal of Multi-Criteria Decision Analysis}, [Chichester], v. 29, n. 3--4, p. 259--273, May 2022. DOI: \href{https://doi.org/10.1002/mcda.1773}{\nolinkurl{10.1002/mcda.1773}}. Disponível em: \url{https://doi.org/10.1002/mcda.1773}. Acesso em: 15 dez. 2026.
+\bibitem[Behzadian et~al.(2012)]{behzadian2012} Behzadian, M. \textit{et al.} A state-of-the-art survey of TOPSIS applications. \emph{Expert Systems with Applications}, [Oxford], v. 39, n. 17, p. 13051--13069, Dec. 2012. DOI: \href{https://doi.org/10.1016/j.eswa.2012.05.056}{\nolinkurl{10.1016/j.eswa.2012.05.056}}. Disponível em: \url{https://doi.org/10.1016/j.eswa.2012.05.056}. Acesso em: 15 dez. 2026.
+\bibitem[Brans e Vincke(1985)]{brans1985} Brans, J. P. e Vincke, Ph. A preference ranking organisation method (The PROMETHEE method for multiple criteria decision-making). \emph{Management Science}, [Providence, RI], v. 31, n. 6, p. 647--656, June 1985. DOI: \href{https://doi.org/10.1287/mnsc.31.6.647}{\nolinkurl{10.1287/mnsc.31.6.647}}. Disponível em: \url{https://doi.org/10.1287/mnsc.31.6.647}. Acesso em: 15 dez. 2026.
+\bibitem[Chen(2021)]{chen2021} Chen, T. A diversified AHP-tree approach for multiple-criteria supplier selection. \emph{Computational Management Science}, [Heidelberg], v. 18, n. 4, p. 431--453, Oct. 2021. DOI: \href{https://doi.org/10.1007/s10287-021-00397-6}{\nolinkurl{10.1007/s10287-021-00397-6}}. Disponível em: \url{https://doi.org/10.1007/s10287-021-00397-6}. Acesso em: 15 dez. 2026.
+\bibitem[Coulter et~al.(2011)]{coulter2011} Coulter, J. A. \textit{et al.} Agronomic responses of corn to stand reduction at vegetative growth stages. \emph{Agronomy Journal}, [Madison], v. 103, n. 3, p. 577--583, May 2011. DOI: \href{https://doi.org/10.2134/agronj2010.0405}{\nolinkurl{10.2134/agronj2010.0405}}. Disponível em: \url{https://doi.org/10.2134/agronj2010.0405}. Acesso em: 16 dez. 2026.
+\bibitem[EPE(2025)]{epe2025} Empresa de Pesquisa Energética (EPE). \emph{Densidade energética B7 de referência}. [Rio de Janeiro]: EPE, out. 2025. Nota Técnica EPE/DPG/SDB/007/2025, tabela 9. Disponível em: \url{https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-908/NT-EPE-DPG-SDB-2025-07_Densidade%20Energ%C3%A9tica%20B7.pdf}. Acesso em: 16 dez. 2026.
+\bibitem[Figueira et~al.(2013)]{figueira2013} Figueira, J. R. \textit{et al.} An overview of ELECTRE methods and their recent extensions. \emph{Journal of Multi-Criteria Decision Analysis}, [Chichester], v. 20, n. 1--2, p. 61--85, Jan. 2013. DOI: \href{https://doi.org/10.1002/mcda.1482}{\nolinkurl{10.1002/mcda.1482}}. Disponível em: \url{https://doi.org/10.1002/mcda.1482}. Acesso em: 15 dez. 2026.
+\bibitem[Filipovic et~al.(2026)]{filipovic2026} Filipovic, D. \textit{et al.} Effects of mechanical weed control and manual hoeing on weed infestation and maize grain yield: A three-year field experiment. \emph{Agronomy}, [Basel], v. 16, n. 16, art. 1589, Aug. 2026. DOI: \href{https://doi.org/10.3390/agronomy16161589}{\nolinkurl{10.3390/agronomy16161589}}. Disponível em: \url{https://doi.org/10.3390/agronomy16161589}. Acesso em: 15 dez. 2026.
+\bibitem[Forman e Peniwati(1998)]{forman1998} Forman, E. e Peniwati, K. Aggregating individual judgments and priorities with the analytic hierarchy process. \emph{European Journal of Operational Research}, [Amsterdam], v. 108, n. 1, p. 165--169, July 1998. DOI: \href{https://doi.org/10.1016/S0377-2217(97)00244-0}{\nolinkurl{10.1016/S0377-2217(97)00244-0}}. Disponível em: \url{https://doi.org/10.1016/S0377-2217(97)00244-0}. Acesso em: 15 dez. 2026.
+\bibitem[Gerhards et~al.(2024)]{gerhards2024} Gerhards, R. \textit{et al.} A comparison of seven innovative robotic weeding systems and reference herbicide strategies in sugar beet (Beta vulgaris subsp. vulgaris L.) and rapeseed (Brassica napus L.). \emph{Weed Research}, [Oxford], v. 64, n. 1, p. 42--53, Feb. 2024. DOI: \href{https://doi.org/10.1111/wre.12603}{\nolinkurl{10.1111/wre.12603}}. Disponível em: \url{https://doi.org/10.1111/wre.12603}. Acesso em: 15 dez. 2026.
+\bibitem[Jiang et~al.(2024)]{jiang2024} Jiang, L., Liao, H. e De Baets, B. A simulation study on the probabilities of rank reversal, tie making, and tie breaking for multiple criteria decision making methods. \emph{Omega}, [Oxford], v. 125, art. 103033, June 2024. DOI: \href{https://doi.org/10.1016/j.omega.2023.103033}{\nolinkurl{10.1016/j.omega.2023.103033}}. Disponível em: \url{https://doi.org/10.1016/j.omega.2023.103033}. Acesso em: 15 dez. 2026.
+\bibitem[Kozlowski(2002)]{kozlowski2002} Kozlowski, L. A. Período crítico de interferência das plantas daninhas na cultura do milho baseado na fenologia da cultura. \emph{Planta Daninha}, [Viçosa, MG], v. 20, n. 3, p. 365--372, dez. 2002. DOI: \href{https://doi.org/10.1590/S0100-83582002000300006}{\nolinkurl{10.1590/S0100-83582002000300006}}. Disponível em: \url{https://doi.org/10.1590/S0100-83582002000300006}. Acesso em: 15 dez. 2026.
+\bibitem[Krej\v{c}\'{i} e Stoklasa(2018)]{krejci2018} Krej\v{c}\'{i}, J. e Stoklasa, J. Aggregation in the analytic hierarchy process: Why weighted geometric mean should be used instead of weighted arithmetic mean. \emph{Expert Systems with Applications}, [Oxford], v. 114, p. 97--106, Dec. 2018. DOI: \href{https://doi.org/10.1016/j.eswa.2018.06.060}{\nolinkurl{10.1016/j.eswa.2018.06.060}}. Disponível em: \url{https://doi.org/10.1016/j.eswa.2018.06.060}. Acesso em: 15 dez. 2026.
+\bibitem[Millet e Saaty(2000)]{millet2000} Millet, I. e Saaty, T. L. On the relativity of relative measures -- accommodating both rank preservation and rank reversals in the AHP. \emph{European Journal of Operational Research}, [Amsterdam], v. 121, n. 1, p. 205--212, Feb. 2000. DOI: \href{https://doi.org/10.1016/S0377-2217(99)00040-5}{\nolinkurl{10.1016/S0377-2217(99)00040-5}}. Disponível em: \url{https://doi.org/10.1016/S0377-2217(99)00040-5}. Acesso em: 15 dez. 2026.
+\bibitem[Nikoli\'{c} et~al.(2024)]{nikolic2024} Nikoli\'{c}, N. \textit{et al.} Comparative analysis of autonomous agricultural robots and traditional tractors in mechanical weed control efficiency. \textit{In}: EGU GENERAL ASSEMBLY, 2024, Vienna. \emph{Abstracts}. [Göttingen]: Copernicus, 2024. EGU24-10835. DOI: \href{https://doi.org/10.5194/egusphere-egu24-10835}{\nolinkurl{10.5194/egusphere-egu24-10835}}. Disponível em: \url{https://doi.org/10.5194/egusphere-egu24-10835}. Acesso em: 15 dez. 2026.
+\bibitem[Saaty(1977)]{saaty1977} Saaty, T. L. A scaling method for priorities in hierarchical structures. \emph{Journal of Mathematical Psychology}, [New York], v. 15, n. 3, p. 234--281, June 1977. DOI: \href{https://doi.org/10.1016/0022-2496(77)90033-5}{\nolinkurl{10.1016/0022-2496(77)90033-5}}. Disponível em: \url{https://doi.org/10.1016/0022-2496(77)90033-5}. Acesso em: 15 dez. 2026.
+\bibitem[Saaty(2003)]{saaty2003} Saaty, T. L. Rank, normalization and idealization in the analytic hierarchy process. \textit{In}: INTERNATIONAL SYMPOSIUM ON THE ANALYTIC HIERARCHY PROCESS, 7., 2003, Bali. \emph{Proceedings}. Bali: ISAHP, 2003. p. 57--63. Disponível em: \url{https://www.isahp.org/uploads/p03.pdf}. Acesso em: 15 dez. 2026.
+\bibitem[Saaty(2008)]{saaty2008} Saaty, T. L. Decision making with the analytic hierarchy process. \emph{International Journal of Services Sciences}, [Genève], v. 1, n. 1, p. 83--98, 2008. DOI: \href{https://doi.org/10.1504/IJSSCI.2008.017590}{\nolinkurl{10.1504/IJSSCI.2008.017590}}. Disponível em: \url{https://doi.org/10.1504/IJSSCI.2008.017590}. Acesso em: 15 dez. 2026.
+\bibitem[Schenkerman(1994)]{schenkerman1994} Schenkerman, S. Avoiding rank reversal in AHP decision-support models. \emph{European Journal of Operational Research}, [Amsterdam], v. 74, n. 3, p. 407--419, May 1994. DOI: \href{https://doi.org/10.1016/0377-2217(94)90220-8}{\nolinkurl{10.1016/0377-2217(94)90220-8}}. Disponível em: \url{https://doi.org/10.1016/0377-2217(94)90220-8}. Acesso em: 15 dez. 2026.
+\bibitem[Slaughter et~al.(2008)]{slaughter2008} Slaughter, D. C., Giles, D. K. e Downey, D. Autonomous robotic weed control systems: a review. \emph{Computers and Electronics in Agriculture}, [Amsterdam], v. 61, n. 1, p. 63--78, Apr. 2008. DOI: \href{https://doi.org/10.1016/j.compag.2007.05.008}{\nolinkurl{10.1016/j.compag.2007.05.008}}. Disponível em: \url{https://doi.org/10.1016/j.compag.2007.05.008}. Acesso em: 15 dez. 2026.
+\bibitem[Tervonen e Lahdelma(2007)]{tervonen2007} Tervonen, T. e Lahdelma, R. Implementing stochastic multicriteria acceptability analysis. \emph{European Journal of Operational Research}, [Amsterdam], v. 178, n. 2, p. 500--513, Apr. 2007. DOI: \href{https://doi.org/10.1016/j.ejor.2005.12.037}{\nolinkurl{10.1016/j.ejor.2005.12.037}}. Disponível em: \url{https://doi.org/10.1016/j.ejor.2005.12.037}. Acesso em: 15 dez. 2026.
+\bibitem[Ünal(2024)]{unal2024} Ünal, Z. Plant Protection Machine Selection with Analytical Hierarchy Process: Maize Plant Example. \emph{Turkish Journal of Agriculture -- Food Science and Technology}, [Sivas], v. 12, n. 3, p. 453--461, Mar. 2024. DOI: \href{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}{\nolinkurl{10.24925/turjaf.v12i3.453-461.6722}}. Disponível em: \url{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}. Acesso em: 15 dez. 2026.
+\bibitem[Vahdanjoo et~al.(2023)]{vahdanjoo2023} Vahdanjoo, M., Gislum, R. e Sørensen, C. A. G. Operational, Economic, and Environmental Assessment of an Agricultural Robot in Seeding and Weeding Operations. \emph{AgriEngineering}, [Basel], v. 5, n. 1, art. 299--324, Feb. 2023. DOI: \href{https://doi.org/10.3390/agriengineering5010020}{\nolinkurl{10.3390/agriengineering5010020}}. Disponível em: \url{https://doi.org/10.3390/agriengineering5010020}. Acesso em: 15 dez. 2026.
 \end{thebibliography}
 
 \appendix
-\captionsetup{hypcap=false}
-\renewcommand{\arraystretch}{.98}
-\captionsetup{skip=3pt}
-\makeatletter
-\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
-  {-7pt plus -1pt minus -1pt}{3pt plus 1pt}
-  {\raggedright\bfseries\normalsize}}
-\makeatother
+\captionsetup{margin=0pt,skip=3pt}
 \setlength{\aboverulesep}{1.6pt}
 \setlength{\belowrulesep}{1.6pt}
-\newenvironment{bloco}{\par\smallskip\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par\smallskip}
-\raggedbottom
+\renewcommand{\arraystretch}{1.02}
 \apendice{Julgamentos individuais e perfis}\label{sec:apendice}
 A Tabela~\ref{tab:juizos} mostra como cada participante avaliou os pares do Quadro~\ref{qua:comparacoes}. Na primeira linha, João e Luiz atribuíram a mesma importância ao custo e à operação. Henrique deu mais importância à operação.
 \begin{bloco}\footnotesize
@@ -850,14 +803,14 @@ Q08\quad Controle de plantas daninhas / dano ao milho & 3 & 1/3 & 3\\
 \fonte{transcrição dos julgamentos no código do estudo.}
 \nota{Em cada linha, 1 indica igual importância. Valores maiores que 1 favorecem o primeiro elemento e menores que 1, o segundo. A comparação entre energia e ingrediente ativo (Q09) integra apenas o suplemento. Os formulários originais não integram o pacote.}\par\end{bloco}
 A média geométrica dos julgamentos gerou a matriz abaixo, na ordem custo, operação, desempenho agronômico e recursos. O maior autovalor foi $4{,}001806$, com $RC=0{,}067\%$. Exibem-se valores arredondados.
-\[
+\begin{equation}
 A\simeq\begin{pmatrix}
 1&0{,}693&0{,}322&2{,}289\\
 1{,}442&1&0{,}511&3{,}107\\
 3{,}107&1{,}957&1&6{,}868\\
 0{,}437&0{,}322&0{,}146&1
 \end{pmatrix}.
-\]
+\end{equation}
 A Tabela~\ref{tab:perfis} mostra como a composição do grupo afeta a escolha quando se mantêm os mesmos desempenhos.
 \begin{bloco}
 \centering\footnotesize
