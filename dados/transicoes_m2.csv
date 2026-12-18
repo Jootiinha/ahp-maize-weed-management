@@ -1,0 +1,11 @@
+elegiveis,antes,depois,n
+A1,Manual,Manual,27802
+A1+A2,Manual,Manual,8643
+A1+A2,Mecânico,Manual,16483
+A1+A2,Mecânico,Mecânico,13825
+A1+A4,Manual,Manual,10166
+A1+A4,Robô,Manual,1778
+A1+A4,Robô,Robô,1880
+A1+A2+A4,Manual,Manual,4190
+A1+A2+A4,Mecânico,Mecânico,13706
+A1+A2+A4,Robô,Robô,1527

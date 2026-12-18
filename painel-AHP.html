@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como Q08 afeta a escolha | AHP no milho</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163937;font:16px/1.5 system-ui}main{max-width:920px;margin:38px auto;padding:0 20px}h1{font: bold clamp(30px,4vw,46px)/1.14 Georgia;margin:10px 0}small{font-weight:700;letter-spacing:.1em;color:#417168}article,section{background:white;padding:20px;border:1px solid #d8ded6;border-radius:14px}button,select{font:inherit;color:#154740;background:white;border:1px solid #95b3a6;border-radius:7px;padding:6px 12px;cursor:pointer}select{max-width:100%}button:hover{background:#e8f2e9}label{display:block;margin:8px 0;font-weight:600}input{width:100%;accent-color:#146455}#pesos{font-size:19px;font-weight:bold}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;margin:16px 0}h2{margin:4px 0 18px;font-size:22px}.fila{display:flex;justify-content:space-between;gap:5px;margin-top:12px;font-variant-numeric:tabular-nums}.barra{background:#e6ede9;overflow:hidden;border-radius:4px;height:12px;margin:5px 0}.barra div{height:100%}footer{font-size:14px;color:#46625d}#texto{border-left:4px solid #da973c;padding-left:14px}button{margin:4px 2px}
+</style><main>
+<small>APOIO À DECISÃO · AHP · M2</small>
+<h1>Quanto pesa o controle do mato na escolha do manejo?</h1>
+<p>Explore a pergunta Q08 da fazenda de Lorena. A importância conjunta de controle e dano continua em 50,89% do total. O controle recebe a parcela que você indicar e o dano recebe o restante.</p>
+<section>
+<label for="modo">Normalização das prioridades locais</label>
+<select id="modo"><option value="soma">Distributiva · soma das utilidades</option><option value="maximo">Ideal relativa · maior utilidade</option></select>
+<label for="controle">Peso local do controle dentro de C3</label><div id="pesos"></div>
+<input type="range" min="10" max="90" step="any" id="controle" aria-label="Peso local do controle em porcentagem">
+<div><button data-q="25">25%</button><button data-q="50">50%</button><button data-q="75">75%</button><button id="reset">Restaurar grupo · 59,05%</button></div></section>
+<div id="cards" aria-live="polite"></div><div id="texto"></div>
+<footer><p>Entradas fixas da Tabela 1, pesos coletivos e mão de obra apenas no custo. Os botões mudam só Q08. As prioridades globais são exibidas como percentuais da soma final em cada painel. O robô tem controle estimado de 80% e fica fora da comparação com corte de 85%.</p><p>Este exercício altera a importância atribuída ao controle, mantendo a eficácia de cada manejo. Os percentuais das barras representam prioridades relativas, sem interpretação como produtividade ou frequência de vitória.</p></footer>
+</main><script>
+const dados={"soma80":[[0.3367328441387242,0.28418184358517157,0.3790853122761042],[-0.010024972324487536,0.10168186214837356,-0.09165688982388602]],"soma85":[[0.5874911523466809,0.412508847653319,0],[-0.109047147937793,0.10904714793779297,0]],"maximo80":[[0.7188759129754658,0.5716852774566311,0.8137423387072318],[0.1272216725940918,0.35622068326345707,-0.056542965597374165]],"maximo85":[[0.8460975855695576,0.6225739464942678,0],[0,0.30533201422582035,0]],"q":0.590541436813876};
+const get=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2).replace('.',',')+'%';
+const nomes=['Manual','Mecânico','Robô'],cores=['#147363','#335d94','#bd7222'];
+function calcular(m,c,q){
+const [a,b]=dados[m+c],v=a.map((x,i)=>x+b[i]*q),total=v.reduce((x,y)=>x+y,0);
+return v.map(x=>x/total)
+}
+function update(){
+const q=Number(get('controle').value)/100,modo=get('modo').value;
+get('pesos').textContent='Controle '+pct(q)+' · Dano '+pct(1-q);
+let par=[];
+get('cards').innerHTML=[80,85].map(c=>{
+const p=calcular(modo,c,q),maior=Math.max(...p);
+par.push(p[0]-p[1]);
+let lider=nomes.filter((x,i)=>Math.abs(p[i]-maior)<1e-10).join(' e ');
+return '<article><small>CONTROLE ≥ '+c+'% · DANO ≤ 10%</small><h2>1º lugar · '+lider+'</h2>'+p.map((v,i)=>'<div class="fila"><span>'+nomes[i]+'</span><b>'+(v?pct(v):'Excluído')+'</b></div><div class="barra"><div style="background:'+cores[i]+';width:'+100*v+'%"></div></div>').join('')+'</article>'
+}).join('');
+get('texto').textContent=par.some(x=>Math.abs(x)<1e-10)?'Há empate entre manual e mecânico.':par[0]*par[1]<0?'A ordem entre manual e mecânico se inverte quando o robô sai.':'A ordem entre manual e mecânico se mantém quando o robô sai.';
+}
+function setQ(v){get('controle').value=v;update()}
+get('controle').oninput=update;get('modo').onchange=update;
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>setQ(Number(b.dataset.q)));
+get('reset').onclick=()=>{get('modo').value='soma';setQ(dados.q*100)};
+get('reset').onclick();
+</script></html>

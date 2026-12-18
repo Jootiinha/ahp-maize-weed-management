@@ -1,100 +1,185 @@
-# AHP aplicado ao manejo de plantas daninhas no milho
+# Análise da sensibilidade e da robustez do AHP na seleção de estratégias de manejo de plantas daninhas no milho
 
-Projeto computacional do estudo de caso quantitativo exploratório em Lorena/SP, Universidade Federal Fluminense (UFF). Compara manejo manual, mecânico convencional, químico e robotizado por AHP, preservando a distinção entre observações relatadas, estimativas econômicas e julgamentos.
+*Um estudo de caso na agricultura familiar*
 
-Autor correspondente: João Carlos Romero Monteiro — joaocrm@id.uff.br; joaocrmonteiro@gmail.com. Orientação e coautoria proposta: Cecilia Toledo Hernandez — ctoledo@id.uff.br; participação na autoria sujeita à aprovação da docente.
+Suplemento computacional `AHP-PODes-2026-12-18`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
 
-**Estado atual:** a planilha `Coleta AHP.xlsm` foi processada diretamente, com 153 comparações e 44 matrizes. O fluxo integral e a compilação funcionam. O PDF é uma versão para revisão: faltam fotografia, reconciliação de classificações da fonte, confirmação bibliográfica completa e aprovação científica dos autores. Veja [revisão](docs/revisao.md) e [mapeamento](docs/input-schema.md).
+A [versão de referência](https://github.com/Jootiinha/ahp-maize-weed-management/tree/6adeaa5f3235f6c831864abf37f2136252efed07) identifica os dados e os programas dos cálculos originais. Este pacote inclui também o manuscrito revisado e os testes complementares abaixo. A página inicial do repositório pode corresponder a outra versão.
 
-## Instalação e execução
+## Testes adicionais do AHP
 
-Requer Python >=3.12,<4, Poetry 2.2 e, para o artigo, latexmk/TeX Live ou Tectonic.
+Na raiz deste pacote, com as dependências de `requirements.txt`, execute `python amplitudes_m2.py --saida resultados_amplitudes`. Compare os dois arquivos gerados com os de `dados/`. A rotina importa `modelo.py` e `contrastes_m2.py` e preserva a sequência de sorteios da análise original.
 
-```sh
-make install
-make test
-make lint
-make demo  # cria e processa somente reconstrução explicitamente marcada
-poetry run python scripts/build_paper.py --draft
-```
+- `m2_amplitudes.csv` reproduz a tabela da seção S1 sobre as amplitudes das distribuições. Cada linha usa 100.000 sorteios com semente 42. O fator 0,8 ou 1,2 multiplica a distância de cada entrada triangular à moda antes de calcular os indicadores derivados. O teste dos julgamentos varia somente o desvio logarítmico de 0,15 para 0,12 ou 0,18. Os filtros são reaplicados em cada configuração. As colunas D e I usam os mesmos pares por linha.
+- `m2_fontes_trabalho.csv` reproduz as barras da figura de liderança do robô com trabalho explícito. Usam-se os mesmos 19.423 casos elegíveis em 80/10 na referência e o peso de Q07. As três linhas variam julgamentos, desempenhos ou ambos. O fator fixo assume os valores originais. As frequências representam cenários do modelo.
 
-Reprodução da planilha fornecida:
+## Unidade e origem das entradas
 
-```sh
-poetry run python main.py --input "Coleta AHP.xlsm" --output outputs --mode recorded --language pt-BR --latex paper/generated
-make reproduce
-```
+O autor atualizou a estimativa de campo do controle robótico de 75% para **80% ao fim de duas passadas por linha**, entre V2 e V4, em milho com espaçamento de 50 cm. As 12 horas por hectare físico já incluem as duas passadas. A unidade de análise é uma limpeza concluída. O custo, a energia, o dano estimado e a capacidade referem-se à mesma unidade.
 
-`make reproduce` valida o lock, executa Ruff e pytest, processa dados e compila `paper/build/artigo_cientifico.pdf` e `paper/build/overleaf_artigo_cientifico.zip`. Ausência da planilha ou inconsistência crítica impede a reprodução. `make demo` e `--draft` não substituem esse aceite.
+O produtor informou uma limpeza dos 6 ha por safra e duas safras por ano para fins de rateio. Estima dois anos de vida útil com manutenção a cada safra. Assim, o robô atende 12 ha por ano e soma 24 ha de serviço em quatro safras (288 horas). Os 6 ha físicos permanecem os mesmos.
 
-CLI: `poetry run python main.py --help`. Pesos: `--weights 1 1 1`; idioma: `pt-BR` ou `en`; formatos: `--formats csv json xlsx`; `--config` permite outros parâmetros de sensibilidade e limite RC. `--build-paper` compila após análise com `--latex paper/generated`. `make figures` regenera a análise; `make clean` remove apenas auxiliares, preserva fontes e resultados.
+A supervisão integral custa R$ 225/ha. A depreciação sem valor residual é de R$ 5.000/24 ha. A manutenção de aproximadamente R$ 100 por safra (lâmina, lubrificação das correntes e eventuais componentes da roda) equivale a R$ 100/6 ha. Antes da energia, a soma é R$ 450/ha.
 
-## Metodologia
+Usa-se uma [Pioneiro MBR 9A-YS](https://bateriaspioneiro.com.br/produto/mbr-9a-ys-bateria-automotiva-pioneiro-mbr-9a-ys-12v/) por vez. A tensão de 12 V e a capacidade de 9 Ah em C10 dão 108 Wh nominais. O produtor relata cerca de 8 h por carga. Para esta duração, mesmo o uso de toda a energia nominal corresponderia a apenas 13,5 W médios. O consumo dos motores sob carga e os intervalos de acionamento precisam ser medidos para confrontar essa média com a potência informada pelo fornecedor.
 
-C1 Econômico → S11 custo; C2 Operacional → S21 capacidade, S22 trabalho; C3 Agronômico → S31 controle, S32 danos; C4 Ambiental → S41 energia final, S42 massa de ingrediente ativo. Capacidade e controle são benefícios; os demais são custos. Nomes, indicadores, preferências, limites, confirmação de pesos iguais e composição monetária vêm da planilha. `config/study.yaml` contém somente controles de análise; `questionario.yaml` define a coleta e a hierarquia AHP; `config/excel.yaml` contém somente o mapeamento do Excel legado. Informações adicionais do pesquisador sem campos próprios na fonte estão em `data/supplementary/prototype.yaml`.
+O modelo usa 1,5 carga equivalente por hectare e supõe reposição integral de 108 Wh com rendimento de recarga de 80%. O resultado é 0,2025 kWh (0,729 MJ) da rede por hectare e R$ 0,19/ha a R$ 0,95/kWh. O rendimento é uma hipótese de cálculo. Não há leitura na tomada. O custo estimado total de R$ 450,19/ha praticamente empata com o manual e o mecânico.
 
-Cada participante: 51 comparações, 11 matrizes (8 de ordem quatro, 3 de ordem dois). Três participantes e agregação: 44 matrizes. Prioridades pelo autovetor principal; CI=(lambda−n)/(n−1); RC=CI/RI, RI4=0,90. Ordem dois é consistente por construção. RC<=0,10 não comprova qualidade dos dados. Agregação de julgamentos por média geométrica ponderada, pesos iguais na referência. Síntese por soma ponderada das prioridades locais.
+### Observações visuais de uma safra
 
-`recorded` é o padrão e usa Q01–Q51 da entrada. `computed` preserva Q01–Q09 e converte os indicadores por utilidade, compressão de amplitude até 9, arredondamento inteiro (metade para cima), empate=1, mínimo 2 para diferenças. Energia e herbicidas usam níveis ordinais logarítmicos para tratar zeros. Essa conversão é específica do modelo. Matrizes inconsistentes geram alertas com tríades; nunca são ajustadas automaticamente.
+O arquivo `dados/observacoes_campo.csv` transcreve a aba `Safra` de `milho-safra.xlsx`. O identificador `2026-06` vem de C3. A coluna `linha_fonte` remete às linhas 10 a 17 de B:G. O campo de data contém apenas o mês. O código da safra não foi usado para inferir o mês do plantio.
 
-Sensibilidade varia cada critério em 0–100%, redistribui proporcionalmente os demais e calcula cruzamentos analíticos, intervalos de liderança e variações relativas ±10/20%. Cenários de indicadores recalculam somente a matriz afetada e verificam elegibilidade novamente. Sensibilidade de participantes inclui exclusão e perturbação de pesos. Essas extensões não reescrevem conclusões científicas.
+O produtor confirmou plantio por volta de julho de 2026, manejos em agosto e outubro e coleta das informações em novembro e dezembro. As linhas 14 a 17 registram quatro limpezas distintas do robô no talhão 3. As duas primeiras têm respostas idênticas. Cada linha entra uma única vez. Não se multiplica o uso anual nos seis hectares pela quantidade de registros de um talhão.
 
-## Arquitetura e artefatos
+O manejo mecânico utilizou trator Massey Ferguson 275, ano 1980. O produtor informou contagem manual de plantas para avaliar dano ao milho em 2 m². A ficha não contém os totais de plantas avaliadas ou atingidas. Cada manejo tem um talhão distinto e não há testemunha registrada.
 
-- `src/ahp_maize/`: configuração, leitura Excel, validação, matemática AHP, sensibilidade, gráficos, exportação e pipeline.
-- `config/study.yaml`: limite RC e cenários de sensibilidade; `questionario.yaml`: coleta e hierarquia; `config/excel.yaml`: adaptador legado; `paper/claims.yaml`: expectativas do texto em revisão.
-- `data/raw/`: reservado à fonte primária, nunca modificada pelo pipeline.
-- `data/processed/`: reconstrução explícita para demonstração.
-- `outputs/` (dados reais) e `outputs/demo/` (reconstrução): tabelas CSV/JSON/XLSX, resultados completos, manifesto e gráficos PNG 300 DPI/PDF/SVG.
-- `paper/original/`: original preservado; `paper/main.tex`: versão em revisão com resultados dinâmicos; `paper/generated/`: tabelas, figuras e macros; `paper/build/`: PDF e ZIP.
-- `tests/`: testes sintéticos e regressão do legado; `.github/workflows/`: checks e reprodução primária (falha se os insumos estiverem ausentes).
-- `analise.py`, `dados/`, `saidas/`, `artigo_cientifico.tex`: referência legada preservada.
+Os registros descrevem o mato restante e a presença de dano visível. As estimativas de eficácia e dano da tabela de entradas por hectare têm outra base. Os registros visuais não são usados como taxas no AHP ou como parâmetros da simulação.
 
-O manifesto registra Python, dependências, hashes SHA-256 de entrada/configuração, commit, estado Git, modo, pesos, avisos, resultados e arquivos. Timestamp, metadados PDF e ZIP podem variar; a exigência determinística é numérica. As versões estão em `poetry.lock`. `poetry export` requer plugin separado, por isso não há `requirements.txt` concorrente.
+### Confronto com os registros de campo e verificação do modelo
+
+`comparar_campo.py` lê a ficha transcrita e produz `dados/campo_c3.csv`. O cruzamento retrospectivo exige “Pouco” e “Não” na mesma linha. Os denominadores são limpezas. Cada manejo corresponde a um talhão. As categorias de mato e dano não equivalem ao filtro 80/10. As fotos da plataforma não mostram unidades amostrais antes e depois.
+
+Em cada regra, o script soma as parcelas ponderadas de eficácia e dano na referência principal sem filtro e divide pelo peso total de C3. Os percentuais em cada coluna de C3 somam 100%. O cruzamento visual é calculado separadamente. Ele não alimenta a pontuação.
+
+`verificar_estudo.py` confere a correspondência com a ficha, retira uma observação de cada vez para testar a dependência da linha 16, calcula C3 em M2 por normalização direta e verifica as preferências de Q08. As escolhas por perfil decorrem do modelo. A ficha não registra uma votação direta sobre os manejos ou os cortes 80/10.
+
+A verificação física supõe uma linha por percurso. Duas passadas em 10.000 m² com espaçamento de 0,50 m implicam 40 km e média de 54 s por 50 m em 12 h. Ao longo de quatro safras, 288 h de supervisão, construção, quatro manutenções e 4,86 kWh de recarga estimada custariam R$ 10.804,62. O cálculo usa os valores sem arredondamento. Não há comprovantes de despesa ou medição de consumo no pacote.
+
+### Origem das entradas por hectare e da seção S3 do suplemento
+
+Cada coluna se refere a uma limpeza por hectare físico. “Referência” indica uma entrada adotada sem registro primário no pacote. “Estimativa local” identifica o relato de campo. Os dados de campo são do estudo de 2026, sem datas individualizadas por indicador. A referência comercial da Aegro tem data-base de 23/07/2026.
+
+| Indicador | Manual | Mecânico | Químico hipotético | Robô |
+|---|---|---|---|---|
+| Custo (R$/ha) | 450, equivalentes a 24 h-pessoa × 18,75 | 450 de referência, sem decomposição | 49,09 de insumo da Aegro + 100 de máquina + 40 de trabalho por hipótese | 450,19 calculados por `operacao_robo` |
+| Capacidade (ha/h) | 1/8 por equipe, uma jornada | 1/3 de referência | 1 por hipótese | 1/12 pelo tempo total informado |
+| Trabalho (h-pessoa/ha) | 24 de referência | 8 de referência | 2 por hipótese | 12 com supervisão integral |
+| Controle (%) | 90, estimativa local | 90, estimativa local | 90 por hipótese | 80, estimativa local após duas passadas |
+| Dano (%) | 4 de referência | 10 de referência | 3 por hipótese | 3, estimativa local aplicada à limpeza |
+| Energia (MJ/ha) | 0 pelo recorte de energia direta | 720 de referência | 216 por hipótese | 0,729 por conversão de 0,2025 kWh estimados |
+| Ingrediente ativo (kg/ha) | 0, sem uso | 0, sem uso | 1,2 por hipótese | 0, sem uso |
 
 ## Artigo e Overleaf
 
-A fonte original não é substituída. A versão em revisão mantém a estrutura em duas colunas e o conteúdo científico, migra seis referências para BibTeX/natbib e consome tabelas, macros e PDFs. Mudanças de líder, segunda posição, consistência ou menor custo produzem alerta. As interpretações complexas exigem revisão humana antes de submissão e não são reescritas automaticamente. O ZIP contém os artefatos gerados: extrair e escolher `main.tex` no Overleaf; Python não é necessário lá. Fotografia ausente é indicada explicitamente.
+O artigo e o suplemento são independentes. Para o manuscrito, importe `Overleaf.zip` como projeto no Overleaf e compile `artigo.tex`. Para o material suplementar, importe `Overleaf-Suplemento.zip` em outro projeto e compile `suplemento.tex`. Cada ZIP contém apenas a fonte e as imagens usadas por aquele documento.
 
-## Interpretação e limitações
+O pacote de reprodução traz as duas fontes na raiz e os arquivos originais do estudo. Compile com `tectonic artigo.tex` e `tectonic suplemento.tex` ou escolha o documento principal desejado no editor LaTeX. As figuras prontas dispensam Python para compilar. Se mudar as entradas, atualize também os números nos textos e nas tabelas.
 
-A prioridade AHP é condicional às preferências, aos indicadores e à discretização. Não é probabilidade, ganho causal ou comprovação da superioridade do robô. Energia final não inclui fabricação/metabolismo; massa de ingrediente ativo não mede toxicidade. Controle mínimo de 80% e dano máximo de 10% são limites assumidos, sem validação agronômica independente. Cenários não são recomendações fitossanitárias.
+## Reprodução do estudo
 
-95% de controle, 3% de danos e 6 h/ha do robô são observações informadas pelo pesquisador, sem registros brutos/protocolo disponíveis. Vida útil de 2.500 ha é premissa econômica. O custo detalhado não substitui o valor de entrada arredondado. Participantes autorizaram nomes segundo o pesquisador; não se afirma aprovação ética institucional nem entrevista independente documentada.
+Use Python 3.10 ou posterior em ambiente virtual, na raiz do projeto. A revisão foi executada com NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2 e Seaborn 0.13.2. Os comandos abaixo regeneram os resumos e as figuras. Reserve espaço para os CSVs completos das duas execuções.
 
-## Citação e referências
-
-Use `CITATION.cff` para citar o software. Não há DOI, ORCID nem publicação em periódico confirmados. Bibliografia original em `paper/references.bib`, estado de verificação em `docs/revisao.md`. Fonte metodológica: Saaty (2008), Forman e Peniwati (1998); demais fontes científicas são preservadas no manuscrito.
-
-Repositório: https://github.com/Jootiinha/ahp-maize-weed-management . Licenciamento de código/dados/manuscrito ainda exige escolha do titular; veja `LICENSE`.
-
-## Política de compilação atualizada
-
-A compilação gera um documento explicitamente identificado para revisão, inclusive em `artigo_cientifico.pdf`. As divergências documentais conhecidas são expostas no artigo e nos relatórios. Elas não bloqueiam o build técnico; afirmações semânticas incompatíveis (líder, segunda posição, consistência ou menor custo) bloqueiam a versão regular e permitem apenas `--draft`. Não é necessário um arquivo de aprovação artificial para executar `make reproduce`. A submissão científica continua exigindo revisão humana das pendências registradas. A menção anterior a `editorial_review.json` foi superada por esta política.
-
-`--consistency-limit` altera o limite de RC e `--sensitivity-points` a resolução da grade; os valores efetivos são registrados no manifesto. Para texto e gráficos científicos prontos para submissão, conferir as pendências em `docs/entrega.md`.
-
-## Interface gráfica para cenários
-
-```sh
-make ui
+```bash
+python -m pip install -r requirements.txt
+python modelo.py --n 10000 --seed 42 --output novos_10k
+python modelo.py --n 100000 --seed 42 --output novos_100k
+cp novos_100k/ranking.csv novos_100k/consistencia.csv dados/
+python auditar_resultados.py novos_100k/monte_carlo.csv novos_10k/monte_carlo.csv --saida dados
+python sensibilidade.py --seed 42 --saida dados
+python comparar_campo.py
+python robustez.py --saida dados
+python comparar_cortes.py --saida dados
+python sintese_ahp.py --saida dados
+python pareamento_ahp.py --saida dados
+python contrastes_m2.py --saida dados
+python amplitudes_m2.py --saida dados
+python verificar_estudo.py
+python figuras.py
+python graficos_ahp.py
 ```
 
-Abra http://127.0.0.1:8501. O fluxo principal é **Estudo → Coleta → Resultados**, com salvamento no cabeçalho e simulação a partir dos resultados. A interface web usa Flask e HTML/CSS/JavaScript próprios, sem etapa de build. Importe a planilha uma vez, edite indicadores/pesos/julgamentos, compare rankings e salve versões JSON com motivo e histórico. Cenários salvos podem ser reabertos e processados pela CLI sem consultar o Excel. Consulte [o fluxo e os limites da interface](docs/interface.md).
+Com os dados do pacote, execute `python verificar_estudo.py` para conferir as tabelas. Para regenerar apenas as quatro análises de estabilidade, execute `python robustez.py --saida dados` antes da verificação. O comando usa o amostrador de `modelo.py`, a semente 42 e 100.000 iterações no cenário principal. Os arquivos individuais de Monte Carlo são dispensáveis para esse comando.
 
-## Definição genérica do estudo
+O script de auditoria verifica o prefixo, os escores, o líder, o número de registros e duplicações. Não use a opção `-O` do Python, que desativa as asserções. A execução de 10 mil é um prefixo da de 100 mil.
 
-O arquivo [questionario.yaml](questionario.yaml) na raiz define participantes, alternativas, critérios/subcritérios e perguntas de coleta. As comparações AHP são geradas automaticamente. Na interface, use **Novo estudo pelo YAML** ou envie outra definição YAML. Veja [como configurar](docs/questionario-yaml.md) e [um exemplo de outro estudo](examples/questionario_equipamentos.yaml).
+O comando `python figuras.py` redesenha os gráficos do apêndice e do suplemento. Para gerar as Figuras 3 a 5 do artigo em PDF e PNG, execute `python graficos_ahp.py`. Na Figura 3a, o script usa os coeficientes de `ahp_painel.json` para variar o peso do controle (Q08). Na Figura 3b, varia de 0 a 1 a parcela do peso da operação atribuída ao trabalho (Q07), mantendo o filtro 80/10 e os demais indicadores fixos. Para cada síntese, a inclinação do escore é o peso da operação vezes a diferença entre as notas locais de trabalho e capacidade. O script verifica os empates e confere os dois cenários de referência em `m2_fixos.csv`.
 
-A coleta nova começa vazia e aceita rascunhos. Cenários salvos incluem sua definição; alterações futuras no YAML não mudam respostas anteriores. O Excel permanece como importador do formulário legado, e o artigo continua vinculado ao estudo original.
+Para a Figura 4, o programa recria os 100.000 sorteios com a semente 42, seleciona os 10.843 pares em que apenas o robô sai e confere as inversões com `pares_cruzamento.csv`. A Figura 5 agrupa as vitórias por conjunto elegível a partir de `transicoes_m2.csv`. Os arquivos individuais de Monte Carlo são dispensáveis.
 
-### Apresentação visual das figuras
+Na Tabela 4, a amplitude é a diferença entre os pesos individuais máximo e mínimo em `ahp_pesos.csv`, excluindo a linha Grupo e arredondando só no fim. Na Tabela 16, somam-se os casos de `pares_maximos.csv` com pelo menos um máximo alterado antes de calcular as frequências. Na síntese ideal, somam-se os dois sentidos de inversão. O teste com julgamentos fixos está em `m2_sensibilidade.csv`.
 
-Os gráficos e a hierarquia AHP seguem uma apresentação científica inspirada no
-PaperBanana: fundo branco, cores consistentes, valores nas barras, grades leves
-e legendas externas. A hierarquia mostra os nomes dos indicadores por critério.
-O gráfico de consistência inclui o limite de RC configurado.
+## Leitura dos resultados
 
-`make figures` regenera PNG (300 DPI), PDF e SVG em `outputs/figures` e copia
-os PDFs para `paper/generated/figures`. O estilo usa fontes locais, sem APIs
-externas nem dependências adicionais, e não modifica cálculos ou dados.
+- `modelo.py` registra Q01–Q09, os desempenhos e a equação de custo. As triangulares de controle robótico, vida e manutenção são T(60, 80, 90) em %, T(1, 2, 3) em anos e T(80, 100, 130) em reais por safra. Os extremos e os demais parâmetros de dispersão são exploratórios. Os formulários originais não estão no pacote.
+- `ranking.csv` e `consistencia.csv` incluem sete perfis. As linhas de J correspondem a João, Henrique e Luiz, nessa ordem. O apêndice apresenta as respostas na ordem João, Luiz e Henrique. O primeiro autor confirmou que as autorizações assinadas pelos três participantes permitem divulgar seus nomes. Os documentos pessoais não integram o pacote. O primeiro autor confirmou a aprovação institucional e dos coautores para submissão exclusiva à PODes. Não foi informado parecer de comitê de ética ou documento de dispensa.
+- `frequencias*.csv` e `quantis*.csv` resumem os sorteios. Ausência de uma categoria de liderança significa zero vitórias. Os quantis filtrados usam apenas as alternativas elegíveis. `comparacao_10k_100k.csv` mostra diferenças em pontos percentuais.
+- `elegibilidade.csv` e `lideranca_condicional.csv` separam elegibilidade e vitórias. Em cada recorte, divida a contagem pelo respectivo n quando positivo. As linhas de escores preservados e recalculados compartilham a mesma contagem de trocas.
+- `limiares.csv` contém contagens de elegibilidade para cinco filtros nos mesmos 100 mil sorteios. `lideranca_limites.csv` conta os vencedores após recálculo para cada filtro e regra, com uma coluna para ausência de elegíveis. `fontes_variacao.csv` compara os três blocos de variação nas primeiras 10 mil iterações sem filtro, no cenário principal.
+- `contribuicoes.csv` decompõe M2. `variacao_local.csv` traz os testes de custo, dano e controle, incluindo a faixa de 1% em torno do custo mecânico em M1, variações de um centavo no custo do robô e as âncoras de 60% e 98% em M3. São contrastes ilustrativos, sem alteração das regras centrais. `utilizacao.csv` compara depreciação e equilíbrio econômico. Em `equilibrio_pct`, um valor negativo representa o ganho de produção necessário para compensar o custo maior.
+- `limiares_operacionais.csv` contém os empates entre robô e mecânico em M2, sem filtro. Em `operacao`, variam tempo, supervisão integral, capacidade, energia e custo. Em `supervisao`, a operação dura 12 horas e varia apenas a parcela do trabalho cobrada no custo. Nenhum dos dois testes altera o controle ou o dano.
+
+## Estabilidade da classificação
+
+As quatro análises exploratórias de `robustez.py` foram propostas após a leitura dos resultados de referência. Elas usam os mesmos dados de campo, as mesmas preferências e os mesmos sorteios. O programa gera cinco arquivos em `dados/`.
+
+1. **Inversão.** `cortes.csv` mostra as prioridades determinísticas, como frações, com teto de dano de 10% e controle mínimo de 80%, 80,01% ou 85%. Célula vazia indica exclusão. O valor intermediário verifica a fronteira matemática. O texto usa 85% como contraste principal.
+2. **Transições em M2.** `transicoes_m2.csv` contém as contagens positivas por conjunto elegível, vencedor com notas preservadas e vencedor após recálculo em 80/10. `margens_m2.csv` mostra a média da contribuição de cada indicador em pontos percentuais, sempre manual menos concorrente, sobre todos os sorteios do par indicado. Inclui os casos sem mudança de líder. A1 representa o manual, A2 o mecânico e A4 o robô.
+3. **Energia.** `sem_c4.csv` conta vitórias nos três métodos em 80/10 sem C4. Recalculam-se os pesos da submatriz de critérios. O custo conserva a eletricidade e o trabalho, sem pontuação separada para trabalho. Em `sensibilidade_m2.csv`, o teste com 18, 36 e 72 MJ/ha mantém C4 e altera apenas a escala de energia com fator de dispersão igual a 1.
+4. **Dispersão.** A linha de `sensibilidade_m2.csv` com fator 0,5 mantém a escala de 36 MJ/ha. O controle e o dano de cada opção passam ao ponto médio entre a referência e o valor sorteado. A transformação aproxima da referência os extremos e a média de cada distribuição. O programa verifica a identidade dos elegíveis sorteio a sorteio.
+
+Para a análise de transições, as utilidades de M2 são normalizadas diretamente. O código confere as contagens da referência e compara os escores com o cálculo por autovetor a cada cem sorteios, com e sem filtro. O teste verifica a implementação do modelo e não fornece evidência experimental adicional.
+
+O erro padrão de Monte Carlo da diferença entre as frequências mecânica e manual em M1 sem filtro é calculado em `verificar_estudo.py` com as proporções p e q e N = 100.000. Em pontos percentuais, vale 100 × √[(p + q − (p − q)²)/(N − 1)]. Esse erro descreve a variação numérica sob o modelo.
+
+A simulação não mede perda de rendimento, durabilidade ou taxa de sucesso no campo. As estimativas locais, os julgamentos e as premissas de modelagem têm origens distintas.
+
+## Comparação pareada e sensibilidade aos empates
+
+Execute `python comparar_cortes.py --saida dados` para regenerar as cinco tabelas desta etapa exploratória. A rotina usa o amostrador original, semente 42 e os mesmos 100.000 sorteios. A execução foi conferida com Python 3.15.2, NumPy 2.5.5 e pandas 3.1.2. Não depende dos arquivos completos de Monte Carlo.
+
+- `inversoes.csv` acompanha os 10.843 sorteios que passaram de A1, A2 e A4 em 80/10 para A1 e A2 em 85/10. Em cada coluna de melhor do par, 0 identifica manual e 1 identifica mecânico. Os dois indicadores seguintes assinalam se o robô era último ou primeiro antes de sair. Dois zeros indicam segundo lugar. A coluna n conta os sorteios. O programa exige ausência de empates neste recorte e confere M2 por normalização direta nos dois cortes.
+- `empates.csv` registra os escores percentuais e a margem manual menos mecânico em cada corte ao variar separadamente o custo ou o controle manual. `margens_fixas.csv` decompõe a margem do exemplo de referência em M2, em pontos percentuais.
+- `margens.csv` mantém o filtro em 80/10. Compara notas preservadas e recalculadas nos 38.951 casos de manual e mecânico sem robô e nas 16.483 trocas de líder desse par. Esses denominadores são diferentes do recorte de mudança de corte.
+- `energia.csv` compara as contagens de liderança de M2 em 80/10 na referência e sem C4. A variante proporcional preserva as razões entre os pesos remanescentes. A outra estima os pesos da submatriz. A rotina confere os escores da submatriz em mil sorteios e verifica as 674 mudanças de líder entre as duas variantes.
+
+## Síntese, agregação e preferências no AHP
+
+Execute `python sintese_ahp.py --saida dados` para reproduzir as análises de pesos, consistência, trabalho e síntese com o amostrador original e a semente 42. A execução não exige os CSVs individuais de Monte Carlo. O arquivo `painel-AHP.html` funciona localmente no navegador. Ele varia somente o peso de Q08 dentro de C3 e o modo de síntese em M2, com as entradas fixas.
+
+| Arquivo em dados/ | Interpretação |
+|---|---|
+| ahp_pesos.csv | Pesos de critérios e pesos globais de controle e dano por perfil. A RC é uma fração. |
+| ahp_fixos.csv | Prioridades em frações para AIJ e AIP em cada regra. A variante ideal de M2 usa o máximo entre os elegíveis e normaliza a soma global apenas para exibição. |
+| ahp_sintese.csv | As lideranças e as divergências em 80/10 usam os 100.000 sorteios. As inversões ao passar de 80/10 a 85/10 usam os 10.843 casos com saída exclusiva do robô. A2_A1 indica que o manual ultrapassou o mecânico. |
+| ahp_trabalho.csv | Escores ao aplicar Q07, redistribuir proporcionalmente o peso global do trabalho ou manter C2 integralmente na capacidade. |
+| ahp_limites_Q08.csv | Intervalos de liderança no modo distributivo com peso local do controle entre 0,10 e 0,90. As fronteiras internas representam empates. |
+| ahp_consistencia_simulada.csv | Média, percentil 95 e máximo das razões de consistência em frações, além da contagem acima de 0,10. A segunda linha usa o máximo local de M1 em cada sorteio no cenário principal sem filtro. |
+| ahp_painel.json | Interceptos e inclinações dos escores como funções do peso local do controle, além do peso do grupo. O verificador confronta esses valores com os incorporados no painel HTML. |
+
+AIJ agrega julgamentos pela média geométrica antes de calcular os pesos. AIP toma a média aritmética dos escores individuais finais. Na síntese distributiva, como as prioridades locais dos manejos são comuns às pessoas, o cálculo em lote pode usar a média dos pesos globais. A rotina confronta essa equivalência e o modo ideal com cálculos separados nos dois cortes em 109 casos do recorte. Os demais parâmetros são mantidos a cada contraste.
+
+O painel representa as entradas desta versão. Se os parâmetros forem alterados em outro estudo, sincronize os coeficientes incorporados em `const dados` no HTML com o novo JSON antes de distribuir o painel. O verificador acusa qualquer divergência.
+
+## Comparações pareadas em M2
+
+Execute `python pareamento_ahp.py --saida dados` e depois `python verificar_estudo.py`. Para preservar os CSVs distribuídos, também é possível gerar as oito tabelas em outro diretório com `--saida novos_pares`. O verificador lê a pasta `dados`. O cálculo regenera 100.000 sorteios do cenário principal com a semente 42 e seleciona os 10.843 em que as três opções passam em 80/10 e só o robô sai em 85/10. Não requer novas observações nem os arquivos individuais de Monte Carlo.
+
+As análises são exploratórias. D indica a síntese distributiva e I a ideal relativa. Em AIP_I, cada participante contribui com um vetor de prioridades finais normalizado para soma um. Em AIP_I_bruto, calcula-se primeiro a média dos escores brutos e só então se normaliza o resultado. A rotina confere a identidade algébrica em cada corte e compara a AIP ideal com o cálculo por autovetor em 109 sorteios por corte.
+
+| Arquivo em `dados/` | Conteúdo |
+| --- | --- |
+| pares_coeficientes.csv | Pesos AHP e coeficientes equivalentes em frações. Parcelas da margem manual menos mecânico em pontos percentuais, com entradas fixas. |
+| pares_cruzamento.csv | Contagens por sentido de inversão, frequência percentual por variante e teste da média dos escores ideais brutos. |
+| pares_pareamento.csv | Tabela de ocorrência conjunta de inversões sob AIJ, nos mesmos sorteios. |
+| pares_sentidos.csv | Sentido de cada inversão nos dois modos. Estável indica que a ordem interna do par foi preservada. |
+| pares_contrastes.csv | Diferença distributiva menos ideal com AIJ, erro padrão de Monte Carlo pareado e diferença dos contrastes AIJ menos AIP, em pontos percentuais. |
+| pares_maximos.csv | Frequência de perda de máximos de utilidade e inversões em cada grupo com AIJ. |
+| pares_isolamento.csv | Testes de atualização isolada do custo e do dano na síntese ideal com AIJ. |
+| pares_margem_minima.csv | Inversões sob AIJ com margens absolutas estritamente superiores ao limite nos dois cortes. O denominador permanece 10.843. |
+
+## Hierarquia, dano e mudança de vencedor
+
+O artigo reúne julgamentos e perfis no apêndice A, diagnósticos da inversão em B, tratamento do trabalho, dano e ficha de campo em C e comparação das regras em D. No suplemento, S1 e S2 detalham os testes complementares de M2, S3 isola a alternativa química hipotética e S4 a S8 documentam procedimentos, perfis, filtros, campo e custos.
+
+Para reproduzir só os contrastes novos sem sobrescrever os dados distribuídos, execute `python contrastes_m2.py --saida novos_contrastes`. O script reutiliza o amostrador de `modelo.py`, a semente 42 e a mesma seleção de 10.843 sorteios. A retirada hipotética em 80/10 usa 19.423 sorteios. Em todas as tabelas abaixo, D indica síntese distributiva, I indica ideal e a agregação dos julgamentos é a AIJ.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| m2_sensibilidade.csv | Contagens e percentuais de inversão por variante de C2, expoente do dano, julgamentos fixos e retirada hipotética. A linha de referência usa expoente 1. |
+| m2_fixos.csv | Prioridades em percentuais e liderança nos dois cortes com entradas fixas. |
+| m2_limiares_dano.csv | Expoentes de empate na liderança em 80/10. São parâmetros matemáticos da função de dano. |
+| m2_eventos.csv | Inversão do par, exclusão do líder, troca entre remanescentes e mudança total. Apenas a exclusão do líder e a troca entre remanescentes se somam para obter a mudança total. |
+| m2_liderancas.csv | Transições de vencedor nos dois cortes e quantidade de inversões do par em cada transição. |
+| m2_geometrica.csv | Prioridades em frações para o produto geométrico ponderado entre indicadores. A invariância da razão do par é conferida nos dois cortes e nas duas normalizações. |
+
+As análises são exploratórias. A única safra registrada foi preservada. A comparação dos cenários não mede efeitos agronômicos causais.
