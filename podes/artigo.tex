@@ -46,7 +46,7 @@ Um estudo de caso na agricultura familiar$^{1}$}
 \newgeometry{top=4.8cm,bottom=1.1cm,left=3cm,right=3cm,headheight=89pt,headsep=8mm}
 \maketitle
 \begin{resumo}
-Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na estrutura inicial, a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
+Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na hierarquia de referência, com julgamentos agregados (AIJ), a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
 \end{resumo}
 
 \begin{palavras}
@@ -54,7 +54,7 @@ apoio multicritério à decisão, AHP, inversão de classificação, simulação
 \end{palavras}
 
 \begin{abstract}
-How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the initial hierarchy, tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
+How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the reference hierarchy with aggregated individual judgments (AIJ), tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
 \end{abstract}
 
 \begin{keywords}
@@ -84,10 +84,12 @@ O Quadro~\ref{qua:metodos} compara quatro formas de estruturar a escolha do mane
 \refstepcounter{quadro}\label{qua:metodos}
 {\centering\XIPT Quadro~\thequadro: Métodos de apoio à decisão\par}\smallskip
 \setlength{\tabcolsep}{1.5pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.30\linewidth}p{.50\linewidth}@{}}\toprule
 Método & Princípio & Aplicação possível\\\midrule
 AHP & Comparações aos pares & Avaliar pesos e consistência.\\
-TOPSIS & Distâncias a ideais & Priorizar o mais próximo do ideal.\\
+\addlinespace[2pt]
+TOPSIS & \raggedright Distâncias aos ideais positivo e negativo & \raggedright Priorizar a alternativa mais próxima do ideal positivo e mais distante do ideal negativo.\tabularnewline
+\addlinespace[2pt]
 ELECTRE & Sobreclassificação & Admitir vetos em certas variantes.\\
 PROMETHEE & Fluxos de preferência & Avaliar cada par por critério.\\\bottomrule
 \end{tabular*}
@@ -121,11 +123,15 @@ Se o robô era o último colocado, a inversão de classificação (\emph{rank re
 Distinguir a troca de líder da inversão entre duas opções permite avaliar a estabilidade da recomendação e a da classificação completa.
 
 \subsection{Escolha dos indicadores na capina do milho}
-O efeito da competição varia com a infestação e o estádio do milho \citep{kozlowski2002}. Mesmo uma capina eficiente pode lesar o milho. Convém distinguir controle, dano e rendimento \citep{filipovic2026,gerhards2024}.
+O efeito da competição varia com a infestação e o estádio do milho \citep{kozlowski2002}. Mesmo uma capina eficiente pode lesar o milho. Por isso, convém distinguir controle, dano e rendimento.
 
-Na operação, a área coberta por hora indica rapidez. Para avaliar a economia de trabalho, importa também o tempo de supervisão do robô \citep{slaughter2008,vahdanjoo2023}.
+\citet{filipovic2026} avaliaram a infestação e a produtividade do milho. Em ensaios que incluíram essa cultura, \citet{gerhards2025} distinguiram eficácia de controle, perda de plantas e produtividade.
 
-Para comparar trator e robô, \citet{nikolic2024} usaram blocos. Em Lorena, os indicadores de cada manejo provêm de um único talhão.
+Em Lorena, foram considerados o controle das daninhas e o dano ao milho, sem medir a produtividade.
+
+Na capina robótica, a identificação das plantas e o controle das daninhas podem ser automatizados \citep{slaughter2008}. A área coberta por hora indica rapidez. Para avaliar a economia de trabalho, importa também o tempo de supervisão do robô \citep{vahdanjoo2023}.
+
+Em resumo de congresso, \citet{nikolic2024} descrevem uma comparação entre trator e robô em oito blocos. Em Lorena, os indicadores de cada manejo provêm de um único talhão.
 
 \section{Metodologia}\label{sec:metodo}
 \subsection{Caracterização do estudo de caso}
@@ -148,9 +154,11 @@ O protótipo (Figura~\ref{fig:robo}) mede cerca de $40\times50$~cm, pesa 10~kg e
 
 Nos testes preliminares em 2~m$^2$ com cipó, entre V2 e V4, o produtor estimou controle de 90\% para a capina manual e o manejo mecanizado e de 80\% para o robô após duas passadas.
 
-A contagem manual em 2~m$^2$ indicou dano de 3\% no manejo robótico. Registraram-se as taxas, sem os totais de pés atingidos e examinados ou as contagens de mato antes e depois da capina.
+O dano ao milho no manejo robótico foi estimado por contagem manual em 2~m$^2$. Registraram-se as taxas, sem os totais de pés atingidos e examinados ou as contagens de mato antes e depois da capina.
 
-A Tabela~\ref{tab:safra} registra oito limpezas distintas, quatro delas com o robô. Cada anotação descreve o mato residual e o dano visível.
+As oito limpezas registradas na ficha de campo (Tabela~\ref{tab:safra}), quatro delas com o robô, descrevem o mato residual e a presença de dano visível. Essas observações visuais não forneceram as taxas usadas no AHP.
+
+As taxas de controle e dano da Tabela~\ref{tab:entradas} provêm de estimativas locais e de valores de referência.
 
 \begin{table}[!htbp]\centering\small
 \caption{Limpezas com pouco mato residual e com dano visível ao milho, por talhão e mês}\label{tab:safra}
@@ -291,12 +299,14 @@ Mecânico & 450,00 & 0,3333 & 8 & 90 & 10 & 720\\
 Robô & 450,19 & 0,0833 & 12 & 80 & 3 & 0,729\\\bottomrule
 \end{tabular*}
 \fonte{registros da propriedade e estimativas dos autores.}
-\nota{O controle dos três manejos e o dano do robô são estimativas locais. Os danos de 4\% e 10\% são referências. Para o trator, adotou-se a premissa histórica de 20~L/ha de diesel a 36~MJ/L (720~MJ/ha), sem medição local documentada. A energia direta exclui o metabolismo humano.}
+\nota{O controle dos três manejos e o dano do robô são estimativas locais. Os danos de 4\% e 10\% são referências. Para o trator, o consumo de 20~L/ha de diesel é uma premissa sem medição local documentada. Com a aproximação de 36~MJ/L, obtêm-se 720~MJ/ha. A energia direta exclui o metabolismo humano.}
 \end{table}
 
 Para limpar um hectare, a equipe manual leva oito horas e o trator Massey Ferguson 275, de 1980, leva três (Tabela~\ref{tab:entradas}).
 
-Em dois anos, uma limpeza de seis hectares por safra soma 24~ha de serviço. Por hectare, o robô custa R\$~208,33 de depreciação, R\$~225 de supervisão, R\$~16,67 de manutenção (R\$~100 por safra) e R\$~0,19 de recarga.
+Para calcular a depreciação, considerou-se uma limpeza de 6~ha por safra, duas safras por ano e vida útil de dois anos. Os 24~ha de serviço resultam do uso repetido da mesma área. A depreciação estimada foi de R\$~208,33/ha.
+
+Somam-se, por hectare, R\$~225,00 de supervisão, R\$~16,67 de manutenção (R\$~100 por safra) e R\$~0,19 de recarga. O custo total do robô foi estimado em R\$~450,19/ha.
 
 Os participantes compararam critérios e subcritérios. Para ordenar os manejos em cada indicador, os autores converteram os desempenhos por hectare em prioridades locais $l_{ij}$ por três regras, mantendo os pesos constantes.
 
@@ -326,9 +336,9 @@ Como a energia direta da capina manual é zero, $1/x$ seria indefinido. A funç�
 \begin{equation}
 u(x)=\frac{1}{1+x/k}.
 \end{equation}
-A EPE~\citeyearpar{epe2025} obteve 35,86~MJ/L para o diesel B7 de referência. Assim, $k=36$~MJ/ha equivale aproximadamente à energia de um litro de diesel por hectare.
+A \citet[tabela~9]{epe2025} informa 35,86~MJ/L para o diesel B7 de referência. Para estimar a energia direta do trator, arredondou-se esse valor para 36~MJ/L.
 
-A referência física permite interpretar $k$. Já a decisão de atribuir meia nota ao consumo de um litro por hectare é dos autores. Com $x=k=36$~MJ/ha, a nota é $1/(1+1)=0{,}5$.
+Os autores escolheram $k=36$~MJ/ha para atribuir meia nota ao consumo equivalente a um litro de diesel por hectare. Com $x=k=36$~MJ/ha, a nota é $1/(1+1)=0{,}5$.
 
 Para o mesmo consumo de 36~MJ/ha, adotar $k=72$~MJ/ha elevaria a nota para $1/(1+0{,}5)\simeq0{,}67$. Quanto maior o valor de $k$, menor a penalização pelo uso de energia.
 
@@ -357,7 +367,7 @@ Julgamentos individuais & multiplicador $\exp(\varepsilon)$, $\varepsilon\sim N(
 \bottomrule
 \end{tabular*}
 \fonte{modelo de simulação dos autores.}
-\nota{As modas de vida útil e manutenção correspondem às estimativas do produtor. Os extremos são hipóteses de sensibilidade. Os indicadores não listados permanecem fixos.}
+\nota{As modas de vida útil e manutenção correspondem às estimativas do produtor. As distribuições e os extremos adotados são hipóteses dos autores para a análise de sensibilidade. Os indicadores não listados permanecem fixos.}
 \end{table}
 
 \subsection{Elegibilidade e síntese das prioridades}
@@ -490,7 +500,7 @@ Já o custo recebeu 16,92\% em Lorena e 23\% no estudo de pulverização. A prox
 Na Figura~\ref{fig:q08}a, o triângulo marca o peso do controle. No filtro 80/10, ele coincide com a faixa do trator na síntese distributiva e com a da capina manual na ideal.
 
 \subsection{O efeito de incluir o trabalho humano}
-No filtro 80/10, o robô passa à frente nas duas sínteses quando o trabalho divide com a capacidade o peso da operação. Como isso ocorre se o trator é mais rápido e exige menos trabalho?
+Se o trator é mais rápido e exige menos trabalho, por que o robô passa à frente quando o trabalho divide com a capacidade o peso da operação?
 
 \begin{table}[!htbp]\centering\small
 \caption{Duração da capina em seis hectares, trabalho da equipe e efeito de incluir o trabalho na prioridade global}\label{tab:trabalho_area}
@@ -508,7 +518,9 @@ Robô & 72 & 72 & $+1{,}63$\\\bottomrule
 
 O robô exige metade das horas da equipe manual (Tabela~\ref{tab:trabalho_area}). Comparado ao trator, leva quatro vezes o tempo, mas requer apenas 50\% mais horas de trabalho.
 
-Ao repartir o peso da operação, a rapidez perde influência. A economia de energia e o menor dano dão a liderança ao robô nas duas sínteses (Figura~\ref{fig:q08}b).
+Dividir o peso da operação reduz a vantagem do trator em rapidez. O robô requer menos trabalho que a capina manual, consome menos energia direta que o trator e apresenta o menor dano estimado entre os três manejos.
+
+Com dados fixos, filtro 80/10 e trabalho humano explícito na hierarquia, o robô liderou nas duas sínteses (Figura~\ref{fig:q08}b).
 
 \subsection{Por que a ordem muda quando o robô sai?}\label{sec:inversao}
 Na hierarquia de referência, elevar o controle mínimo de 80\% para 85\% exclui o robô. Os desempenhos da capina manual e do trator permanecem iguais. Ainda assim, a síntese distributiva muda a recomendação (Tabela~\ref{tab:modos}).
@@ -586,7 +598,7 @@ Com os julgamentos originais fixos, a diferença foi de 32,95 pontos. Ao incluir
 
 A diferença também dependeu das faixas de desempenho e custo. Ao estreitá-las em 20\%, chegou a 42,00 pontos. Ao ampliá-las em 20\%, caiu para 25,37 pontos. Mudaram tanto as notas quanto os casos que passaram pelos filtros (suplemento, seção S1).
 
-Nos 3.835 casos em que os melhores desempenhos se mantiveram, a ideal preservou a ordem. A distributiva ainda registrou inversões, pois a soma das notas mudou.
+Na hierarquia de referência com AIJ, a síntese ideal preservou a ordem nos 3.835 pares em que os máximos de utilidade se mantiveram. A distributiva ainda registrou inversões, pois a soma das notas mudou.
 
 \textbf{Quando muda o vencedor?} Se o robô liderava, sua exclusão exige outra escolha mesmo que os demais conservem a ordem. Se o líder permanece elegível, só perde a posição quando é ultrapassado.
 
@@ -695,20 +707,20 @@ A capina manual e o trator custam R\$~450 por hectare. Ainda assim, diferenças 
 O peso do dano orienta a escolha entre os elegíveis. O teto define quem concorre. Com os dados de referência, baixar o teto de 10\% para 8\% já exclui o trator.
 
 \begin{table}[!htbp]\centering\small
-\caption{Efeito do teto de dano ao milho na elegibilidade do trator e na liderança da capina manual}\label{tab:tetodano}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}\toprule
-Teto de dano & Trator elegível & Manual líder\\\midrule
-8\% & 29,82\% & 78,00\%\\
-10\% & 58,37\% & 69,06\%\\
-12\% & 85,15\% & 63,76\%\\\bottomrule
+\caption{Efeito do teto de dano ao milho na elegibilidade do trator, na liderança da capina manual e na frequência em que apenas a capina manual foi elegível}\label{tab:tetodano}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+Teto de dano & Trator elegível & Manual líder & Só a manual elegível\\\midrule
+8\% & 29,82\% & 78,00\% & 48,36\%\\
+10\% & 58,37\% & 69,06\% & 27,80\%\\
+12\% & 85,15\% & 63,76\% & 9,86\%\\\bottomrule
 \end{tabular*}
 \fonte{simulações dos autores.}
-\nota{Cada frequência usa os 100.000 sorteios com controle mínimo de 80\%, razões contínuas, síntese distributiva e hierarquia de referência.}
+\nota{Cada frequência considera 100.000 sorteios por teto, com controle mínimo de 80\%, hierarquia de referência, síntese distributiva e razões contínuas (M2). ``Manual líder'' inclui os casos em que a capina manual foi a única elegível.}
 \end{table}
 
-Com teto de 8\%, só a capina manual passou em quase metade dos sorteios. Com 12\%, isso ocorreu em cerca de um décimo (Tabela~\ref{tab:tetodano}).
+Ao elevar o teto de dano de 8\% para 12\%, a frequência com que apenas a capina manual foi elegível caiu de 48,36\% para 9,86\%. Sua frequência de liderança caiu de 78,00\% para 63,76\% (Tabela~\ref{tab:tetodano}).
 
-Como as plantas remanescentes podem compensar parte da produção \citep{coulter2011}, atingir 10\% das plantas não implica perder 10\% do lucro. Esse efeito depende da quantidade vendida, dos preços e dos custos.
+\citet{coulter2011} observaram compensação parcial da produtividade após redução do estande. Neste estudo, o percentual de plantas atingidas, isoladamente, não permite estimar a perda de produção ou de lucro.
 
 Na interpretação dos resultados, importam também as condições do estudo. Cada manejo ocupou um talhão em uma única safra. Diferenças entre áreas podem ter influenciado o desempenho observado.
 
@@ -719,17 +731,21 @@ A análise de sensibilidade mostra em que condições uma recomendação do AHP 
 
 No estudo, separar a duração da operação das horas de trabalho da equipe mudou a recomendação nas duas sínteses, mesmo com o peso total da operação fixo. Definir o que cada critério representa é parte da decisão.
 
-Distinguir a saída do vencedor da inversão entre alternativas ainda elegíveis permite reconhecer quando a própria regra de síntese altera a escolha.
+A troca de vencedor pode decorrer da exclusão do líder pelo filtro. Já a inversão do par ocorre quando dois manejos que continuam elegíveis trocam de posição entre si.
 
-A síntese distributiva usa a soma das notas de cada indicador. A ideal usa a melhor nota. No caso estudado, a ideal apresentou menos inversões, mas também foi sensível à perda de uma referência.
+A escolha da regra de síntese deve anteceder a classificação. A distributiva divide as notas de cada indicador pela soma e a ideal, pela maior nota. A ideal apresentou menos inversões nas duas formas de reunir as preferências do grupo.
 
-A escolha da regra deve anteceder a classificação. Com pesos e utilidades fixos, a ideal preserva a ordem entre os remanescentes sempre que os melhores desempenhos continuam disponíveis.
+Na hierarquia de referência, com julgamentos agregados (AIJ), a ordem entre a capina manual e o trator se inverteu em 42,45\% dos 10.843 pares na distributiva e em 9,51\% na ideal.
+
+Na agregação das prioridades individuais (AIP), as frequências foram de 38,44\% e 11,07\%, respectivamente (Tabela~\ref{tab:cruzamento}).
+
+Com julgamentos agregados (AIJ), a síntese ideal preservou a ordem entre a capina manual e o trator nos 3.835 pares em que a saída do robô não alterou a maior utilidade de nenhum indicador (Tabela~\ref{tab:maximos}).
 
 Ao incluir o trabalho humano, a liderança do robô resistiu à maioria das variações nos julgamentos, mas mudou com frequência quando variaram os desempenhos.
 
 Nessas condições, verificar os indicadores de campo pode ser mais útil do que refinar os pesos. Em outro contexto, o mesmo teste pode apontar as preferências como prioridade de investigação.
 
-Uma safra e um talhão por manejo limitam a comparação agronômica. As frequências simuladas dependem dos intervalos adotados e dos cenários que atendem aos limites.
+Uma safra e um talhão por manejo limitam a comparação agronômica. As frequências simuladas dependem dos intervalos adotados e dos cenários que atendem aos limites. Elas não estimam a probabilidade de sucesso na lavoura.
 
 Em outras aplicações, o analista pode definir com os decisores os requisitos mínimos e o significado dos critérios. Depois, pode comparar hierarquias e regras de síntese nos mesmos cenários.
 
@@ -763,7 +779,7 @@ A recomendação ganha utilidade quando indica o que faria a opção preferida p
 \bibitem[Figueira et~al.(2013)]{figueira2013} Figueira, J. R. \textit{et al.} An overview of ELECTRE methods and their recent extensions. \emph{Journal of Multi-Criteria Decision Analysis}, [Chichester], v. 20, n. 1--2, p. 61--85, Jan. 2013. DOI: \href{https://doi.org/10.1002/mcda.1482}{\nolinkurl{10.1002/mcda.1482}}. Disponível em: \url{https://doi.org/10.1002/mcda.1482}. Acesso em: 15 dez. 2026.
 \bibitem[Filipovic et~al.(2026)]{filipovic2026} Filipovic, D. \textit{et al.} Effects of mechanical weed control and manual hoeing on weed infestation and maize grain yield: A three-year field experiment. \emph{Agronomy}, [Basel], v. 16, n. 16, art. 1589, Aug. 2026. DOI: \href{https://doi.org/10.3390/agronomy16161589}{\nolinkurl{10.3390/agronomy16161589}}. Disponível em: \url{https://doi.org/10.3390/agronomy16161589}. Acesso em: 15 dez. 2026.
 \bibitem[Forman e Peniwati(1998)]{forman1998} Forman, E. e Peniwati, K. Aggregating individual judgments and priorities with the analytic hierarchy process. \emph{European Journal of Operational Research}, [Amsterdam], v. 108, n. 1, p. 165--169, July 1998. DOI: \href{https://doi.org/10.1016/S0377-2217(97)00244-0}{\nolinkurl{10.1016/S0377-2217(97)00244-0}}. Disponível em: \url{https://doi.org/10.1016/S0377-2217(97)00244-0}. Acesso em: 15 dez. 2026.
-\bibitem[Gerhards et~al.(2024)]{gerhards2024} Gerhards, R. \textit{et al.} A comparison of seven innovative robotic weeding systems and reference herbicide strategies in sugar beet (Beta vulgaris subsp. vulgaris L.) and rapeseed (Brassica napus L.). \emph{Weed Research}, [Oxford], v. 64, n. 1, p. 42--53, Feb. 2024. DOI: \href{https://doi.org/10.1111/wre.12603}{\nolinkurl{10.1111/wre.12603}}. Disponível em: \url{https://doi.org/10.1111/wre.12603}. Acesso em: 15 dez. 2026.
+\bibitem[Gerhards et~al.(2025)]{gerhards2025} Gerhards, R., Spaeth, M., Alagbo, O. O. e Saile, M. Sensor-based inter- and intra-row weed control methods in sugar beet, sunflower, and maize. \emph{Weed Research}, v. 65, n. 3, e70017, 2025. DOI: \href{https://doi.org/10.1111/wre.70017}{\nolinkurl{10.1111/wre.70017}}. Disponível em: \url{https://doi.org/10.1111/wre.70017}.
 \bibitem[Jiang et~al.(2024)]{jiang2024} Jiang, L., Liao, H. e De Baets, B. A simulation study on the probabilities of rank reversal, tie making, and tie breaking for multiple criteria decision making methods. \emph{Omega}, [Oxford], v. 125, art. 103033, June 2024. DOI: \href{https://doi.org/10.1016/j.omega.2023.103033}{\nolinkurl{10.1016/j.omega.2023.103033}}. Disponível em: \url{https://doi.org/10.1016/j.omega.2023.103033}. Acesso em: 15 dez. 2026.
 \bibitem[Kozlowski(2002)]{kozlowski2002} Kozlowski, L. A. Período crítico de interferência das plantas daninhas na cultura do milho baseado na fenologia da cultura. \emph{Planta Daninha}, [Viçosa, MG], v. 20, n. 3, p. 365--372, dez. 2002. DOI: \href{https://doi.org/10.1590/S0100-83582002000300006}{\nolinkurl{10.1590/S0100-83582002000300006}}. Disponível em: \url{https://doi.org/10.1590/S0100-83582002000300006}. Acesso em: 15 dez. 2026.
 \bibitem[Krej\v{c}\'{i} e Stoklasa(2018)]{krejci2018} Krej\v{c}\'{i}, J. e Stoklasa, J. Aggregation in the analytic hierarchy process: Why weighted geometric mean should be used instead of weighted arithmetic mean. \emph{Expert Systems with Applications}, [Oxford], v. 114, p. 97--106, Dec. 2018. DOI: \href{https://doi.org/10.1016/j.eswa.2018.06.060}{\nolinkurl{10.1016/j.eswa.2018.06.060}}. Disponível em: \url{https://doi.org/10.1016/j.eswa.2018.06.060}. Acesso em: 15 dez. 2026.
@@ -776,7 +792,7 @@ A recomendação ganha utilidade quando indica o que faria a opção preferida p
 \bibitem[Slaughter et~al.(2008)]{slaughter2008} Slaughter, D. C., Giles, D. K. e Downey, D. Autonomous robotic weed control systems: a review. \emph{Computers and Electronics in Agriculture}, [Amsterdam], v. 61, n. 1, p. 63--78, Apr. 2008. DOI: \href{https://doi.org/10.1016/j.compag.2007.05.008}{\nolinkurl{10.1016/j.compag.2007.05.008}}. Disponível em: \url{https://doi.org/10.1016/j.compag.2007.05.008}. Acesso em: 15 dez. 2026.
 \bibitem[Tervonen e Lahdelma(2007)]{tervonen2007} Tervonen, T. e Lahdelma, R. Implementing stochastic multicriteria acceptability analysis. \emph{European Journal of Operational Research}, [Amsterdam], v. 178, n. 2, p. 500--513, Apr. 2007. DOI: \href{https://doi.org/10.1016/j.ejor.2005.12.037}{\nolinkurl{10.1016/j.ejor.2005.12.037}}. Disponível em: \url{https://doi.org/10.1016/j.ejor.2005.12.037}. Acesso em: 15 dez. 2026.
 \bibitem[Ünal(2024)]{unal2024} Ünal, Z. Plant Protection Machine Selection with Analytical Hierarchy Process: Maize Plant Example. \emph{Turkish Journal of Agriculture -- Food Science and Technology}, [Sivas], v. 12, n. 3, p. 453--461, Mar. 2024. DOI: \href{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}{\nolinkurl{10.24925/turjaf.v12i3.453-461.6722}}. Disponível em: \url{https://doi.org/10.24925/turjaf.v12i3.453-461.6722}. Acesso em: 15 dez. 2026.
-\bibitem[Vahdanjoo et~al.(2023)]{vahdanjoo2023} Vahdanjoo, M., Gislum, R. e Sørensen, C. A. G. Operational, Economic, and Environmental Assessment of an Agricultural Robot in Seeding and Weeding Operations. \emph{AgriEngineering}, [Basel], v. 5, n. 1, art. 299--324, Feb. 2023. DOI: \href{https://doi.org/10.3390/agriengineering5010020}{\nolinkurl{10.3390/agriengineering5010020}}. Disponível em: \url{https://doi.org/10.3390/agriengineering5010020}. Acesso em: 15 dez. 2026.
+\bibitem[Vahdanjoo et~al.(2023)]{vahdanjoo2023} Vahdanjoo, M., Gislum, R. e Sørensen, C. A. G. Operational, Economic, and Environmental Assessment of an Agricultural Robot in Seeding and Weeding Operations. \emph{AgriEngineering}, [Basel], v. 5, n. 1, p. 299--324, Feb. 2023. DOI: \href{https://doi.org/10.3390/agriengineering5010020}{\nolinkurl{10.3390/agriengineering5010020}}. Disponível em: \url{https://doi.org/10.3390/agriengineering5010020}. Acesso em: 15 dez. 2026.
 \end{thebibliography}
 
 \appendix
@@ -983,6 +999,7 @@ Linear & 39,74 & 42,02 & 18,23 & 51,55 & 48,45 & 3.032 & 27,96\\\bottomrule
 \end{minipage}
 \end{bloco}
 
+\begin{samepage}
 \subsection{Sensibilidade aos empates e às escalas}
 A capina manual e o trator empatam em custo e controle. Ao desfazer um empate por vez, o trator liderou em 80/10 nas três regras. Em 85/10, só as razões contínuas mantiveram a capina à frente nos dois testes (Tabela~\ref{tab:empates}).
 
@@ -1006,4 +1023,5 @@ Na escala linear, dois desempenhos distintos recebem notas de 1 e 0,1. As priori
 Assim, com duas opções na escala linear, um centavo pode ter o mesmo efeito sobre a prioridade local que uma diferença de vários reais.
 O suplemento mostra como variações de custo, dano e controle afetam a pontuação do robô. A análise das razões contínuas é exploratória. Sua resposta aos empates não estabelece superioridade sobre as outras regras.
 
+\end{samepage}
 \end{document}
