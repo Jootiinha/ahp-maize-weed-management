@@ -41,6 +41,8 @@
 \section{Como reproduzir os contrastes de M2}
 A1 é o manejo manual, A2 o mecânico e A4 o robótico. O cenário ampliado inclui A3, uma hipótese química. A referência combina julgamentos por média geométrica (AIJ) e usa razões de utilidades (M2). O filtro 80/10 requer pelo menos 80\% de controle e no máximo 10\% de dano. Em 85/10, o controle mínimo sobe a 85\%.
 
+Para exemplificar o AHP neste artigo, o proprietário e dois funcionários da fazenda forneceram, a pedido dos autores, julgamentos sobre a importância relativa dos critérios e subcritérios. Os perfis individuais permitem testar a sensibilidade da classificação à composição do grupo.
+
 O pacote contém os dados e scripts. O comando \texttt{python contrastes\_m2.py} gera os seis arquivos de referência. Os testes de amplitude e de liderança com trabalho explícito usam \texttt{amplitudes\_m2.py}. A rotina usa os sorteios do artigo, calcula pesos por iteração de potência e confere amostras contra o autovetor da rotina original.
 
 \subsection{Efeito da seleção e da perturbação dos julgamentos}
@@ -237,7 +239,7 @@ Para reduzir a dispersão de controle e dano, substituiu-se cada valor $x_s$ por
 \clearpage
 \section{Preferências e variações locais}\label{sec:suplemento}
 \small
-\subsection{Consistência e divergência de preferências}
+\subsection{Consistência e sensibilidade à composição do grupo}
 \begin{center}\begin{minipage}{.58\linewidth}
 \centering\small
 \captionof{table}{RC (\%) da matriz de critérios com C4, por composição do grupo. Excluir um participante mantém os julgamentos dos outros dois.}\label{tab:rc}

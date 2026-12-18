@@ -15,6 +15,8 @@ Na raiz deste pacote, com as dependências de `requirements.txt`, execute `pytho
 
 ## Unidade e origem das entradas
 
+Os julgamentos foram solicitados especificamente para exemplificar a aplicação do AHP no artigo. O proprietário e dois funcionários responderam individualmente às comparações e confirmaram suas respostas. Os perfis servem para testar a sensibilidade da classificação à composição do grupo e à regra de agregação. O estudo não estima as preferências da população de agricultores familiares.
+
 O autor atualizou a estimativa de campo do controle robótico de 75% para **80% ao fim de duas passadas por linha**, entre V2 e V4, em milho com espaçamento de 50 cm. As 12 horas por hectare físico já incluem as duas passadas. A unidade de análise é uma limpeza concluída. O custo, a energia, o dano estimado e a capacidade referem-se à mesma unidade.
 
 O produtor informou uma limpeza dos 6 ha por safra e duas safras por ano para fins de rateio. Estima dois anos de vida útil com manutenção a cada safra. Assim, o robô atende 12 ha por ano e soma 24 ha de serviço em quatro safras (288 horas). Os 6 ha físicos permanecem os mesmos.

@@ -46,7 +46,7 @@ Um estudo de caso na agricultura familiar$^{1}$}
 \newgeometry{top=4.8cm,bottom=1.1cm,left=3cm,right=3cm,headheight=89pt,headsep=8mm}
 \maketitle
 \begin{resumo}
-Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na hierarquia de referência, com julgamentos agregados (AIJ), a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
+Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? A aplicação compara três formas de capina em Lorena (SP) com julgamentos de três participantes e registros de oito operações em uma safra de milho. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na hierarquia de referência, com julgamentos agregados (AIJ), a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
 \end{resumo}
 
 \begin{palavras}
@@ -54,7 +54,7 @@ apoio multicritério à decisão, AHP, inversão de classificação, simulação
 \end{palavras}
 
 \begin{abstract}
-How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the reference hierarchy with aggregated individual judgments (AIJ), tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
+How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding strategies in Lorena, Brazil, using judgments from three participants and records of eight operations during one maize season. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the reference hierarchy with aggregated individual judgments (AIJ), tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
 \end{abstract}
 
 \begin{keywords}
@@ -74,7 +74,9 @@ O debate sobre a preservação da ordem no AHP \citep{millet2000} tem uma implic
 
 Este estudo avalia a estabilidade da recomendação do AHP ao variar a hierarquia e a regra de síntese. Para separar os efeitos do filtro e do recálculo, compara a ordem dos mesmos manejos antes e depois da exclusão do robô.
 
-As simulações também isolam os efeitos dos julgamentos e dos desempenhos para identificar quais informações mais influenciam a decisão.
+A capina do milho em Lorena ilustra o método em um estudo de caso exploratório. Os dados da propriedade e os julgamentos dos três participantes definem o cenário de referência.
+
+As simulações separam os efeitos de variar os julgamentos e os desempenhos. O objetivo é identificar a que mudanças a recomendação é sensível, sem generalizar as preferências do grupo para a agricultura familiar.
 
 \section{Referencial teórico}\label{sec:referencial}
 \subsection{Métodos de apoio multicritério à decisão}
@@ -134,16 +136,16 @@ Na capina robótica, a identificação das plantas e o controle das daninhas pod
 Em resumo de congresso, \citet{nikolic2024} descrevem uma comparação entre trator e robô em oito blocos. Em Lorena, os indicadores de cada manejo provêm de um único talhão.
 
 \section{Metodologia}\label{sec:metodo}
-\subsection{Caracterização do estudo de caso}
+\subsection{Contexto de aplicação e parametrização do modelo}
 Em Lorena (SP), a família cultiva seis hectares de milho em plantio direto com 50~cm entre linhas. Usa o robô em duas safras por ano. A ficha de campo abrange uma delas.
 
 Segundo o produtor, o plantio começou por volta de julho de 2026. As capinas ocorreram em agosto e outubro, e os registros foram reunidos em novembro e dezembro.
 
 A unidade de comparação é uma limpeza por hectare. As 12~h/ha do robô já incluem as duas passadas por linha. Capacidade, trabalho, energia e custo consideram a área apenas uma vez.
 
-João, proprietário e desenvolvedor do robô, e os funcionários Luiz e Henrique responderam individualmente e confirmaram seus julgamentos.
+Para exemplificar a aplicação do AHP neste artigo, pedimos ao proprietário da fazenda e a dois funcionários que comparassem critérios e subcritérios. Cada participante respondeu individualmente e confirmou seus julgamentos.
 
-Os três tiveram a mesma influência. Para avaliar o efeito da composição do grupo, analisaram-se também os perfis individuais e os três pares.
+Os julgamentos definem a importância de cada indicador. A classificação dos manejos resulta da combinação desses pesos com os desempenhos por hectare.
 
 \begin{figure}[!htbp]\centering
 \caption{Protótipo de capina usado em Lorena}\label{fig:robo}
@@ -228,7 +230,7 @@ Despesa e disponibilidade de pessoas são restrições distintas. Se a preocupa�
 \subsection{Obtenção dos pesos e verificação da consistência no AHP}
 Quanto peso dar ao controle de plantas daninhas e à prevenção de danos ao milho? Para responder a essa questão, cada participante indicou qual dos dois objetivos considerava mais importante e com que intensidade.
 
-O mesmo procedimento se aplicou aos quatro critérios da hierarquia. Ao comparar um par por vez, os participantes puderam expressar suas preferências na escala de Saaty (Quadro~\ref{qua:escala}) sem precisar atribuir percentuais aos critérios de antemão.
+A equipe comparou também os quatro critérios da hierarquia. A escala de Saaty (Quadro~\ref{qua:escala}) permite expressar a importância relativa de dois elementos sem atribuir percentuais de antemão.
 
 \begin{table}[!htbp]\centering\small
 \refstepcounter{quadro}\label{qua:escala}
@@ -251,7 +253,7 @@ Na matriz de comparações $A$, cada resposta $a_{ij}$ expressa a importância d
 
 Basta, portanto, avaliar cada par uma vez. Para $n$ elementos, são necessárias $n(n-1)/2$ comparações. Os quatro critérios exigiram seis julgamentos por participante (Q01 a Q06).
 
-\textbf{Julgamentos do grupo.} Para representar a família como uma única unidade de decisão, adotou-se a agregação dos julgamentos individuais (AIJ), com igual influência de cada participante.
+\textbf{Julgamentos do grupo.} Para obter um conjunto de pesos de referência, adotou-se a agregação dos julgamentos individuais (AIJ), com igual influência dos três participantes.
 
 A média geométrica foi escolhida porque preserva a reciprocidade das comparações \citep{forman1998}. Assim, inverter a ordem dos elementos inverte também a razão coletiva. Duas preferências opostas de mesma intensidade, como $3$ e $1/3$, se equilibram e resultam em igual importância.
 
@@ -259,9 +261,9 @@ Para cada par, combinaram-se as respostas $a_{ij}^{(d)}$ dos $D$ participantes p
 \begin{equation}
 a_{ij}=\left(\prod_{d=1}^{D} a_{ij}^{(d)}\right)^{1/D}.
 \end{equation}
-Usou-se $D=3$ para a equipe, $D=2$ para as duplas e $D=1$ para os perfis individuais.
+O cenário de referência reúne os três participantes ($D=3$). Repetiu-se o cálculo para cada dupla ($D=2$) e cada perfil individual ($D=1$). Com os desempenhos fixos, esse teste isola o efeito da composição do grupo sobre a classificação.
 
-Na comparação entre controle e prevenção de danos (Q08), João e Henrique priorizaram o controle ($3$), enquanto Luiz priorizou a prevenção de danos ($1/3$). A razão coletiva foi
+Na comparação entre controle e prevenção de danos (Q08), duas respostas favoreceram o controle ($3$) e uma favoreceu a prevenção de danos ($1/3$). A razão coletiva foi
 \begin{equation}
 r=\sqrt[3]{3\times(1/3)\times3}=\sqrt[3]{3}\simeq1{,}442.
 \end{equation}
@@ -466,8 +468,8 @@ A faixa entre 0,10 e 0,90 corresponde à escala dos julgamentos. Para comparar a
 Conferiram-se as prioridades por razões diretas e autovetor nos dois filtros e a equação~\eqref{eq:equivalente} com tolerância de $10^{-12}$. O suplemento verifica também a preservação da ordem com o produto ponderado.
 
 \section{Resultados e discussão}\label{sec:resultados}
-\subsection{O que os pesos revelam sobre a decisão}
-Os participantes deram respostas distintas à mesma pergunta. João atribuiu mais peso ao controle das plantas daninhas, Luiz à prevenção de danos e Henrique à capacidade de trabalho (Tabela~\ref{tab:pesos}).
+\subsection{Estrutura de preferências e sensibilidade dos pesos}
+O indicador de maior peso variou entre os três perfis. A prevenção de danos apresentou a maior amplitude, com pesos de 7,20\% a 49,47\% (Tabela~\ref{tab:pesos}).
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -484,11 +486,13 @@ Amplitude & 5,21 & 34,19 & 25,70 & 42,28 & 1,84 & ---\\\bottomrule
 \nota{Agregaram-se os julgamentos por média geométrica antes do cálculo dos pesos. A amplitude é a diferença entre o maior e o menor peso individual, calculada antes do arredondamento.}
 \end{table}
 
-Os julgamentos agregados são coerentes entre si, mas há divergência na escolha. Em 80/10, com M2 e síntese distributiva, o perfil de Luiz favorece o robô e os outros dois favorecem o trator (Apêndice~\ref{sec:apendice}).
+Com o filtro 80/10, razões contínuas e síntese distributiva, dois perfis favoreceram o trator e um, o robô. A agregação dos três julgamentos de cada comparação favoreceu o trator.
+
+Ao retirar um perfil por vez, o robô liderou em uma das três duplas (Apêndice~\ref{sec:apendice}). A baixa razão de consistência da matriz coletiva indica coerência interna, mas não garante que a escolha resista a mudanças no grupo.
 
 O controle e a prevenção de danos receberam 30,05\% e 20,84\% do peso global. Na seleção de pulverizadores para milho, \citet{unal2024} encontrou pesos próximos para eficácia (30\%) e dano à cultura (19\%).
 
-Já o custo recebeu 16,92\% em Lorena e 23\% no estudo de pulverização. A proximidade dos pesos agronômicos sugere uma preocupação comum com a proteção da cultura. As diferenças de critérios e participantes limitam a transferência dos pesos entre casos.
+O custo recebeu 16,92\% em Lorena e 23\% na pulverização. Diferenças entre critérios e grupos de decisão limitam a transferência dos pesos entre aplicações.
 
 \begin{figure}[!htbp]
 \caption{Manejo prioritário conforme o peso local do controle de plantas daninhas e do trabalho humano}\label{fig:q08}
@@ -727,7 +731,7 @@ Na interpretação dos resultados, importam também as condições do estudo. Ca
 As comparações de energia dependem do consumo de diesel adotado para o trator e da recarga estimada para o robô. A análise de sensibilidade permite verificar se a escolha resiste a mudanças na escala usada para pontuar esses consumos.
 
 \section{Conclusões}\label{sec:conclusoes}
-A análise de sensibilidade mostra em que condições uma recomendação do AHP se mantém e ajuda os decisores a explicar por que ela muda.
+A análise de sensibilidade do AHP permite identificar por que uma recomendação muda. No caso da capina, a escolha dependeu tanto dos requisitos de elegibilidade quanto da estrutura dos critérios e da regra de síntese.
 
 No estudo, separar a duração da operação das horas de trabalho da equipe mudou a recomendação nas duas sínteses, mesmo com o peso total da operação fixo. Definir o que cada critério representa é parte da decisão.
 
@@ -745,7 +749,7 @@ Ao incluir o trabalho humano, a liderança do robô resistiu à maioria das vari
 
 Nessas condições, verificar os indicadores de campo pode ser mais útil do que refinar os pesos. Em outro contexto, o mesmo teste pode apontar as preferências como prioridade de investigação.
 
-Uma safra e um talhão por manejo limitam a comparação agronômica. As frequências simuladas dependem dos intervalos adotados e dos cenários que atendem aos limites. Elas não estimam a probabilidade de sucesso na lavoura.
+Uma safra e um talhão por manejo limitam a comparação agronômica. Os três perfis ilustram como as preferências entram no cálculo. As frequências simuladas dependem dos intervalos e filtros adotados e não estimam a probabilidade de sucesso na lavoura.
 
 Em outras aplicações, o analista pode definir com os decisores os requisitos mínimos e o significado dos critérios. Depois, pode comparar hierarquias e regras de síntese nos mesmos cenários.
 
@@ -754,7 +758,7 @@ A recomendação ganha utilidade quando indica o que faria a opção preferida p
 \section*{Declarações}
 \begingroup\setlength{\parskip}{3pt}
 \textbf{Conflito de interesses.} O primeiro autor desenvolveu o robô e é proprietário da fazenda onde trabalham os outros participantes. Esses vínculos podem influenciar avaliações e relatos. A análise por perfil inclui a decisão sem o julgamento do primeiro autor.\par
-\textbf{Participação e consentimento.} João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes.\par
+\textbf{Participação e consentimento.} João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes. Seus julgamentos foram solicitados especificamente para a aplicação do AHP neste artigo.\par
 \textbf{Dados e código.} O material suplementar está disponível no \href{https://github.com/Jootiinha/ahp-maize-weed-management}{\underline{repositório no GitHub}}, junto com os registros de campo, os julgamentos dos participantes e o código para reproduzir as análises e os testes de sensibilidade.\par
 \textbf{Ferramentas de IA.} ChatGPT e Codex auxiliaram na organização e redação do texto, na geração de código e na verificação computacional. Os autores assumem responsabilidade integral pelas análises, interpretações e conclusões.\par\endgroup
 
@@ -801,7 +805,7 @@ A recomendação ganha utilidade quando indica o que faria a opção preferida p
 \setlength{\belowrulesep}{1.6pt}
 \renewcommand{\arraystretch}{1.02}
 \apendice{Julgamentos individuais e perfis}\label{sec:apendice}
-A Tabela~\ref{tab:juizos} mostra como cada participante avaliou os pares do Quadro~\ref{qua:comparacoes}. Na primeira linha, João e Luiz atribuíram a mesma importância ao custo e à operação. Henrique deu mais importância à operação.
+A Tabela~\ref{tab:juizos} reúne as respostas ao Quadro~\ref{qua:comparacoes}. Na primeira linha, $1/3$ atribui à operação o triplo da importância do custo.
 \begin{bloco}\footnotesize
 \captionof{table}{Importância do primeiro elemento em relação ao segundo, por participante}\label{tab:juizos}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
@@ -818,6 +822,7 @@ Q08\quad Controle de plantas daninhas / dano ao milho & 3 & 1/3 & 3\\
 \end{tabular*}
 \fonte{transcrição dos julgamentos no código do estudo.}
 \nota{Em cada linha, 1 indica igual importância. Valores maiores que 1 favorecem o primeiro elemento e menores que 1, o segundo. A comparação entre energia e ingrediente ativo (Q09) integra apenas o suplemento. Os formulários originais não integram o pacote.}\par\end{bloco}
+\begin{samepage}
 A média geométrica dos julgamentos gerou a matriz abaixo, na ordem custo, operação, desempenho agronômico e recursos. O maior autovalor foi $4{,}001806$, com $RC=0{,}067\%$. Exibem-se valores arredondados.
 \begin{equation}
 A\simeq\begin{pmatrix}
@@ -827,6 +832,7 @@ A\simeq\begin{pmatrix}
 0{,}437&0{,}322&0{,}146&1
 \end{pmatrix}.
 \end{equation}
+\end{samepage}
 A Tabela~\ref{tab:perfis} mostra como a composição do grupo afeta a escolha quando se mantêm os mesmos desempenhos.
 \begin{bloco}
 \centering\footnotesize
