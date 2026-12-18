@@ -59,11 +59,15 @@ Cada coluna se refere a uma limpeza por hectare físico. “Referência” indic
 | Energia (MJ/ha) | 0 pelo recorte de energia direta | 720 de referência | 216 por hipótese | 0,729 por conversão de 0,2025 kWh estimados |
 | Ingrediente ativo (kg/ha) | 0, sem uso | 0, sem uso | 1,2 por hipótese | 0, sem uso |
 
-## Artigo e Overleaf
+## Versão final do artigo para a PODes
 
-O artigo e o suplemento são independentes. Para o manuscrito, importe `Overleaf.zip` como projeto no Overleaf e compile `artigo.tex`. Para o material suplementar, importe `Overleaf-Suplemento.zip` em outro projeto e compile `suplemento.tex`. Cada ZIP contém apenas a fonte e as imagens usadas por aquele documento.
+A única versão do manuscrito está em [podes/artigo.tex](podes/artigo.tex). Para compilar localmente, execute `tectonic -o . podes/artigo.tex` na raiz do projeto. Para usar o Overleaf, compacte o conteúdo de `podes/` com `artigo.tex` na raiz do ZIP e importe o arquivo.
 
-O pacote de reprodução traz as duas fontes na raiz e os arquivos originais do estudo. Compile com `tectonic artigo.tex` e `tectonic suplemento.tex` ou escolha o documento principal desejado no editor LaTeX. As figuras prontas dispensam Python para compilar. Se mudar as entradas, atualize também os números nos textos e nas tabelas.
+O [material suplementar](suplemento.tex) pode ser compilado separadamente com `tectonic suplemento.tex` na raiz do projeto. As figuras prontas dispensam Python para compilar. Se mudar as entradas, atualize também os números nos textos e nas tabelas.
+
+Os scripts de reprodução gravam os gráficos do artigo em `podes/figuras/` e os do suplemento em `figuras/`. A pasta `figuras/` também recebe cópias auxiliares em PNG e o diagrama `hierarquia.pdf`. O Git ignora essas exportações. A hierarquia publicada é composta diretamente em LaTeX.
+
+A pasta local `submissao-podes/` reúne o PDF do artigo, a carta de apresentação em PDF e o ZIP dos fontes LaTeX do manuscrito. O Git ignora essa pasta para preservar os dados de contato da carta.
 
 ## Reprodução do estudo
 

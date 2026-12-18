@@ -1,0 +1,13 @@
+# A carta contém dados pessoais do autor para correspondência.
+/submissao-podes/
+
+.DS_Store
+__pycache__/
+/venv/
+
+# Exportações auxiliares geradas pelos scripts de figuras.
+/figuras/*.png
+/figuras/hierarquia.pdf
+/artigo.pdf
+/podes/artigo.pdf
+/suplemento.pdf

@@ -42,8 +42,9 @@ def f(x, n=1):
     return f"{x:.{n}f}".replace(".", ",")
 
 
-def save(fig, name):
-    fig.savefig(O / f"{name}.pdf", bbox_inches="tight", pad_inches=0.08)
+def save(fig, name, pdf_dir=O):
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+    fig.savefig(pdf_dir / f"{name}.pdf", bbox_inches="tight", pad_inches=0.08)
     fig.savefig(O / f"{name}.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
@@ -136,7 +137,7 @@ ax.set(xlim=(-14, 10), xlabel="Robô menos mecânico (pontos percentuais)")
 ax.grid(axis="y", visible=False)
 ticks(ax)
 fig.tight_layout()
-save(fig, "ranking_deterministico")
+save(fig, "ranking_deterministico", pdf_dir=P / "podes" / "figuras")
 # Frequências por cenário e filtro
 fr = pd.read_csv(D / "frequencias.csv")
 for sc, title in [("principal", "Principal"), ("ampliado", "Ampliado")]:

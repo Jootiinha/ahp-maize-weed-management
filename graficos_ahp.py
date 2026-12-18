@@ -14,6 +14,7 @@ from sintese_ahp import calcular, criterios, ids, utilidades
 ROOT = Path(__file__).resolve().parent
 DADOS = ROOT / "dados"
 FIGURAS = ROOT / "figuras"
+FIGURAS_ARTIGO = ROOT / "podes" / "figuras"
 NOMES = ["Manual", "Mecânico", "Robô"]
 CORES = ["#0068A6", "#CB570D", "#00846D"]
 TINTA = "#193349"
@@ -56,8 +57,8 @@ def milhar(x):
 
 
 def salvar(fig, nome):
-    for extensao in ("pdf", "png"):
-        fig.savefig(FIGURAS / f"{nome}.{extensao}", bbox_inches="tight",
+    for extensao, pasta in (("pdf", FIGURAS_ARTIGO), ("png", FIGURAS)):
+        fig.savefig(pasta / f"{nome}.{extensao}", bbox_inches="tight",
                     pad_inches=0.055, dpi=300)
     plt.close(fig)
 
@@ -258,6 +259,7 @@ def lideranca_por_conjunto():
 
 def gerar(dados):
     FIGURAS.mkdir(exist_ok=True)
+    FIGURAS_ARTIGO.mkdir(parents=True, exist_ok=True)
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9,
                          "pdf.fonttype": 42, "text.color": TINTA, "axes.labelcolor": TINTA,
                          "axes.titlecolor": TINTA, "xtick.color": TINTA, "ytick.color": TINTA}):
