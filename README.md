@@ -2,7 +2,7 @@
 
 *Um estudo de caso na agricultura familiar*
 
-[Artigo em LaTeX](podes/artigo.tex) · [Material suplementar](suplemento.tex) · [Dados e resultados](dados/) · [Painel interativo](painel-AHP.html)
+[Artigo em LaTeX](podes/artigo.tex) · **[Material suplementar em PDF](suplemento.pdf)** · [Fonte do suplemento](suplemento.tex) · [Dados e resultados](dados/) · [Painel interativo](painel-AHP.html)
 
 **Se o robô deixa de atender ao controle mínimo de plantas daninhas, por que a ordem entre a capina manual e o trator pode mudar?** O estudo investiga essa questão com o Processo de Análise Hierárquica (AHP) em uma propriedade familiar de Lorena (SP).
 
@@ -37,7 +37,7 @@ Os resultados acima usam razões contínuas (M2). O estudo também testa razões
 - **Unidade de comparação.** Uma limpeza completa por hectare. Para o robô, as 12 h/ha já incluem duas passadas por linha. O controle estimado de 80% refere-se à limpeza completa. O rateio do custo considera uma limpeza dos mesmos 6 ha por safra, duas safras por ano e dois anos de vida útil.
 - **Simulações.** As distribuições são hipóteses dos autores. As frequências descrevem a estabilidade da decisão nos cenários testados. Uma safra e três perfis não permitem estimar a probabilidade de sucesso na lavoura nem generalizar as preferências para a agricultura familiar.
 
-O [suplemento](suplemento.tex) detalha os testes de sensibilidade (S1–S2), o manejo químico hipotético (S3), a pontuação e a agregação das preferências (S4–S6), os registros de campo (S7) e as premissas de custo e energia (S8).
+O [suplemento em PDF](suplemento.pdf) detalha os testes de sensibilidade (S1–S2), o manejo químico hipotético (S3), a pontuação e a agregação das preferências (S4–S6), os registros de campo (S7) e as premissas de custo e energia (S8).
 
 ## Onde conferir os resultados
 
