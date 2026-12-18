@@ -85,22 +85,26 @@
 \twocolumn[{\setlength{\parindent}{0pt}
 \maketitle
 \tituloResumo{Resumo}
-Este estudo analisa como a estrutura dos critérios e a regra de síntese influenciam a escolha entre capina manual, mecanizada e robótica pelo Processo de Análise Hierárquica (AHP). O caso reúne os julgamentos de três participantes e registros de oito capinas em uma safra de milho em Lorena (SP). Com controle mínimo de 80\% e dano máximo de 10\%, avaliou-se primeiro a operação apenas pela capacidade. Com dados fixos, a síntese distributiva favoreceu o trator e a ideal, a capina manual. Ao incluir o trabalho humano, ambas favoreceram o robô. Em 10.843 das 100.000 simulações de Monte Carlo, elevar o controle mínimo de 80\% para 85\% excluiu apenas o robô. Na hierarquia de referência, a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e em 9,51\% na ideal. A análise de sensibilidade mostrou quando a escolha muda por efeito do método, mesmo que os decisores mantenham suas preferências.
-{\spaceskip=.248em plus .15em minus .1em\chaves{Palavras-chave}apoio multicritério à decisão; AHP; inversão de classificação; Monte Carlo; milho.\par}
+Como a estrutura dos critérios e a regra de síntese afetam a estabilidade da decisão no Processo de Análise Hierárquica (AHP)? Comparamos três formas de capina em uma safra de milho em Lorena (SP), com oito operações registradas e três participantes. Com dados fixos, controle mínimo de 80\% e dano máximo de 10\%, a síntese distributiva favoreceu o trator e a ideal, a capina manual, quando apenas a capacidade representou a operação. Ao incluir o trabalho humano, ambas favoreceram o robô. Elevar o controle mínimo para 85\% excluiu apenas o robô em 10.843 das 100.000 simulações de Monte Carlo. Na estrutura inicial, a ordem entre trator e capina manual se inverteu em 42,45\% desses casos na distributiva e 9,51\% na ideal. A comparação pareada distingue o efeito da normalização da troca de vencedor imposta pelo filtro.
+{\spaceskip=.248em plus .15em minus .1em\chaves{Palavras-chave}apoio multicritério à decisão; AHP; inversão de classificação; simulação de Monte Carlo.\par}
 \tituloResumo{Abstract}
-This study examines how the structure of the criteria and the synthesis rule affect the choice between manual, tractor and robotic weeding in the Analytic Hierarchy Process (AHP). The case draws on judgments from three participants and records of eight weeding operations in one maize season in Lorena, Brazil. With fixed inputs, a minimum of 80\% weed control, at most 10\% crop damage and field capacity as the sole operational indicator, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding. Both favored the robot when labor was included. In 10,843 of 100,000 Monte Carlo simulations, raising the minimum weed control requirement from 80\% to 85\% excluded only the robot. Under the reference hierarchy, tractor and manual weeding reversed order in 42.45\% of these cases with distributive synthesis and 9.51\% with ideal synthesis. Sensitivity analysis showed when a change in the method can affect the recommendation even if preferences remain fixed.
-\chaves{Keywords}multicriteria decision analysis; AHP; rank reversal; Monte Carlo; maize.
+How do the criteria hierarchy and synthesis rule affect decision stability in the Analytic Hierarchy Process (AHP)? We compared three weeding methods using eight recorded operations and three participants' judgments from one maize season in Lorena, Brazil. With fixed inputs, at least 80\% weed control and at most 10\% crop damage, distributive synthesis favored tractor weeding and ideal synthesis favored manual weeding when field capacity was the sole operational criterion. Both favored the robot when labor was included. Raising minimum weed control to 85\% excluded only the robot in 10,843 of 100,000 Monte Carlo simulations. Under the initial hierarchy, tractor and manual weeding reversed order in 42.45\% of these cases under distributive synthesis and 9.51\% under ideal synthesis. Paired comparisons distinguish the effect of normalization from a change in winner forced by the eligibility threshold.
+\chaves{Keywords}multicriteria decision analysis; AHP; rank reversal; Monte Carlo simulation.
 \par\vspace{9pt}}]
 
 \setlength{\rightskip}{0pt plus 5pt}
 \section{Introdução}
-Em uma propriedade familiar de Lorena (SP), uma equipe leva oito horas para capinar à mão um hectare de milho. Com o trator, termina em três horas, mas a estimativa de dano às plantas passa de 4\% para 10\%.
+Em Lorena (SP), uma família leva oito horas para capinar à mão um hectare de milho. Com o trator, termina em três horas, mas o dano estimado passa de 4\% para 10\% das plantas.
 
-A escolha depende de quanto a equipe valoriza a rapidez em relação à proteção das plantas. No Processo de Análise Hierárquica (AHP), essas preferências se traduzem em pesos por meio de comparações aos pares \citep{saaty1977,saaty2008}.
+Quanto vale ganhar cinco horas diante do risco de danificar mais plantas? O Processo de Análise Hierárquica (AHP) traduz essas preferências em pesos por comparações aos pares \citep{saaty1977,saaty2008}.
 
-Há ainda uma terceira opção, a capina robótica. Se o robô deixar de atender ao controle mínimo exigido, o recálculo das notas pode inverter a ordem entre capina manual e trator, mesmo que seus desempenhos permaneçam iguais.
+A família também usa um robô. Se ele deixar de atender ao controle mínimo, a ordem entre trator e capina manual poderá mudar, mesmo que seus desempenhos permaneçam iguais.
 
-O estudo investiga em que condições a recomendação se mantém ao variar a hierarquia, os julgamentos e a síntese do AHP. Para isso, combina os registros de uma safra com simulações de Monte Carlo.
+O debate sobre a preservação da ordem no AHP \citep{millet2000} tem uma implicação prática. É preciso saber se o vencedor mudou porque saiu da disputa ou porque outro manejo o ultrapassou no recálculo das prioridades.
+
+Este estudo avalia a estabilidade da recomendação do AHP ao variar a hierarquia e a regra de síntese. Para separar os efeitos do filtro e do recálculo, compara a ordem dos mesmos manejos antes e depois da exclusão do robô.
+
+As simulações também isolam os efeitos dos julgamentos e dos desempenhos para identificar quais informações mais influenciam a decisão.
 
 \clearpage
 \section{Referencial teórico}\label{sec:referencial}
@@ -145,9 +149,9 @@ A síntese distributiva divide a nota de cada manejo pela soma das notas dos ele
 
 Sem o robô, a soma das capacidades diminui, mas o trator continua sendo o mais rápido. Já no indicador de dano, o robô tem a melhor nota, de modo que sua saída altera tanto a soma quanto o máximo.
 
-Essa mudança pode inverter a ordem entre capina manual e trator, mesmo com pesos e desempenhos fixos \citep{millet2000,schenkerman1994}. Já no produto ponderado, os divisores comuns se cancelam e a ordem se mantém \citep{krejci2018}.
+Essa mudança pode inverter a ordem entre capina manual e trator, mesmo com pesos e desempenhos fixos. Já no produto ponderado, os divisores comuns se cancelam e a ordem se mantém \citep{krejci2018}.
 
-Se o robô era o último colocado, a inversão de classificação (\emph{rank reversal}) entre os demais muda o vencedor. Se o robô liderava, sua saída já exigia uma nova escolha, mesmo sem inversão \citep{jiang2024}.
+Se o robô era o último colocado, a inversão de classificação (\emph{rank reversal}) entre os demais muda o vencedor. Se o robô liderava, sua saída já exigia uma nova escolha, mesmo sem inversão.
 
 Distinguir a troca de líder da inversão entre duas opções permite avaliar a estabilidade da recomendação e a da classificação completa.
 
@@ -241,9 +245,11 @@ Q09 & Energia direta & Massa de ingrediente ativo & Apenas no suplemento\\\hline
 
 Os julgamentos do Quadro~\ref{qua:comparacoes} definem os pesos. O desempenho por hectare determina as notas.
 
-\textbf{Hierarquia de referência.} Para representar a rapidez, os autores atribuíram à capacidade todo o peso da operação. A mão de obra integra o custo. Não há registro de ratificação dessa estrutura pela equipe.
+\textbf{Hierarquia de referência.} Quanto importa terminar a capina mais cedo? Para isolar a rapidez, os autores atribuíram à capacidade todo o peso da operação. A despesa com mão de obra permaneceu no custo.
 
-\textbf{Trabalho explícito.} Na segunda hierarquia, a comparação da equipe (Q07) divide o peso da operação entre capacidade e horas de trabalho.
+Essa simplificação serve de base para medir o efeito de incluir a disponibilidade da equipe. Não há registro de que os participantes tenham ratificado essa hierarquia.
+
+\textbf{Trabalho explícito.} A segunda hierarquia incorpora a comparação feita pela equipe entre capacidade e horas de trabalho (Q07). Mantém-se o peso total da operação para que apenas sua divisão entre os dois indicadores mude.
 
 Despesa e disponibilidade de pessoas são restrições distintas. Se a preocupação for apenas financeira, considerar também as horas pode contar o trabalho duas vezes.
 
@@ -328,7 +334,9 @@ Para limpar um hectare, a equipe manual leva oito horas e o trator Massey Fergus
 
 Em dois anos, uma limpeza de seis hectares por safra soma 24~ha de serviço. Por hectare, o robô custa R\$~208,33 de depreciação, R\$~225 de supervisão, R\$~16,67 de manutenção (R\$~100 por safra) e R\$~0,19 de recarga.
 
-Com pesos fixos, testaram-se três regras para converter o desempenho do manejo $i$ em prioridade local $l_{ij}$ no indicador $j$. As funções de utilidade exprimem hipóteses dos autores sobre o valor das diferenças físicas.
+Os participantes compararam critérios e subcritérios. Para ordenar os manejos em cada indicador, os autores converteram os desempenhos por hectare em prioridades locais $l_{ij}$ por três regras, mantendo os pesos constantes.
+
+As funções de utilidade expressam quanto vale uma diferença de desempenho. Essa é uma escolha de modelagem dos autores. A comparação das três regras permite avaliar quanto a recomendação depende dessa escolha.
 
 O peso global $g_j$ é o produto do peso do critério pelo peso local do indicador. A síntese distributiva soma as prioridades ponderadas, $p_i=\sum_j g_j l_{ij}$, com $\sum_i l_{ij}=1$.
 
@@ -344,7 +352,9 @@ Os danos ao milho de 4\% (manual), 10\% (trator) e 3\% (robô) geram notas de $1
 
 Se o dano caísse de 10\% para 9\%, a mesma redução de um ponto percentual elevaria a nota em 11,11\% ($10/9-1$). Testou-se essa assimetria na análise de sensibilidade.
 
-Como a matriz de razões é consistente, dividir cada nota pela soma fornece o autovetor normalizado. Na síntese distributiva, a prioridade do robô na prevenção de danos é
+Em M2, as razões são consistentes por construção, pois $(u_i/u_a)(u_a/u_b)=u_i/u_b$. Essa identidade vale para qualquer conjunto de notas positivas. A adequação da função escolhida à decisão precisa ser avaliada separadamente.
+
+Dividir as notas pela soma fornece o autovetor normalizado. Na síntese distributiva, a prioridade do robô na prevenção de danos é
 \[
 \frac{1/3}{1/4+1/10+1/3}\simeq48{,}78\%.
 \]
@@ -426,7 +436,13 @@ Os coeficientes $\tilde g_j$ dependem dos desempenhos elegíveis. Os pesos $g_j$
 \subsection{Sensibilidade e robustez da classificação}
 A simulação de Monte Carlo permite explorar cenários de decisão \citep{tervonen2007}. As frequências de liderança dependem das hipóteses da Tabela~\ref{tab:distrib} e não estimam a probabilidade de sucesso na lavoura.
 
-A cada um dos 100.000 sorteios (semente 42), variaram-se independentemente as razões individuais e recalcularam-se os pesos. Os limites $1/9$ e 9 tornam a perturbação assimétrica nos extremos.
+Em cada um dos 100.000 sorteios (semente 42), variaram-se independentemente as razões individuais e recalcularam-se os pesos. A perturbação é multiplicativa para representar mudanças proporcionais em julgamentos de diferentes magnitudes.
+
+Com desvio de 0,15 na escala logarítmica, um desvio para cada lado multiplica a razão por cerca de 0,86 ou 1,16. Os limites $1/9$ e 9 restringem essas mudanças nos extremos da escala.
+
+As distribuições triangulares preservam os valores de referência como modas e permitem testar desvios assimétricos. Por exemplo, a faixa de 60\% a 90\% para o robô inclui tanto resultados abaixo do corte de 80\% quanto o controle atribuído ao trator.
+
+Os oito registros de capina não permitem estimar a dispersão desses indicadores. Para testar as amplitudes escolhidas, reduzimos e ampliamos em 20\%, separadamente, as distâncias dos extremos às modas e o desvio dos julgamentos (suplemento, seção S1).
 
 O tempo do robô determina capacidade, trabalho, energia e parte do custo. Na ausência de séries quantitativas por operação, assumiu-se que controle e dano variam independentemente entre si e do tempo.
 
@@ -452,6 +468,8 @@ Na AIP, as prioridades de cada pessoa somam 1 antes do cálculo da média aritm�
 \textbf{Comparação pareada.} Selecionaram-se as simulações em que os três manejos passavam em 80/10 e só o robô saía em 85/10. Cada par usa as mesmas entradas nos dois filtros.
 
 Repetiu-se o teste fixando os julgamentos originais e mantendo os desempenhos simulados. Na ideal, identificaram-se os máximos alterados pela exclusão.
+
+Para estudar a liderança do robô com trabalho explícito, usaram-se todos os sorteios com três elegíveis em 80/10. Variaram-se só os julgamentos, só os desempenhos ou ambos. Em cada teste, as entradas fixas assumiram os valores de referência.
 
 Seja $d_s(c)=p_{1s}(c)-p_{2s}(c)$ a margem da capina manual sobre o trator na simulação $s$ com controle mínimo $c$. A inversão ocorre se a margem muda de sinal. No conjunto selecionado $R$, sua frequência é
 \begin{equation}
@@ -494,7 +512,9 @@ Os participantes deram respostas distintas à mesma pergunta. João atribuiu mai
 
 Os julgamentos agregados são coerentes entre si, mas há divergência na escolha. Em 80/10, com M2 e síntese distributiva, o perfil de Luiz favorece o robô e os outros dois favorecem o trator (Apêndice~\ref{sec:apendice}).
 
-Controle e prevenção de danos somaram cerca de metade do peso global. Os pesos de cada indicador se aproximam dos relatados por \citet{unal2024} para pulverizadores, em outro contexto.
+O controle e a prevenção de danos receberam 30,05\% e 20,84\% do peso global. Na seleção de pulverizadores para milho, \citet{unal2024} encontrou pesos próximos para eficácia (30\%) e dano à cultura (19\%).
+
+Já o custo recebeu 16,92\% em Lorena e 23\% no estudo de pulverização. A proximidade dos pesos agronômicos sugere uma preocupação comum com a proteção da cultura. As diferenças de critérios e participantes limitam a transferência dos pesos entre casos.
 
 \begin{figure*}[t]
 \caption{Manejo prioritário conforme o peso local do controle de plantas daninhas e do trabalho humano}\label{fig:q08}
@@ -551,7 +571,7 @@ Ideal & 85/10 & \textbf{51,31} & 48,69 & ---\\\bottomrule
 \nota{O filtro exige controle mínimo de 80\% ou 85\% e dano máximo de 10\%. O traço indica exclusão. As somas podem variar por arredondamento.}
 \end{table}
 
-A exclusão, por si só, manteria o trator à frente. A inversão ocorre ao recalcular a participação de cada manejo na soma das notas (Tabela~\ref{tab:coeficientes}).
+Se as notas fossem preservadas, o trator continuaria à frente. A Tabela~\ref{tab:coeficientes} mostra como a normalização, discutida por \citet{schenkerman1994}, altera o efeito de cada indicador sobre a margem.
 
 \begin{table}[htb]\centering\footnotesize
 \caption{Contribuição de cada indicador para a margem da capina manual sobre o trator na síntese distributiva, em pontos percentuais}\label{tab:coeficientes}
@@ -605,7 +625,9 @@ AIP & Ideal & 1.198 & 2 & 1.200 & 11,07\\\bottomrule
 
 Com os julgamentos do grupo, a ordem se inverteu em 42,45\% dos pares na distributiva e em 9,51\% na ideal (Tabela~\ref{tab:cruzamento}). A diferença foi de 32,94 pontos percentuais, com erro padrão de Monte Carlo de 0,45 ponto.
 
-A diferença persistiu ao fixar os julgamentos originais. Ao combinar as prioridades individuais, ela diminuiu, mas a síntese ideal continuou a apresentar menos inversões.
+Com os julgamentos originais fixos, a diferença foi de 32,95 pontos. Ao incluir o trabalho humano, caiu para 25,30 pontos. Assim, a forma de representar a operação afetou mais esse contraste do que a perturbação dos julgamentos.
+
+A diferença também dependeu das faixas de desempenho e custo. Ao estreitá-las em 20\%, chegou a 42,00 pontos. Ao ampliá-las em 20\%, caiu para 25,37 pontos. Mudaram tanto as notas quanto os casos que passaram pelos filtros (suplemento, seção S1).
 
 Nos 3.835 casos em que os melhores desempenhos se mantiveram, a ideal preservou a ordem. A distributiva ainda registrou inversões, pois a soma das notas mudou.
 
@@ -624,7 +646,11 @@ Frequência (\%) & 44,88 & 16,42\\\bottomrule
 \fonte{simulação dos autores.}
 \end{table}
 
-Na distributiva, predominou a ultrapassagem. Na ideal, predominou a saída do líder (Tabela~\ref{tab:lider}). Essa distinção evita atribuir ao método uma troca imposta pelo filtro. O Apêndice~\ref{sec:diagnostico} detalha os casos próximos do empate.
+Na distributiva, predominou a ultrapassagem. Na ideal, predominou a saída do líder (Tabela~\ref{tab:lider}). A posição da alternativa excluída ajuda a interpretar as inversões, como investigam \citet{jiang2024}.
+
+Se o robô liderava, a equipe já teria de escolher outro manejo. A questão prática é quantas vezes a regra de síntese levou à troca de um vencedor ainda elegível. Foram 4.127 casos na distributiva e 537 na ideal.
+
+A escolha da síntese depende, portanto, do que se deseja preservar na decisão \citep{millet2000}. O Apêndice~\ref{sec:diagnostico} detalha os casos próximos do empate.
 
 \subsection{O que torna a recomendação sensível?}
 \textbf{Alternativas disponíveis.} A capina manual liderou com mais frequência no conjunto das simulações. Quando os três manejos eram elegíveis, o trator foi o líder mais frequente (Figura~\ref{fig:elegiveis}).
@@ -726,31 +752,35 @@ As comparações de energia dependem do consumo de diesel adotado para o trator 
 
 \clearpage
 \section{Conclusões}\label{sec:conclusoes}
-O AHP permite explicar por que uma alternativa foi escolhida. Ao associá-lo à análise de sensibilidade, os decisores podem identificar quais mudanças de preferência, de desempenho ou de método seriam suficientes para rever a escolha.
+A análise de sensibilidade mostra em que condições uma recomendação do AHP se mantém e ajuda os decisores a explicar por que ela muda.
 
 No estudo, separar a duração da operação das horas de trabalho da equipe mudou a recomendação nas duas sínteses, mesmo com o peso total da operação fixo. Definir o que cada critério representa é parte da decisão.
 
-A regra de síntese também influenciou a escolha. Ao excluir uma alternativa e recalcular as prioridades, a ordem das demais pode mudar mesmo quando seus desempenhos e os pesos dos critérios permanecem iguais.
+Distinguir a saída do vencedor da inversão entre alternativas ainda elegíveis permite reconhecer quando a própria regra de síntese altera a escolha.
 
-A síntese distributiva compara a participação de cada alternativa no conjunto disponível. A ideal usa o melhor desempenho de cada indicador como referência. Esta última apresentou menos inversões, mas também foi sensível à saída de uma referência.
+A síntese distributiva usa a soma das notas de cada indicador. A ideal usa a melhor nota. No caso estudado, a ideal apresentou menos inversões, mas também foi sensível à perda de uma referência.
 
-A escolha da regra deve anteceder a classificação. Se a equipe deseja preservar a ordem entre as opções restantes sempre que os melhores desempenhos continuarem disponíveis, a síntese ideal atende a esse objetivo com pesos e notas fixos.
+A escolha da regra deve anteceder a classificação. Com pesos e utilidades fixos, a ideal preserva a ordem entre os remanescentes sempre que os melhores desempenhos continuam disponíveis.
 
-A sensibilidade também orienta a busca de informação. Ao incluir o trabalho humano, a liderança do robô resistiu à maior parte das variações nos julgamentos, mas mudou com frequência quando variaram os desempenhos.
+Ao incluir o trabalho humano, a liderança do robô resistiu à maioria das variações nos julgamentos, mas mudou com frequência quando variaram os desempenhos.
 
-Nesse cenário, verificar os indicadores de campo pode ser mais útil à decisão do que refinar os pesos. Em outro contexto, o mesmo teste pode revelar que a principal dúvida está nas preferências ou nos limites de aceitação.
+Nessas condições, verificar os indicadores de campo pode ser mais útil do que refinar os pesos. Em outro contexto, o mesmo teste pode apontar as preferências como prioridade de investigação.
 
-Os dados de uma safra dão a esta aplicação caráter exploratório. Em outros contextos, o mesmo procedimento permite fundamentar uma recomendação e explicitar em que condições seria preciso revê-la.
+Uma safra e um talhão por manejo limitam a comparação agronômica. As frequências simuladas dependem dos intervalos adotados e dos cenários que atendem aos limites.
+
+Em outras aplicações, o analista pode definir com os decisores os requisitos mínimos e o significado dos critérios. Depois, pode comparar hierarquias e regras de síntese nos mesmos cenários.
+
+A recomendação ganha utilidade quando indica o que faria a opção preferida perder a liderança e quais informações ajudariam a decidir se vale a pena rever a escolha.
 
 \newpage
 
 \tituloLivre{Declarações}
 \begingroup\raggedright\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
 \textbf{Conflito de interesses.} O primeiro autor desenvolveu o robô e é proprietário da fazenda onde trabalham os outros participantes. Esses vínculos podem influenciar avaliações e relatos. A análise por perfil inclui a decisão sem o julgamento do primeiro autor.\par
-\textbf{Participação e consentimento.} Segundo o primeiro autor, João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes. A documentação disponível não inclui parecer de comitê de ética nem declaração de dispensa.\par
-\textbf{Contribuições.} O primeiro autor desenvolveu o protótipo e participou da avaliação em campo. A segunda autora orientou o estudo.\par
-\textbf{Dados e código.} Os registros de campo, os julgamentos e os programas de análise integram o material de reprodução do estudo. O arquivo \texttt{README.md} do \href{https://github.com/Jootiinha/ahp-maize-weed-management}{\underline{repositório do projeto}} descreve como reproduzir os cálculos e gerar as figuras.\par
-\textbf{Ferramentas de IA.} Utilizou-se ChatGPT/Codex como apoio à organização, redação, geração de código e verificação computacional.\par\endgroup
+\textbf{Participação e consentimento.} João, Luiz e Henrique assinaram autorizações para participar do estudo e divulgar seus nomes. A documentação disponível não inclui parecer de comitê de ética nem declaração de dispensa.\par
+\textbf{Aprovação e exclusividade.} Os autores e a instituição aprovaram a submissão deste artigo, destinado exclusivamente à revista Pesquisa Operacional para o Desenvolvimento.\par
+\textbf{Dados e código.} A \href{https://github.com/Jootiinha/ahp-maize-weed-management/tree/6adeaa5f3235f6c831864abf37f2136252efed07}{\underline{versão de referência do repositório}} reúne registros de campo, julgamentos e programas de análise. O suplemento descreve os testes adicionais de sensibilidade e o pacote de reprodução inclui o código correspondente.\par
+\textbf{Ferramentas de IA.} ChatGPT e Codex auxiliaram na organização e redação do texto, na geração de código e na verificação computacional. Os autores assumem responsabilidade integral pelas análises, interpretações e conclusões.\par\endgroup
 
 \onecolumn
 \setlength{\rightskip}{0pt}

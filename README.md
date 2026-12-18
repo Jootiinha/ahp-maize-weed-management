@@ -2,7 +2,16 @@
 
 *Um estudo de caso na agricultura familiar*
 
-Suplemento computacional `AHP-Graficos-2026-12-15`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
+Suplemento computacional `AHP-PODes-2026-12-18`. As três regras de referência usam os mesmos pesos AHP em cada sorteio. M1 discretiza as razões, M2 usa razões contínuas e M3 combina pesos AHP e escalas lineares. TOPSIS, ELECTRE e PROMETHEE aparecem no referencial como comparação conceitual.
+
+A [versão de referência](https://github.com/Jootiinha/ahp-maize-weed-management/tree/6adeaa5f3235f6c831864abf37f2136252efed07) identifica os dados e os programas dos cálculos originais. Este pacote inclui também o manuscrito revisado e os testes complementares abaixo. A página inicial do repositório pode corresponder a outra versão.
+
+## Testes adicionais do AHP
+
+Na raiz deste pacote, com as dependências de `requirements.txt`, execute `python amplitudes_m2.py --saida resultados_amplitudes`. Compare os dois arquivos gerados com os de `dados/`. A rotina importa `modelo.py` e `contrastes_m2.py` e preserva a sequência de sorteios da análise original.
+
+- `m2_amplitudes.csv` reproduz a tabela da seção S1 sobre as amplitudes das distribuições. Cada linha usa 100.000 sorteios com semente 42. O fator 0,8 ou 1,2 multiplica a distância de cada entrada triangular à moda antes de calcular os indicadores derivados. O teste dos julgamentos varia somente o desvio logarítmico de 0,15 para 0,12 ou 0,18. Os filtros são reaplicados em cada configuração. As colunas D e I usam os mesmos pares por linha.
+- `m2_fontes_trabalho.csv` reproduz as barras da figura de liderança do robô com trabalho explícito. Usam-se os mesmos 19.423 casos elegíveis em 80/10 na referência e o peso de Q07. As três linhas variam julgamentos, desempenhos ou ambos. O fator fixo assume os valores originais. As frequências representam cenários do modelo.
 
 ## Unidade e origem das entradas
 
@@ -24,7 +33,7 @@ O produtor confirmou plantio por volta de julho de 2026, manejos em agosto e out
 
 O manejo mecânico utilizou trator Massey Ferguson 275, ano 1980. O produtor informou contagem manual de plantas para avaliar dano ao milho em 2 m². A ficha não contém os totais de plantas avaliadas ou atingidas. Cada manejo tem um talhão distinto e não há testemunha registrada.
 
-Os registros descrevem o mato restante e a presença de dano visível. As estimativas de eficácia e dano da Tabela 1 têm outra base. Os registros visuais não são usados como taxas no AHP ou como parâmetros da simulação.
+Os registros descrevem o mato restante e a presença de dano visível. As estimativas de eficácia e dano da tabela de entradas por hectare têm outra base. Os registros visuais não são usados como taxas no AHP ou como parâmetros da simulação.
 
 ### Confronto com os registros de campo e verificação do modelo
 
@@ -36,7 +45,7 @@ Em cada regra, o script soma as parcelas ponderadas de eficácia e dano na refer
 
 A verificação física supõe uma linha por percurso. Duas passadas em 10.000 m² com espaçamento de 0,50 m implicam 40 km e média de 54 s por 50 m em 12 h. Ao longo de quatro safras, 288 h de supervisão, construção, quatro manutenções e 4,86 kWh de recarga estimada custariam R$ 10.804,62. O cálculo usa os valores sem arredondamento. Não há comprovantes de despesa ou medição de consumo no pacote.
 
-### Origem das entradas da Tabela 1 e da seção S3 do suplemento
+### Origem das entradas por hectare e da seção S3 do suplemento
 
 Cada coluna se refere a uma limpeza por hectare físico. “Referência” indica uma entrada adotada sem registro primário no pacote. “Estimativa local” identifica o relato de campo. Os dados de campo são do estudo de 2026, sem datas individualizadas por indicador. A referência comercial da Aegro tem data-base de 23/07/2026.
 
@@ -73,6 +82,7 @@ python comparar_cortes.py --saida dados
 python sintese_ahp.py --saida dados
 python pareamento_ahp.py --saida dados
 python contrastes_m2.py --saida dados
+python amplitudes_m2.py --saida dados
 python verificar_estudo.py
 python figuras.py
 python graficos_ahp.py
@@ -86,12 +96,12 @@ O comando `python figuras.py` redesenha os gráficos do apêndice e do suplement
 
 Para a Figura 4, o programa recria os 100.000 sorteios com a semente 42, seleciona os 10.843 pares em que apenas o robô sai e confere as inversões com `pares_cruzamento.csv`. A Figura 5 agrupa as vitórias por conjunto elegível a partir de `transicoes_m2.csv`. Os arquivos individuais de Monte Carlo são dispensáveis.
 
-Na Tabela 4, a amplitude é a diferença entre os pesos individuais máximo e mínimo em `ahp_pesos.csv`, excluindo a linha Grupo e arredondando só no fim. Na Tabela 15, somam-se os casos de `pares_maximos.csv` com pelo menos um máximo alterado antes de calcular as frequências. Na síntese ideal, somam-se os dois sentidos de inversão. O teste com julgamentos fixos está em `m2_sensibilidade.csv`.
+Na Tabela 4, a amplitude é a diferença entre os pesos individuais máximo e mínimo em `ahp_pesos.csv`, excluindo a linha Grupo e arredondando só no fim. Na Tabela 16, somam-se os casos de `pares_maximos.csv` com pelo menos um máximo alterado antes de calcular as frequências. Na síntese ideal, somam-se os dois sentidos de inversão. O teste com julgamentos fixos está em `m2_sensibilidade.csv`.
 
 ## Leitura dos resultados
 
 - `modelo.py` registra Q01–Q09, os desempenhos e a equação de custo. As triangulares de controle robótico, vida e manutenção são T(60, 80, 90) em %, T(1, 2, 3) em anos e T(80, 100, 130) em reais por safra. Os extremos e os demais parâmetros de dispersão são exploratórios. Os formulários originais não estão no pacote.
-- `ranking.csv` e `consistencia.csv` incluem sete perfis. As linhas de J correspondem a João, Henrique e Luiz, nessa ordem. O apêndice apresenta as respostas na ordem João, Luiz e Henrique. O primeiro autor confirmou que as autorizações assinadas pelos três participantes permitem divulgar seus nomes. Os documentos pessoais não integram o pacote. Não foi informado parecer ou dispensa institucional.
+- `ranking.csv` e `consistencia.csv` incluem sete perfis. As linhas de J correspondem a João, Henrique e Luiz, nessa ordem. O apêndice apresenta as respostas na ordem João, Luiz e Henrique. O primeiro autor confirmou que as autorizações assinadas pelos três participantes permitem divulgar seus nomes. Os documentos pessoais não integram o pacote. O primeiro autor confirmou a aprovação institucional e dos coautores para submissão exclusiva à PODes. Não foi informado parecer de comitê de ética ou documento de dispensa.
 - `frequencias*.csv` e `quantis*.csv` resumem os sorteios. Ausência de uma categoria de liderança significa zero vitórias. Os quantis filtrados usam apenas as alternativas elegíveis. `comparacao_10k_100k.csv` mostra diferenças em pontos percentuais.
 - `elegibilidade.csv` e `lideranca_condicional.csv` separam elegibilidade e vitórias. Em cada recorte, divida a contagem pelo respectivo n quando positivo. As linhas de escores preservados e recalculados compartilham a mesma contagem de trocas.
 - `limiares.csv` contém contagens de elegibilidade para cinco filtros nos mesmos 100 mil sorteios. `lideranca_limites.csv` conta os vencedores após recálculo para cada filtro e regra, com uma coluna para ausência de elegíveis. `fontes_variacao.csv` compara os três blocos de variação nas primeiras 10 mil iterações sem filtro, no cenário principal.
