@@ -8,5 +8,4 @@ __pycache__/
 # Exportações auxiliares geradas pelos scripts de figuras.
 /figuras/*.png
 /figuras/hierarquia.pdf
-/artigo.pdf
 /podes/artigo.pdf

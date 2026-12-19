@@ -2,7 +2,9 @@
 
 *Um estudo de caso na agricultura familiar*
 
-[Artigo em LaTeX](podes/artigo.tex) · **[Material suplementar em PDF](suplemento.pdf)** · [Fonte do suplemento](suplemento.tex) · [Dados e resultados](dados/) · [Painel interativo](painel-AHP.html)
+**[Artigo em PDF](artigo.pdf)** · **[Material suplementar em PDF](suplemento.pdf)** · [Dados e resultados](dados/) · [Painel interativo](painel-AHP.html)
+
+Fontes em LaTeX · [Artigo](podes/artigo.tex) · [Suplemento](suplemento.tex)
 
 **Se o robô deixa de atender ao controle mínimo de plantas daninhas, por que a ordem entre a capina manual e o trator pode mudar?** O estudo investiga essa questão com o Processo de Análise Hierárquica (AHP) em uma propriedade familiar de Lorena (SP).
 
@@ -33,11 +35,17 @@ Os resultados acima usam razões contínuas (M2). O estudo também testa razões
 ## Origem e alcance dos dados
 
 - **Julgamentos.** O proprietário e dois funcionários responderam individualmente às comparações solicitadas para exemplificar o AHP neste artigo e confirmaram suas respostas. Os três autorizaram a divulgação dos nomes. Os perfis permitem testar a sensibilidade à composição do grupo e à forma de agregação.
-- **Campo.** A [ficha transcrita](dados/observacoes_campo.csv) reúne oito limpezas distintas em uma safra de milho de 2026, com um talhão por manejo. Os registros descrevem mato residual e dano visível. As taxas de controle e dano usadas no AHP provêm de estimativas locais e valores de referência, conforme a Tabela 2 do artigo.
+- **Campo.** A [planilha preenchida em Excel](dados/milho-safra.xlsx) reúne oito limpezas distintas em uma safra de milho de 2026, com um talhão por manejo. Os registros descrevem mato residual e dano visível. As taxas de controle e dano usadas no AHP provêm de estimativas locais e valores de referência, conforme a Tabela 2 do artigo.
 - **Unidade de comparação.** Uma limpeza completa por hectare. Para o robô, as 12 h/ha já incluem duas passadas por linha. O controle estimado de 80% refere-se à limpeza completa. O rateio do custo considera uma limpeza dos mesmos 6 ha por safra, duas safras por ano e dois anos de vida útil.
 - **Simulações.** As distribuições são hipóteses dos autores. As frequências descrevem a estabilidade da decisão nos cenários testados. Uma safra e três perfis não permitem estimar a probabilidade de sucesso na lavoura nem generalizar as preferências para a agricultura familiar.
 
 O [suplemento em PDF](suplemento.pdf) detalha os testes de sensibilidade (S1–S2), o manejo químico hipotético (S3), a pontuação e a agregação das preferências (S4–S6), os registros de campo (S7) e as premissas de custo e energia (S8).
+
+### Como conferir a transcrição da ficha
+
+Na aba `Safra`, a célula `C3` identifica a safra e o intervalo `B10:G17` contém as oito limpezas. A coluna `linha_fonte` do [CSV usado pelos scripts](dados/observacoes_campo.csv) indica a linha correspondente no Excel. As linhas 14 e 15 têm respostas iguais e registram duas limpezas distintas.
+
+A cópia pública preserva os dados e as fórmulas da planilha original. Foram removidos apenas metadados de edição, incluindo a identificação do último editor e o caminho local do arquivo.
 
 ## Onde conferir os resultados
 
