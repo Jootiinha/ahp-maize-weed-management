@@ -41,11 +41,19 @@ Os resultados acima usam razões contínuas (M2). O estudo também testa razões
 
 O [suplemento em PDF](suplemento.pdf) detalha os testes de sensibilidade (S1–S2), o manejo químico hipotético (S3), a pontuação e a agregação das preferências (S4–S6), os registros de campo (S7) e as premissas de custo e energia (S8).
 
-### Como conferir a transcrição da ficha
+### Como conferir os julgamentos do AHP
+
+A [planilha de julgamentos preenchida (Excel)](dados/julgamentos-ahp.xlsx) é um recorte da ficha consolidada recuperada do histórico. As abas `Joao`, `Henrique` e `Luiz` preservam as opções, as escolhas e as intensidades de Q01 a Q09. A cópia pública omite a identificação fiscal da fazenda, informações de trabalho, datas individuais, justificativas em texto livre e metadados de edição.
+
+Para conferir a matriz `J` de [modelo.py](modelo.py), leia as linhas 12 a 17, 19, 21 e 23 de cada aba. A coluna D registra a escolha e a E, a intensidade. Se a escolha for a opção A, use a intensidade. Para a opção B, use o inverso. Em caso de igualdade, use 1. Os 27 valores conferem com o modelo.
+
+Q01 a Q06 comparam os quatro critérios. Q07 compara capacidade e trabalho. Q08 compara controle e dano. Q09 compara energia e herbicidas apenas no cenário ampliado do suplemento. Q10 a Q51 foram simuladas na ficha recuperada e ficaram fora da cópia pública.
+
+### Como conferir a transcrição da ficha de campo
 
 Na aba `Safra`, a célula `C3` identifica a safra e o intervalo `B10:G17` contém as oito limpezas. A coluna `linha_fonte` do [CSV usado pelos scripts](dados/observacoes_campo.csv) indica a linha correspondente no Excel. As linhas 14 e 15 têm respostas iguais e registram duas limpezas distintas.
 
-A cópia pública preserva os dados e as fórmulas da planilha original. Foram removidos apenas metadados de edição, incluindo a identificação do último editor e o caminho local do arquivo.
+A cópia pública da ficha de campo preserva os dados e as fórmulas da planilha original. Foram removidos apenas metadados de edição, incluindo a identificação do último editor e o caminho local do arquivo.
 
 ## Onde conferir os resultados
 
@@ -57,7 +65,7 @@ A cópia pública preserva os dados e as fórmulas da planilha original. Foram r
 | O que afeta a liderança do robô? | [Julgamentos e desempenhos](dados/m2_fontes_trabalho.csv) · [Amplitude das distribuições](dados/m2_amplitudes.csv) |
 | Como o teto de dano afeta a decisão? | [Elegibilidade](dados/limiares.csv) · [Liderança por filtro](dados/lideranca_limites.csv) |
 
-Nas comparações, `D` indica a síntese distributiva e `I`, a ideal. A matriz `J` em `modelo.py` segue a ordem João, Henrique e Luiz. O Apêndice A apresenta João, Luiz e Henrique. Confira os nomes ao comparar os perfis.
+Nos CSVs de resultados, `D` indica a síntese distributiva e `I`, a ideal. A ordem das linhas de `J` coincide com a das abas (João, Henrique e Luiz). O Apêndice A apresenta João, Luiz e Henrique. Confira os nomes ao comparar os perfis.
 
 ## Compilar o artigo e o suplemento
 
